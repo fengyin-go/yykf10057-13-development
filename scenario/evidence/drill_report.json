@@ -1,0 +1,4106 @@
+{
+  "started_at_iso": "2026-12-12 07:14:24",
+  "finished_at_iso": "2026-12-12 07:14:32",
+  "elapsed_seconds": 8.1,
+  "base": "http://127.0.0.1:8000",
+  "proxy_port": 8011,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "id": "health",
+      "desc": "服务健康",
+      "ok": true,
+      "detail": "{'ok': True, 'app': '数据校验规则引擎', 'modules': 20}"
+    },
+    {
+      "id": "reset",
+      "desc": "场景重置成功",
+      "ok": true,
+      "detail": "{'ok': True, 'reset': True}"
+    },
+    {
+      "id": "ui_page",
+      "desc": "/review 返回待审视图页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seed",
+      "desc": "场景播种成功",
+      "ok": true,
+      "detail": "{'ok': True, 'evidence_ids': {'EV-REP7-R4': 4, 'EV-REP7-R7': 5, 'EV-REP12-R7': 6}, 'cases': ['Q11', 'Q11-WC'], 'quarantine_ids': {'Q11': 4, 'Q11-WC': 5}}"
+    },
+    {
+      "id": "view_q11",
+      "desc": "视图含 Q11 且展示隔离原因/释放条件",
+      "ok": true,
+      "detail": "{\"case_ref\": \"Q11\", \"task_ref\": \"Q11\", \"title\": \"Q11 隔离办件（独立核证主线）\", \"quarantine_id\": 4, \"隔离原因\": \"Q11 校验任务重试 3/3 超限自动隔离；原报告「报告 7」名下 R4、R7 两份复查依据尚未全部完成人工原件核证，证据链不完整。\", \"释放条件\": \"1) 按原报告「报告 7」列出全部可核复查依据 R4、R7，逐份核对原件且 sha256 一致；2) 独立核证模式下各依据可由不同审核员分别核证（主管批准 R4 可单独构成有效核证），实际释放以本次视图选定的核证依据为准，回执分别列明甲、乙采用的依据"
+    },
+    {
+      "id": "view_report7",
+      "desc": "Q11 绑定原报告 报告7",
+      "ok": true,
+      "detail": "{'report_key': '报告7', 'report_no': '7', 'title': 'Q11 隔离案原校验报告（报告 7）'}"
+    },
+    {
+      "id": "view_bases",
+      "desc": "按原报告列出可核依据 R4、R7",
+      "ok": true,
+      "detail": "['R4', 'R7']"
+    },
+    {
+      "id": "jia_r4_access",
+      "desc": "甲班可打开 R4 原件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "jia_r7_noaccess",
+      "desc": "甲班尚未取得 R7（迟到未到）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "supervisor_rules",
+      "desc": "展示主管两条规则（R4 单独有效核证/整案签收）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "draft_saved",
+      "desc": "甲的草稿已保存且标记不计核证",
+      "ok": true,
+      "detail": "{'ok': True, 'draft_no': 'DRAFT-Q11-甲-33bf4c28', 'draft': {'draft_no': 'DRAFT-Q11-甲-33bf4c28', 'case_ref': 'Q11', 'reviewer': '甲', 'selections': [{'evidence_id': 4, 'evidence_uid': 'EV-REP7-R4', 'code"
+    },
+    {
+      "id": "jia_open_r4",
+      "desc": "甲取得 R4 原件内容与指纹",
+      "ok": true,
+      "detail": "{'ok': True, 'evidence_id': 4, 'evidence_uid': 'EV-REP7-R4', 'code': 'R4', 'report_key': '报告7', 'title': 'R4 · 第 4 条差异复核依据（报告7 原件）', 'reviewer': '甲', 'content': '【报告 7 · 原件】\\n证据编号：R4\\n所属报告：报告 7（report"
+    },
+    {
+      "id": "r4_fingerprint",
+      "desc": "客户端复算 sha256 与归档一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "jia_verify_r4",
+      "desc": "R4 实际核证登记成功（甲）",
+      "ok": true,
+      "detail": "{'ok': True, 'replayed': False, 'certification': {'certification_id': 4, 'cert_no': 'CERT-Q11-R4-甲-cc327723', 'case_ref': 'Q11', 'evidence_id': 4, 'report_key': '报告7', 'code': 'R4', 'verified_by': '甲', 'checksum_match': True, 'note': '甲核对报告7 R4 原件，内容指纹一致', 'verified_at': 1797059666.018952, 'verified"
+    },
+    {
+      "id": "jia_r7_denied_open",
+      "desc": "甲打不开尚未补传的 R7 原件",
+      "ok": true,
+      "detail": "{'detail': {'error_code': 'ORIGINAL_ACCESS_DENIED', 'message': '审核员 甲 当前班次无权打开 报告7 的 R7 原件；可查看该依据的核证记录，但不能代替原件核对。', 'evidence_id': 5, 'code': 'R7', 'report_key': '报告7', 'reviewer': '甲'}}"
+    },
+    {
+      "id": "jia_r7_not_verified",
+      "desc": "R7 不计为甲已核对（verify 被拒）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "reply_lost",
+      "desc": "客户端未收到复查答复（连接被代理中断）",
+      "ok": true,
+      "detail": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    {
+      "id": "server_committed_despite_loss",
+      "desc": "代理抓到服务端 200 且回执编号一致",
+      "ok": true,
+      "detail": "{\"receipt_no\": \"RCV-JIA-Q11-LOST-1797059664\", \"kind\": \"review_confirmation\", \"case_ref\": \"Q11\", \"reviewer\": \"甲\", \"created_at\": 1797059667.246217, \"created_at_iso\": \"2026-12-12 07:14:27\", \"note\": \"甲核对 R4 后在视图点确认；网络中断，答复没有返回\", \"selections\": [{\"evidence_id\": 4, \"evidence_uid\": \"EV-REP7-R4\", \"code\": \"R4"
+    },
+    {
+      "id": "recover_receipt",
+      "desc": "凭原回执恢复到甲的确认回执",
+      "ok": true,
+      "detail": "{'receipt_no': 'RCV-JIA-Q11-LOST-1797059664', 'kind': 'review_confirmation', 'case_ref': 'Q11', 'reviewer': '甲', 'created_at': 1797059667.246217, 'created_at_iso': '2026-12-12 07:14:27', 'note': '甲核对 R4 后在视图点确认；网络中断，答复没有返回', 'selections': [{'evidence_id': 4, 'evidence_uid': 'EV-REP7-R4', 'code': 'R4"
+    },
+    {
+      "id": "recover_post",
+      "desc": "POST 恢复端点返回同一回执",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "submit_idempotent",
+      "desc": "重复提交幂等返回原回执并标记 replayed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "r4_cert_visible_to_yi",
+      "desc": "乙可查看 R4 的核证记录（甲/时间/回执号）",
+      "ok": true,
+      "detail": "[{'certification_id': 4, 'cert_no': 'CERT-Q11-R4-甲-cc327723', 'case_ref': 'Q11', 'evidence_id': 4, 'report_key': '报告7', 'code': 'R4', 'verified_by': '甲', 'checksum_match': True, 'note': '甲核对报告7 R4 原件，内容指纹一致', 'verified_at': 1797059666.018952, 'verified_at_iso': '2026-12-12 07:14:26'}]"
+    },
+    {
+      "id": "r4_recheck_for_yi",
+      "desc": "整案视角下 R4 对乙呈现「待再核」",
+      "ok": true,
+      "detail": "待再核"
+    },
+    {
+      "id": "events_ledger",
+      "desc": "事件流含 verify/submit/draft",
+      "ok": true,
+      "detail": "['submit_confirmation', 'verify', 'draft_saved']"
+    },
+    {
+      "id": "todo_frozen_before_release",
+      "desc": "Q11 重试待办处于冻结状态且无可领用任务",
+      "ok": true,
+      "detail": "{'todo_no': 'TODO-Q11', 'case_ref': 'Q11', 'state': 'waiting_release', 'state_text': '释放前冻结：不得领用执行租约', 'dispatch_reference': 'RETRY-Q11', 'dispatch_job_id': None, 'dispatch_state': None, 'dispatch_worker': None, 'released_at_iso': None, 'disposition': {}, 'claimable': False}"
+    },
+    {
+      "id": "no_dispatch_job_before",
+      "desc": "释放前投递队列没有 RETRY-Q11 执行任务",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "claim_blocked_before_release",
+      "desc": "只看到 R4、R7 未核时不得发执行租约（409）",
+      "ok": true,
+      "detail": "status=409 body={\"detail\": \"暂时没有可领取的投递\"}"
+    },
+    {
+      "id": "grant_r7_yi",
+      "desc": "R7 原件授权乙",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "yi_cannot_open_r4",
+      "desc": "乙该班打不开 R4 原件（仅可见核证记录）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "yi_cannot_verify_r4",
+      "desc": "乙在未取得 R4 原件前不能核 R4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "yi_open_r7",
+      "desc": "乙取得报告7 R7 原件且指纹一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "yi_verify_r7",
+      "desc": "R7 实际核证登记成功（乙）",
+      "ok": true,
+      "detail": "{'ok': True, 'replayed': False, 'certification': {'certification_id': 5, 'cert_no': 'CERT-Q11-R7-乙-d4a913f7', 'case_ref': 'Q11', 'evidence_id': 5, 'report_key': '报告7', 'code': 'R7', 'verified_by': '乙', 'checksum_match': True, 'note': '乙核对迟到补传的报告7 R7 原件', 'verified_at': 1797059668.8897128, 'verified_"
+    },
+    {
+      "id": "r7_only_yi",
+      "desc": "R7 核证人只有乙（甲未核对 R7）",
+      "ok": true,
+      "detail": "['乙']"
+    },
+    {
+      "id": "same_code_guard_verify",
+      "desc": "同号跨报告证据在核证环节被拒",
+      "ok": true,
+      "detail": "{'detail': {'error_code': 'EVIDENCE_REPORT_MISMATCH', 'message': '依据 R7 属于「报告12」，不属于 Q11 原报告「报告7」；同号证据不得跨报告使用，只使用原报告原件。', 'case_report': '报告7', 'evidence_report': '报告12', 'code': 'R7', 'evidence_id': 6}}"
+    },
+    {
+      "id": "same_code_distinct_origin",
+      "desc": "报告7 R7 与报告12 R7 指纹不同、来源不同",
+      "ok": true,
+      "detail": "a7d3294e248f02dd31bdef43f7e69eee5d6ac179e73133d133d4ba739496d860"
+    },
+    {
+      "id": "wc_view_r4_recheck",
+      "desc": "整案视图呈现 R4 待再核（甲已核但乙未亲核）",
+      "ok": true,
+      "detail": "{'reviewer': '乙', 'ready_for_reviewer': None, 'missing_for_reviewer': ['R4'], 'eligible_same_reviewer_signers': [], 'certified_by': {'R4': ['甲'], 'R7': ['乙']}}"
+    },
+    {
+      "id": "wc_release_blocked",
+      "desc": "整案签收缺乙本人 R4 核证 → 409 WHOLE_CASE_SIGNOFF_INCOMPLETE",
+      "ok": true,
+      "detail": "{\"detail\": {\"error_code\": \"WHOLE_CASE_SIGNOFF_INCOMPLETE\", \"message\": \"整案签收要求 乙 本人核齐全部依据；R4 当前由其他审核员核证，视图标记为「待再核」；待 乙 取得原件并核对两份后再放行。\", \"policy_mode\": \"whole_case\", \"missing\": [{\"code\": \"R4\", \"status\": \"待再核\", \"certified_by\": [\"甲\"], \"required_reviewer\": \"乙\", \"reason\": \"整案签收要求同一审核员亲自核对该依据\"}]}}"
+    },
+    {
+      "id": "q11_released",
+      "desc": "Q11 实际释放成功（200，receipt kind=release）",
+      "ok": true,
+      "detail": "{'ok': True, 'receipt_no': 'RCV-REL-Q11-YI-1797059671', 'kind': 'release', 'case_ref': 'Q11', 'policy_mode': 'independent', 'released_by': '乙', 'released_at': 1797059671.3219583, 'released_at_iso': '2026-12-12 07:14:31', 'disposition': '已释放：处置结果同步重试待办，重试端可领用执行租约', 'adopted_bases': [{'evidence_id': 4, 'evidence_uid': 'EV-REP7-R4', 'code': 'R4', 'report_key': '报告7', 'title': 'R4 · 第 4 条差异复核依据（报告7 原件"
+    },
+    {
+      "id": "receipt_split_jia_yi",
+      "desc": "释放回执分别展示甲采用 R4、乙采用 R7 的依据",
+      "ok": true,
+      "detail": "{\"R4\": {\"by\": \"甲\", \"cert\": \"CERT-Q11-R4-甲-cc327723\", \"at\": \"2026-12-12 07:14:26\", \"report\": \"报告7\"}, \"R7\": {\"by\": \"乙\", \"cert\": \"CERT-Q11-R7-乙-d4a913f7\", \"at\": \"2026-12-12 07:14:28\", \"report\": \"报告7\"}}"
+    },
+    {
+      "id": "receipt_report7_only",
+      "desc": "回执采用的两份依据均来自报告7（非报告12 同号件）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "workbench_released",
+      "desc": "工作台隔离记录状态=已释放并回写释放回执/依据",
+      "ok": true,
+      "detail": "{\"status\": \"已释放\", \"释放时间\": \"2026-12-12 07:14:31\", \"释放审核员\": \"乙\", \"释放回执\": \"RCV-REL-Q11-YI-1797059671\", \"采用复查依据\": \"[{\\\"报告\\\": \\\"报告7\\\", \\\"依据\\\": \\\"R4\\\", \\\"核证人\\\": \\\"甲\\\", \\\"核证时间\\\": \\\"2026-12-12 07:14:26\\\", \\\"核证回执\\\": \\\"CERT-Q11-R4-甲-cc327723\\\"}, {\\\"报告\\\": \\\"报告7\\\", \\\"依据\\\": \\\"R7\\\", \\\"核证人\\\": \\\"乙\\\", \\\"核证时间\\\": \\\"2026-12-12 07:14:28\\\", \\\"核证回执\\\": \\\"CERT-Q11-R7-乙-d4a913f7\\\"}]\", \"处置结果\": \"复查通过已释放，同步重试待办\"}"
+    },
+    {
+      "id": "todo_synced_ready",
+      "desc": "处置结果同步重试待办：Q11 待办 ready 且关联投递任务",
+      "ok": true,
+      "detail": "{'todo_no': 'TODO-Q11', 'case_ref': 'Q11', 'state': 'ready', 'state_text': '已同步重试待办：可领用', 'dispatch_reference': 'RETRY-Q11', 'dispatch_job_id': 1, 'dispatch_state': '待领取', 'dispatch_worker': None, 'released_at_iso': '2026-12-12 07:14:31', 'disposition': {'action': 'release', 'policy_mode': 'independ"
+    },
+    {
+      "id": "claim_after_release",
+      "desc": "释放后重试端可实际领用并取得 token/租约",
+      "ok": true,
+      "detail": "{'id': 1, 'token': '4cca9dd9dae149929ce0bc3c93a4d31c', 'expires': 1797059731.3428342}"
+    },
+    {
+      "id": "ack_completed",
+      "desc": "租约回执确认后投递任务已完成",
+      "ok": true,
+      "detail": "{'id': 1, 'state': '已完成'}"
+    },
+    {
+      "id": "job_done_state",
+      "desc": "RETRY-Q11 投递状态=已完成，worker=重试端",
+      "ok": true,
+      "detail": "{'id': 1, 'reference': 'RETRY-Q11', 'message': '隔离办件 Q11 经复查释放（释放回执 RCV-REL-Q11-YI-1797059671，办理人 乙）。本次采用复查依据：报告7 R4 由 甲 核证；报告7 R7 由 乙 核证。处置结果已同步重试待办，请重试端领用并执行。', 'state': '已完成', 'worker': 'retry-node-乙班'}"
+    },
+    {
+      "id": "stale_ack_rejected",
+      "desc": "错误令牌回执被拒（409）",
+      "ok": true,
+      "detail": "status=409 body={\"detail\": \"租约已失效，重新领取后确认\"}"
+    },
+    {
+      "id": "grant_r4_yi_later",
+      "desc": "乙取得 R4 原件授权",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "yi_open_r4_after_grant",
+      "desc": "乙取得授权后可打开 R4 原件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "yi_verify_r4_self",
+      "desc": "乙本人 R4 核证登记",
+      "ok": true,
+      "detail": "{'ok': True, 'replayed': False, 'certification': {'certification_id': 6, 'cert_no': 'CERT-Q11-WC-R4-乙-79b2a825', 'case_ref': 'Q11-WC', 'evidence_id': 4, 'report_key': '报告7', 'code': 'R4', 'verified_by': '乙', 'checksum_match': True, 'note': '乙取得原件后本人核"
+    },
+    {
+      "id": "wc_released_same_reviewer",
+      "desc": "整案签收成功且两份依据均由乙本人核证",
+      "ok": true,
+      "detail": "{'R4': '乙', 'R7': '乙'}"
+    },
+    {
+      "id": "wc_retry_claim",
+      "desc": "整案分支释放后重试端同样可领用",
+      "ok": true,
+      "detail": "{'id': 2, 'token': '15da7093684344ecaaf86f495f41b787', 'expires': 1797059732.3986871}"
+    },
+    {
+      "id": "draft_not_used",
+      "desc": "甲的未提交草稿仍只是草稿，未进入任何释放依据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "jia_receipt_immutable",
+      "desc": "甲的原回执内容保持不变（R4←甲，待核 R7 记录）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "final_states",
+      "desc": "Q11 与 Q11-WC 终态均为 released",
+      "ok": true,
+      "detail": "{'Q11': 'released', 'Q11-WC': 'released'}"
+    },
+    {
+      "id": "db_cert_ledger",
+      "desc": "复查库 certifications 含甲 R4、乙 R7、乙 R4(WC) 三条",
+      "ok": true,
+      "detail": "[[\"甲\", \"R4\", \"Q11\"], [\"乙\", \"R7\", \"Q11\"], [\"乙\", \"R4\", \"Q11-WC\"]]"
+    },
+    {
+      "id": "db_receipts",
+      "desc": "回执表含确认与两份释放回执",
+      "ok": true,
+      "detail": "['release', 'release', 'review_confirmation']"
+    },
+    {
+      "id": "db_dispatch_jobs",
+      "desc": "投递库存在 RETRY-Q11 / RETRY-Q11-WC 且均完成",
+      "ok": true,
+      "detail": "[{\"reference\": \"RETRY-Q11\", \"worker\": \"retry-node-乙班\", \"done\": 1}, {\"reference\": \"RETRY-Q11-WC\", \"worker\": \"retry-node-wc\", \"done\": 1}]"
+    }
+  ],
+  "key_timestamps": {
+    "seed_at": {
+      "value": "2026-12-12 07:14:24",
+      "ts_iso": "2026-12-12 07:14:24"
+    },
+    "evidence_ids": {
+      "value": {
+        "EV-REP7-R4": 4,
+        "EV-REP7-R7": 5,
+        "EV-REP12-R7": 6
+      },
+      "ts_iso": "2026-12-12 07:14:24"
+    },
+    "quarantine_ids": {
+      "value": {
+        "Q11": 4,
+        "Q11-WC": 5
+      },
+      "ts_iso": "2026-12-12 07:14:24"
+    },
+    "jia_draft_no": {
+      "value": "DRAFT-Q11-甲-33bf4c28",
+      "ts_iso": "2026-12-12 07:14:24"
+    },
+    "pace_jia_opens_r4": {
+      "value": "2026-12-12 07:14:26",
+      "ts_iso": "2026-12-12 07:14:26"
+    },
+    "jia_r4_cert": {
+      "value": {
+        "cert_id": 4,
+        "cert_no": "CERT-Q11-R4-甲-cc327723",
+        "verified_at_iso": "2026-12-12 07:14:26"
+      },
+      "ts_iso": "2026-12-12 07:14:26"
+    },
+    "pace_jia_clicks_confirm": {
+      "value": "2026-12-12 07:14:27",
+      "ts_iso": "2026-12-12 07:14:27"
+    },
+    "jia_original_receipt_no": {
+      "value": "RCV-JIA-Q11-LOST-1797059664",
+      "ts_iso": "2026-12-12 07:14:27"
+    },
+    "jia_lost_submit_client_error": {
+      "value": "RemoteDisconnected: Remote end closed connection without response",
+      "ts_iso": "2026-12-12 07:14:27"
+    },
+    "jia_submit_server_result": {
+      "value": {
+        "receipt_no": "RCV-JIA-Q11-LOST-1797059664",
+        "kind": "review_confirmation",
+        "case_ref": "Q11",
+        "reviewer": "甲",
+        "created_at": 1797059667.246217,
+        "created_at_iso": "2026-12-12 07:14:27",
+        "note": "甲核对 R4 后在视图点确认；网络中断，答复没有返回",
+        "selections": [
+          {
+            "evidence_id": 4,
+            "evidence_uid": "EV-REP7-R4",
+            "code": "R4",
+            "report_key": "报告7",
+            "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+            "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+            "certification_id": 4,
+            "cert_no": "CERT-Q11-R4-甲-cc327723",
+            "verified_by": "甲",
+            "verified_at": 1797059666.018952,
+            "verified_at_iso": "2026-12-12 07:14:26",
+            "checksum_match": true
+          }
+        ],
+        "confirmed_codes": [
+          "R4"
+        ],
+        "case_status": "pending_review",
+        "pending_codes": [
+          "R7"
+        ],
+        "message": "甲 的复查确认已登记（回执 RCV-JIA-Q11-LOST-1797059664）：报告7 R4（甲核证）；仍待核：R7。",
+        "recovery": "复查答复中断时，凭本回执编号调用 GET /api/quarantine-review/receipts/{receipt_no} 恢复。"
+      },
+      "ts_iso": "2026-12-12 07:14:27"
+    },
+    "pre_release_claim": {
+      "value": {
+        "status": 409,
+        "response": {
+          "detail": "暂时没有可领取的投递"
+        },
+        "ts_iso": "2026-12-12 07:14:27"
+      },
+      "ts_iso": "2026-12-12 07:14:27"
+    },
+    "pace_handover_yi_shift": {
+      "value": "2026-12-12 07:14:28",
+      "ts_iso": "2026-12-12 07:14:28"
+    },
+    "yi_r7_cert": {
+      "value": {
+        "cert_id": 5,
+        "cert_no": "CERT-Q11-R7-乙-d4a913f7",
+        "verified_at_iso": "2026-12-12 07:14:28"
+      },
+      "ts_iso": "2026-12-12 07:14:28"
+    },
+    "pace_yi_prepares_wc_attempt": {
+      "value": "2026-12-12 07:14:29",
+      "ts_iso": "2026-12-12 07:14:29"
+    },
+    "wc_blocked_at": {
+      "value": "2026-12-12 07:14:29",
+      "ts_iso": "2026-12-12 07:14:29"
+    },
+    "pace_yi_releases_q11": {
+      "value": "2026-12-12 07:14:31",
+      "ts_iso": "2026-12-12 07:14:31"
+    },
+    "q11_release_request_at": {
+      "value": "2026-12-12 07:14:31",
+      "ts_iso": "2026-12-12 07:14:31"
+    },
+    "q11_release_server_time": {
+      "value": "2026-12-12 07:14:31",
+      "ts_iso": "2026-12-12 07:14:31"
+    },
+    "q11_release_receipt": {
+      "value": "RCV-REL-Q11-YI-1797059671",
+      "ts_iso": "2026-12-12 07:14:31"
+    },
+    "post_release_claim": {
+      "value": {
+        "status": 200,
+        "lease": {
+          "id": 1,
+          "token": "4cca9dd9dae149929ce0bc3c93a4d31c",
+          "expires": 1797059731.3428342
+        },
+        "ts_iso": "2026-12-12 07:14:31"
+      },
+      "ts_iso": "2026-12-12 07:14:31"
+    },
+    "q11_retry_ack_at": {
+      "value": "2026-12-12 07:14:31",
+      "ts_iso": "2026-12-12 07:14:31"
+    },
+    "pace_yi_obtains_r4_original": {
+      "value": "2026-12-12 07:14:32",
+      "ts_iso": "2026-12-12 07:14:32"
+    },
+    "wc_release_at": {
+      "value": "2026-12-12 07:14:32",
+      "ts_iso": "2026-12-12 07:14:32"
+    }
+  },
+  "steps": [
+    {
+      "seq": 1,
+      "name": "健康检查",
+      "ts": 1797059664.7270834,
+      "ts_iso": "2026-12-12 07:14:24",
+      "request": {
+        "method": "GET",
+        "path": "/api/health",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "app": "数据校验规则引擎",
+        "modules": 20
+      },
+      "client_error": null
+    },
+    {
+      "seq": 2,
+      "name": "调用场景重置（清空复查台账/场景隔离记录/RETRY-Q11 投递）",
+      "ts": 1797059664.7490554,
+      "ts_iso": "2026-12-12 07:14:24",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/scenario/reset",
+        "body": {}
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "reset": true
+      },
+      "client_error": null
+    },
+    {
+      "seq": 3,
+      "name": "待审视图页面 /review",
+      "ts": 1797059664.7506618,
+      "ts_iso": "2026-12-12 07:14:24",
+      "request": {
+        "method": "GET",
+        "path": "/review",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "html_chars": 27346,
+        "has_title": true
+      },
+      "client_error": null
+    },
+    {
+      "seq": 4,
+      "name": "幂等播种 Q11/报告7/R4/R7/同号干扰",
+      "ts": 1797059664.7745311,
+      "ts_iso": "2026-12-12 07:14:24",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/scenario/seed",
+        "body": {}
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "evidence_ids": {
+          "EV-REP7-R4": 4,
+          "EV-REP7-R7": 5,
+          "EV-REP12-R7": 6
+        },
+        "cases": [
+          "Q11",
+          "Q11-WC"
+        ],
+        "quarantine_ids": {
+          "Q11": 4,
+          "Q11-WC": 5
+        }
+      },
+      "client_error": null
+    },
+    {
+      "seq": 5,
+      "name": "甲打开 Q11 待审视图",
+      "ts": 1797059664.7900834,
+      "ts_iso": "2026-12-12 07:14:24",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/view?reviewer=%E7%94%B2",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "view": "隔离复查待审视图",
+        "reviewer": "甲",
+        "generated_at": 1797059664.7889538,
+        "generated_at_iso": "2026-12-12 07:14:24",
+        "policy_modes": [
+          "independent",
+          "whole_case"
+        ],
+        "case_count": 2,
+        "cases": [
+          {
+            "case_ref": "Q11",
+            "task_ref": "Q11",
+            "title": "Q11 隔离办件（独立核证主线）",
+            "quarantine_id": 4,
+            "隔离原因": "Q11 校验任务重试 3/3 超限自动隔离；原报告「报告 7」名下 R4、R7 两份复查依据尚未全部完成人工原件核证，证据链不完整。",
+            "释放条件": "1) 按原报告「报告 7」列出全部可核复查依据 R4、R7，逐份核对原件且 sha256 一致；2) 独立核证模式下各依据可由不同审核员分别核证（主管批准 R4 可单独构成有效核证），实际释放以本次视图选定的核证依据为准，回执分别列明甲、乙采用的依据；3) 处置结果同步重试待办后，重试端方可领用执行租约。",
+            "source_report": {
+              "report_key": "报告7",
+              "report_no": "7",
+              "title": "Q11 隔离案原校验报告（报告 7）"
+            },
+            "policy_mode": "independent",
+            "policy_text": "独立核证（各依据可由不同审核员分别核证并采纳）",
+            "status": "pending",
+            "status_text": "待审",
+            "supervisor_rules": [
+              {
+                "rule_id": "SUP-R4-SOLO",
+                "title": "R4 可单独作出有效核证",
+                "granted_by": "主管",
+                "granted_at": "2026-12-12 07:14:24",
+                "detail": "甲打开 Q11 时只有报告 7 的 R4 原件，主管允许这份材料单独作出有效核证；甲据此完成的 R4 核证为已办成的独立核证，不因复查答复中断而失效。"
+              },
+              {
+                "rule_id": "SUP-WHOLE-CASE",
+                "title": "同一审核员核齐两份可整案签收",
+                "granted_by": "主管",
+                "granted_at": "2026-12-12 07:14:24",
+                "detail": "主管认可由同一审核员核齐报告 7 的 R4、R7 两份后作整案签收。"
+              }
+            ],
+            "required_codes": [
+              "R4",
+              "R7"
+            ],
+            "bases": [
+              {
+                "evidence_id": 4,
+                "evidence_uid": "EV-REP7-R4",
+                "code": "R4",
+                "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+                "kind": "原件",
+                "report_key": "报告7",
+                "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+                "certifications": [],
+                "verified_by": [],
+                "certified": false,
+                "current_reviewer_status": "待核",
+                "original_accessible_for_reviewer": true,
+                "access": [
+                  {
+                    "reviewer": "甲",
+                    "shift": "甲班",
+                    "granted_by": "主管",
+                    "reason": "甲打开 Q11 时唯一持有的报告 7 原件；主管批准其单独有效核证。",
+                    "granted_at": 1797059664.7510903,
+                    "granted_at_iso": "2026-12-12 07:14:24"
+                  }
+                ]
+              },
+              {
+                "evidence_id": 5,
+                "evidence_uid": "EV-REP7-R7",
+                "code": "R7",
+                "title": "R7 · 重试链路复核依据（报告7 迟到补传原件）",
+                "kind": "原件",
+                "report_key": "报告7",
+                "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+                "certifications": [],
+                "verified_by": [],
+                "certified": false,
+                "current_reviewer_status": "待核",
+                "original_accessible_for_reviewer": false,
+                "access": []
+              }
+            ],
+            "progress": {
+              "required_total": 2,
+              "required_certified": 0,
+              "pending_codes": [
+                "R4",
+                "R7"
+              ]
+            },
+            "readiness": {
+              "independent": {
+                "ready": false,
+                "missing_codes": [
+                  "R4",
+                  "R7"
+                ],
+                "certified_by": {
+                  "R4": [],
+                  "R7": []
+                }
+              },
+              "whole_case": {
+                "reviewer": "甲",
+                "ready_for_reviewer": null,
+                "missing_for_reviewer": [
+                  "R4",
+                  "R7"
+                ],
+                "eligible_same_reviewer_signers": [],
+                "certified_by": {
+                  "R4": [],
+                  "R7": []
+                }
+              }
+            },
+            "retry_todo": {
+              "todo_no": "TODO-Q11",
+              "case_ref": "Q11",
+              "state": "waiting_release",
+              "state_text": "释放前冻结：不得领用执行租约",
+              "dispatch_reference": "RETRY-Q11",
+              "dispatch_job_id": null,
+              "dispatch_state": null,
+              "dispatch_worker": null,
+              "released_at_iso": null,
+              "disposition": {},
+              "claimable": false
+            },
+            "drafts": [],
+            "recent_events": [],
+            "created_at_iso": "2026-12-12 07:14:24",
+            "released_at_iso": null,
+            "released_by": null,
+            "release_receipt_no": null
+          },
+          {
+            "case_ref": "Q11-WC",
+            "task_ref": "Q11-WC",
+            "title": "Q11 隔离办件（整案签收分支演练）",
+            "quarantine_id": 5,
+            "隔离原因": "Q11 校验任务重试 3/3 超限自动隔离；原报告「报告 7」名下 R4、R7 两份复查依据尚未全部完成人工原件核证，证据链不完整。（本办件按整案签收策略办理）",
+            "释放条件": "整案签收模式：须由同一名审核员亲自取得并核对报告 7 的 R4、R7 两份原件后整案签收；接班审核员仅有他人核证记录而无法打开 R4 原件时，R4 标记「待再核」，不得放行。",
+            "source_report": {
+              "report_key": "报告7",
+              "report_no": "7",
+              "title": "Q11 隔离案原校验报告（报告 7）"
+            },
+            "policy_mode": "whole_case",
+            "policy_text": "整案签收（同一审核员核齐全部依据）",
+            "status": "pending",
+            "status_text": "待审",
+            "supervisor_rules": [
+              {
+                "rule_id": "SUP-R4-SOLO",
+                "title": "R4 可单独作出有效核证",
+                "granted_by": "主管",
+                "granted_at": "2026-12-12 07:14:24",
+                "detail": "甲打开 Q11 时只有报告 7 的 R4 原件，主管允许这份材料单独作出有效核证；甲据此完成的 R4 核证为已办成的独立核证，不因复查答复中断而失效。"
+              },
+              {
+                "rule_id": "SUP-WHOLE-CASE",
+                "title": "同一审核员核齐两份可整案签收",
+                "granted_by": "主管",
+                "granted_at": "2026-12-12 07:14:24",
+                "detail": "主管认可由同一审核员核齐报告 7 的 R4、R7 两份后作整案签收。"
+              }
+            ],
+            "required_codes": [
+              "R4",
+              "R7"
+            ],
+            "bases": [
+              {
+                "evidence_id": 4,
+                "evidence_uid": "EV-REP7-R4",
+                "code": "R4",
+                "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+                "kind": "原件",
+                "report_key": "报告7",
+                "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+                "certifications": [],
+                "verified_by": [],
+                "certified": false,
+                "current_reviewer_status": "待核",
+                "original_accessible_for_reviewer": true,
+                "access": [
+                  {
+                    "reviewer": "甲",
+                    "shift": "甲班",
+                    "granted_by": "主管",
+                    "reason": "甲打开 Q11 时唯一持有的报告 7 原件；主管批准其单独有效核证。",
+                    "granted_at": 1797059664.7510903,
+                    "granted_at_iso": "2026-12-12 07:14:24"
+                  }
+                ]
+              },
+              {
+                "evidence_id": 5,
+                "evidence_uid": "EV-REP7-R7",
+                "code": "R7",
+                "title": "R7 · 重试链路复核依据（报告7 迟到补传原件）",
+                "kind": "原件",
+                "report_key": "报告7",
+                "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+                "certifications": [],
+                "verified_by": [],
+                "certified": false,
+                "current_reviewer_status": "待核",
+                "original_accessible_for_reviewer": false,
+                "access": []
+              }
+            ],
+            "progress": {
+              "required_total": 2,
+              "required_certified": 0,
+              "pending_codes": [
+                "R4",
+                "R7"
+              ]
+            },
+            "readiness": {
+              "independent": {
+                "ready": false,
+                "missing_codes": [
+                  "R4",
+                  "R7"
+                ],
+                "certified_by": {
+                  "R4": [],
+                  "R7": []
+                }
+              },
+              "whole_case": {
+                "reviewer": "甲",
+                "ready_for_reviewer": null,
+                "missing_for_reviewer": [
+                  "R4",
+                  "R7"
+                ],
+                "eligible_same_reviewer_signers": [],
+                "certified_by": {
+                  "R4": [],
+                  "R7": []
+                }
+              }
+            },
+            "retry_todo": {
+              "todo_no": "TODO-Q11-WC",
+              "case_ref": "Q11-WC",
+              "state": "waiting_release",
+              "state_text": "释放前冻结：不得领用执行租约",
+              "dispatch_reference": "RETRY-Q11-WC",
+              "dispatch_job_id": null,
+              "dispatch_state": null,
+              "dispatch_worker": null,
+              "released_at_iso": null,
+              "disposition": {},
+              "claimable": false
+            },
+            "drafts": [],
+            "recent_events": [],
+            "created_at_iso": "2026-12-12 07:14:24",
+            "released_at_iso": null,
+            "released_by": null,
+            "release_receipt_no": null
+          }
+        ]
+      },
+      "client_error": null
+    },
+    {
+      "seq": 6,
+      "name": "甲保存未提交草稿（R4）",
+      "ts": 1797059664.7976248,
+      "ts_iso": "2026-12-12 07:14:24",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/drafts",
+        "body": {
+          "case_ref": "Q11",
+          "reviewer": "甲",
+          "selections": [
+            {
+              "evidence_id": 4
+            }
+          ],
+          "note": "甲班暂存草稿：R7 未到，先存 R4 确认，尚未点最终提交"
+        }
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "draft_no": "DRAFT-Q11-甲-33bf4c28",
+        "draft": {
+          "draft_no": "DRAFT-Q11-甲-33bf4c28",
+          "case_ref": "Q11",
+          "reviewer": "甲",
+          "selections": [
+            {
+              "evidence_id": 4,
+              "evidence_uid": "EV-REP7-R4",
+              "code": "R4",
+              "report_key": "报告7",
+              "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+              "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+            }
+          ],
+          "note": "甲班暂存草稿：R7 未到，先存 R4 确认，尚未点最终提交",
+          "created_at_iso": "2026-12-12 07:14:24",
+          "counts_as_certification": false
+        }
+      },
+      "client_error": null
+    },
+    {
+      "seq": 7,
+      "name": "甲打开报告7 R4 原件",
+      "ts": 1797059666.016033,
+      "ts_iso": "2026-12-12 07:14:26",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/evidence/4/original?reviewer=%E7%94%B2",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "evidence_id": 4,
+        "evidence_uid": "EV-REP7-R4",
+        "code": "R4",
+        "report_key": "报告7",
+        "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+        "reviewer": "甲",
+        "content": "【报告 7 · 原件】\n证据编号：R4\n所属报告：报告 7（report_no=7）\n关联办件：Q11\n材料类型：复查依据原件 / 差异复核记录\n正文：第 4 条校验差异经原始凭证逐行复核，差异可归因于源系统字段截断，复核结论与报告 7 记载一致，可作为 Q11 释放的核证依据。\n核证要求：核对原件且 sha256 与归档件一致。\n",
+        "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+        "granted_by": "主管",
+        "grant_reason": "甲打开 Q11 时唯一持有的报告 7 原件；主管批准其单独有效核证。",
+        "opened_at_iso": "2026-12-12 07:14:26"
+      },
+      "client_error": null
+    },
+    {
+      "seq": 8,
+      "name": "甲核对 R4 并登记核证",
+      "ts": 1797059666.0264666,
+      "ts_iso": "2026-12-12 07:14:26",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/evidence/4/verify",
+        "body": {
+          "case_ref": "Q11",
+          "reviewer": "甲",
+          "presented_sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+          "note": "甲核对报告7 R4 原件，内容指纹一致"
+        }
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "replayed": false,
+        "certification": {
+          "certification_id": 4,
+          "cert_no": "CERT-Q11-R4-甲-cc327723",
+          "case_ref": "Q11",
+          "evidence_id": 4,
+          "report_key": "报告7",
+          "code": "R4",
+          "verified_by": "甲",
+          "checksum_match": true,
+          "note": "甲核对报告7 R4 原件，内容指纹一致",
+          "verified_at": 1797059666.018952,
+          "verified_at_iso": "2026-12-12 07:14:26"
+        },
+        "case": {
+          "case_ref": "Q11",
+          "task_ref": "Q11",
+          "title": "Q11 隔离办件（独立核证主线）",
+          "quarantine_id": 4,
+          "隔离原因": "Q11 校验任务重试 3/3 超限自动隔离；原报告「报告 7」名下 R4、R7 两份复查依据尚未全部完成人工原件核证，证据链不完整。",
+          "释放条件": "1) 按原报告「报告 7」列出全部可核复查依据 R4、R7，逐份核对原件且 sha256 一致；2) 独立核证模式下各依据可由不同审核员分别核证（主管批准 R4 可单独构成有效核证），实际释放以本次视图选定的核证依据为准，回执分别列明甲、乙采用的依据；3) 处置结果同步重试待办后，重试端方可领用执行租约。",
+          "source_report": {
+            "report_key": "报告7",
+            "report_no": "7",
+            "title": "Q11 隔离案原校验报告（报告 7）"
+          },
+          "policy_mode": "independent",
+          "policy_text": "独立核证（各依据可由不同审核员分别核证并采纳）",
+          "status": "pending",
+          "status_text": "待审",
+          "supervisor_rules": [
+            {
+              "rule_id": "SUP-R4-SOLO",
+              "title": "R4 可单独作出有效核证",
+              "granted_by": "主管",
+              "granted_at": "2026-12-12 07:14:24",
+              "detail": "甲打开 Q11 时只有报告 7 的 R4 原件，主管允许这份材料单独作出有效核证；甲据此完成的 R4 核证为已办成的独立核证，不因复查答复中断而失效。"
+            },
+            {
+              "rule_id": "SUP-WHOLE-CASE",
+              "title": "同一审核员核齐两份可整案签收",
+              "granted_by": "主管",
+              "granted_at": "2026-12-12 07:14:24",
+              "detail": "主管认可由同一审核员核齐报告 7 的 R4、R7 两份后作整案签收。"
+            }
+          ],
+          "required_codes": [
+            "R4",
+            "R7"
+          ],
+          "bases": [
+            {
+              "evidence_id": 4,
+              "evidence_uid": "EV-REP7-R4",
+              "code": "R4",
+              "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+              "kind": "原件",
+              "report_key": "报告7",
+              "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+              "certifications": [
+                {
+                  "certification_id": 4,
+                  "cert_no": "CERT-Q11-R4-甲-cc327723",
+                  "case_ref": "Q11",
+                  "evidence_id": 4,
+                  "report_key": "报告7",
+                  "code": "R4",
+                  "verified_by": "甲",
+                  "checksum_match": true,
+                  "note": "甲核对报告7 R4 原件，内容指纹一致",
+                  "verified_at": 1797059666.018952,
+                  "verified_at_iso": "2026-12-12 07:14:26"
+                }
+              ],
+              "verified_by": [
+                "甲"
+              ],
+              "certified": true,
+              "current_reviewer_status": "已核",
+              "original_accessible_for_reviewer": true,
+              "access": [
+                {
+                  "reviewer": "甲",
+                  "shift": "甲班",
+                  "granted_by": "主管",
+                  "reason": "甲打开 Q11 时唯一持有的报告 7 原件；主管批准其单独有效核证。",
+                  "granted_at": 1797059664.7510903,
+                  "granted_at_iso": "2026-12-12 07:14:24"
+                }
+              ]
+            },
+            {
+              "evidence_id": 5,
+              "evidence_uid": "EV-REP7-R7",
+              "code": "R7",
+              "title": "R7 · 重试链路复核依据（报告7 迟到补传原件）",
+              "kind": "原件",
+              "report_key": "报告7",
+              "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+              "certifications": [],
+              "verified_by": [],
+              "certified": false,
+              "current_reviewer_status": "待核",
+              "original_accessible_for_reviewer": false,
+              "access": []
+            }
+          ],
+          "progress": {
+            "required_total": 2,
+            "required_certified": 1,
+            "pending_codes": [
+              "R7"
+            ]
+          },
+          "readiness": {
+            "independent": {
+              "ready": false,
+              "missing_codes": [
+                "R7"
+              ],
+              "certified_by": {
+                "R4": [
+                  "甲"
+                ],
+                "R7": []
+              }
+            },
+            "whole_case": {
+              "reviewer": "甲",
+              "ready_for_reviewer": null,
+              "missing_for_reviewer": [
+                "R7"
+              ],
+              "eligible_same_reviewer_signers": [],
+              "certified_by": {
+                "R4": [
+                  "甲"
+                ],
+                "R7": []
+              }
+            }
+          },
+          "retry_todo": {
+            "todo_no": "TODO-Q11",
+            "case_ref": "Q11",
+            "state": "waiting_release",
+            "state_text": "释放前冻结：不得领用执行租约",
+            "dispatch_reference": "RETRY-Q11",
+            "dispatch_job_id": null,
+            "dispatch_state": null,
+            "dispatch_worker": null,
+            "released_at_iso": null,
+            "disposition": {},
+            "claimable": false
+          },
+          "drafts": [
+            {
+              "draft_no": "DRAFT-Q11-甲-33bf4c28",
+              "reviewer": "甲",
+              "selections": [
+                {
+                  "evidence_id": 4,
+                  "evidence_uid": "EV-REP7-R4",
+                  "code": "R4",
+                  "report_key": "报告7",
+                  "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+                  "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+                }
+              ],
+              "note": "甲班暂存草稿：R7 未到，先存 R4 确认，尚未点最终提交",
+              "created_at_iso": "2026-12-12 07:14:24",
+              "counts_as_certification": false
+            }
+          ],
+          "recent_events": [
+            {
+              "event_type": "draft_saved",
+              "actor": "甲",
+              "detail": {
+                "case_ref": "Q11",
+                "draft_no": "DRAFT-Q11-甲-33bf4c28",
+                "codes": [
+                  "R4"
+                ],
+                "warning": "草稿不构成核证，不能替其他审核员签收"
+              },
+              "at_iso": "2026-12-12 07:14:24"
+            },
+            {
+              "event_type": "verify",
+              "actor": "甲",
+              "detail": {
+                "case_ref": "Q11",
+                "evidence_id": 4,
+                "code": "R4",
+                "report_key": "报告7",
+                "cert_no": "CERT-Q11-R4-甲-cc327723",
+                "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+              },
+              "at_iso": "2026-12-12 07:14:26"
+            }
+          ],
+          "created_at_iso": "2026-12-12 07:14:24",
+          "released_at_iso": null,
+          "released_by": null,
+          "release_receipt_no": null
+        }
+      },
+      "client_error": null
+    },
+    {
+      "seq": 9,
+      "name": "甲尝试打开 R7（应 403）",
+      "ts": 1797059666.0297976,
+      "ts_iso": "2026-12-12 07:14:26",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/evidence/5/original?reviewer=%E7%94%B2",
+        "body": null
+      },
+      "response_status": 403,
+      "response": {
+        "detail": {
+          "error_code": "ORIGINAL_ACCESS_DENIED",
+          "message": "审核员 甲 当前班次无权打开 报告7 的 R7 原件；可查看该依据的核证记录，但不能代替原件核对。",
+          "evidence_id": 5,
+          "code": "R7",
+          "report_key": "报告7",
+          "reviewer": "甲"
+        }
+      },
+      "client_error": null
+    },
+    {
+      "seq": 10,
+      "name": "甲尝试核对 R7（应 403）",
+      "ts": 1797059666.0336075,
+      "ts_iso": "2026-12-12 07:14:26",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/evidence/5/verify",
+        "body": {
+          "case_ref": "Q11",
+          "reviewer": "甲",
+          "presented_sha256": "x"
+        }
+      },
+      "response_status": 403,
+      "response": {
+        "detail": {
+          "error_code": "ORIGINAL_ACCESS_DENIED",
+          "message": "甲 当前打不开 报告7 的 R7 原件，无法完成核对核证（可查看已有核证记录）。",
+          "evidence_id": 5,
+          "code": "R7",
+          "reviewer": "甲"
+        }
+      },
+      "client_error": null
+    },
+    {
+      "seq": 11,
+      "name": "甲视图确认提交（代理丢弃答复，模拟中断）",
+      "ts": 1797059667.249859,
+      "ts_iso": "2026-12-12 07:14:27",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/submit",
+        "body": {
+          "case_ref": "Q11",
+          "reviewer": "甲",
+          "selections": [
+            {
+              "evidence_id": 4
+            }
+          ],
+          "receipt_no": "RCV-JIA-Q11-LOST-1797059664",
+          "idempotency_key": "RCV-JIA-Q11-LOST-1797059664",
+          "note": "甲核对 R4 后在视图点确认；网络中断，答复没有返回"
+        }
+      },
+      "response_status": 200,
+      "response": {
+        "receipt_no": "RCV-JIA-Q11-LOST-1797059664",
+        "kind": "review_confirmation",
+        "case_ref": "Q11",
+        "reviewer": "甲",
+        "created_at": 1797059667.246217,
+        "created_at_iso": "2026-12-12 07:14:27",
+        "note": "甲核对 R4 后在视图点确认；网络中断，答复没有返回",
+        "selections": [
+          {
+            "evidence_id": 4,
+            "evidence_uid": "EV-REP7-R4",
+            "code": "R4",
+            "report_key": "报告7",
+            "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+            "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+            "certification_id": 4,
+            "cert_no": "CERT-Q11-R4-甲-cc327723",
+            "verified_by": "甲",
+            "verified_at": 1797059666.018952,
+            "verified_at_iso": "2026-12-12 07:14:26",
+            "checksum_match": true
+          }
+        ],
+        "confirmed_codes": [
+          "R4"
+        ],
+        "case_status": "pending_review",
+        "pending_codes": [
+          "R7"
+        ],
+        "message": "甲 的复查确认已登记（回执 RCV-JIA-Q11-LOST-1797059664）：报告7 R4（甲核证）；仍待核：R7。",
+        "recovery": "复查答复中断时，凭本回执编号调用 GET /api/quarantine-review/receipts/{receipt_no} 恢复。"
+      },
+      "client_error": "RemoteDisconnected: Remote end closed connection without response",
+      "proxy_capture": {
+        "path": "/api/quarantine-review/submit",
+        "status": 200,
+        "body": "{\"receipt_no\":\"RCV-JIA-Q11-LOST-1797059664\",\"kind\":\"review_confirmation\",\"case_ref\":\"Q11\",\"reviewer\":\"甲\",\"created_at\":1797059667.246217,\"created_at_iso\":\"2026-12-12 07:14:27\",\"note\":\"甲核对 R4 后在视图点确认；网络中断，答复没有返回\",\"selections\":[{\"evidence_id\":4,\"evidence_uid\":\"EV-REP7-R4\",\"code\":\"R4\",\"report_key\":\"报告7\",\"title\":\"R4 · 第 4 条差异复核依据（报告7 原件）\",\"sha256\":\"8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969\",\"certification_id\":4,\"cert_no\":\"CERT-Q11-R4-甲-cc327723\",\"verified_by\":\"甲\",\"verified_at\":1797059666.018952,\"verified_at_iso\":\"2026-12-12 07:14:26\",\"checksum_match\":true}],\"confirmed_codes\":[\"R4\"],\"case_status\":\"pending_review\",\"pending_codes\":[\"R7\"],\"message\":\"甲 的复查确认已登记（回执 RCV-JIA-Q11-LOST-1797059664）：报告7 R4（甲核证）；仍待核：R7。\",\"recovery\":\"复查答复中断时，凭本回执编号调用 GET /api/quarantine-review/receipts/{receipt_no} 恢复。\"}",
+        "ts": 1797059667.249686
+      }
+    },
+    {
+      "seq": 12,
+      "name": "凭原回执恢复甲的复查答复",
+      "ts": 1797059667.2508411,
+      "ts_iso": "2026-12-12 07:14:27",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/receipts/RCV-JIA-Q11-LOST-1797059664",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "receipt_no": "RCV-JIA-Q11-LOST-1797059664",
+        "kind": "review_confirmation",
+        "case_ref": "Q11",
+        "reviewer": "甲",
+        "created_at": 1797059667.246217,
+        "created_at_iso": "2026-12-12 07:14:27",
+        "note": "甲核对 R4 后在视图点确认；网络中断，答复没有返回",
+        "selections": [
+          {
+            "evidence_id": 4,
+            "evidence_uid": "EV-REP7-R4",
+            "code": "R4",
+            "report_key": "报告7",
+            "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+            "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+            "certification_id": 4,
+            "cert_no": "CERT-Q11-R4-甲-cc327723",
+            "verified_by": "甲",
+            "verified_at": 1797059666.018952,
+            "verified_at_iso": "2026-12-12 07:14:26",
+            "checksum_match": true
+          }
+        ],
+        "confirmed_codes": [
+          "R4"
+        ],
+        "case_status": "pending_review",
+        "pending_codes": [
+          "R7"
+        ],
+        "message": "甲 的复查确认已登记（回执 RCV-JIA-Q11-LOST-1797059664）：报告7 R4（甲核证）；仍待核：R7。",
+        "recovery": "复查答复中断时，凭本回执编号调用 GET /api/quarantine-review/receipts/{receipt_no} 恢复。"
+      },
+      "client_error": null
+    },
+    {
+      "seq": 13,
+      "name": "POST /recover 同回执恢复",
+      "ts": 1797059667.2517042,
+      "ts_iso": "2026-12-12 07:14:27",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/recover",
+        "body": {
+          "receipt_no": "RCV-JIA-Q11-LOST-1797059664"
+        }
+      },
+      "response_status": 200,
+      "response": {
+        "receipt_no": "RCV-JIA-Q11-LOST-1797059664",
+        "kind": "review_confirmation",
+        "case_ref": "Q11",
+        "reviewer": "甲",
+        "created_at": 1797059667.246217,
+        "created_at_iso": "2026-12-12 07:14:27",
+        "note": "甲核对 R4 后在视图点确认；网络中断，答复没有返回",
+        "selections": [
+          {
+            "evidence_id": 4,
+            "evidence_uid": "EV-REP7-R4",
+            "code": "R4",
+            "report_key": "报告7",
+            "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+            "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+            "certification_id": 4,
+            "cert_no": "CERT-Q11-R4-甲-cc327723",
+            "verified_by": "甲",
+            "verified_at": 1797059666.018952,
+            "verified_at_iso": "2026-12-12 07:14:26",
+            "checksum_match": true
+          }
+        ],
+        "confirmed_codes": [
+          "R4"
+        ],
+        "case_status": "pending_review",
+        "pending_codes": [
+          "R7"
+        ],
+        "message": "甲 的复查确认已登记（回执 RCV-JIA-Q11-LOST-1797059664）：报告7 R4（甲核证）；仍待核：R7。",
+        "recovery": "复查答复中断时，凭本回执编号调用 GET /api/quarantine-review/receipts/{receipt_no} 恢复。"
+      },
+      "client_error": null
+    },
+    {
+      "seq": 14,
+      "name": "同回执重复提交（幂等，不重复核证/回执）",
+      "ts": 1797059667.2525094,
+      "ts_iso": "2026-12-12 07:14:27",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/submit",
+        "body": {
+          "case_ref": "Q11",
+          "reviewer": "甲",
+          "selections": [
+            {
+              "evidence_id": 4
+            }
+          ],
+          "receipt_no": "RCV-JIA-Q11-LOST-1797059664",
+          "idempotency_key": "RCV-JIA-Q11-LOST-1797059664"
+        }
+      },
+      "response_status": 200,
+      "response": {
+        "receipt_no": "RCV-JIA-Q11-LOST-1797059664",
+        "kind": "review_confirmation",
+        "case_ref": "Q11",
+        "reviewer": "甲",
+        "created_at": 1797059667.246217,
+        "created_at_iso": "2026-12-12 07:14:27",
+        "note": "甲核对 R4 后在视图点确认；网络中断，答复没有返回",
+        "selections": [
+          {
+            "evidence_id": 4,
+            "evidence_uid": "EV-REP7-R4",
+            "code": "R4",
+            "report_key": "报告7",
+            "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+            "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+            "certification_id": 4,
+            "cert_no": "CERT-Q11-R4-甲-cc327723",
+            "verified_by": "甲",
+            "verified_at": 1797059666.018952,
+            "verified_at_iso": "2026-12-12 07:14:26",
+            "checksum_match": true
+          }
+        ],
+        "confirmed_codes": [
+          "R4"
+        ],
+        "case_status": "pending_review",
+        "pending_codes": [
+          "R7"
+        ],
+        "message": "甲 的复查确认已登记（回执 RCV-JIA-Q11-LOST-1797059664）：报告7 R4（甲核证）；仍待核：R7。",
+        "recovery": "复查答复中断时，凭本回执编号调用 GET /api/quarantine-review/receipts/{receipt_no} 恢复。",
+        "replayed": true
+      },
+      "client_error": null
+    },
+    {
+      "seq": 15,
+      "name": "乙接班查看 Q11 视图（R4 核证记录可见）",
+      "ts": 1797059667.2542903,
+      "ts_iso": "2026-12-12 07:14:27",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/cases/Q11?reviewer=%E4%B9%99",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "case": {
+          "case_ref": "Q11",
+          "task_ref": "Q11",
+          "title": "Q11 隔离办件（独立核证主线）",
+          "quarantine_id": 4,
+          "隔离原因": "Q11 校验任务重试 3/3 超限自动隔离；原报告「报告 7」名下 R4、R7 两份复查依据尚未全部完成人工原件核证，证据链不完整。",
+          "释放条件": "1) 按原报告「报告 7」列出全部可核复查依据 R4、R7，逐份核对原件且 sha256 一致；2) 独立核证模式下各依据可由不同审核员分别核证（主管批准 R4 可单独构成有效核证），实际释放以本次视图选定的核证依据为准，回执分别列明甲、乙采用的依据；3) 处置结果同步重试待办后，重试端方可领用执行租约。",
+          "source_report": {
+            "report_key": "报告7",
+            "report_no": "7",
+            "title": "Q11 隔离案原校验报告（报告 7）"
+          },
+          "policy_mode": "independent",
+          "policy_text": "独立核证（各依据可由不同审核员分别核证并采纳）",
+          "status": "pending",
+          "status_text": "待审",
+          "supervisor_rules": [
+            {
+              "rule_id": "SUP-R4-SOLO",
+              "title": "R4 可单独作出有效核证",
+              "granted_by": "主管",
+              "granted_at": "2026-12-12 07:14:24",
+              "detail": "甲打开 Q11 时只有报告 7 的 R4 原件，主管允许这份材料单独作出有效核证；甲据此完成的 R4 核证为已办成的独立核证，不因复查答复中断而失效。"
+            },
+            {
+              "rule_id": "SUP-WHOLE-CASE",
+              "title": "同一审核员核齐两份可整案签收",
+              "granted_by": "主管",
+              "granted_at": "2026-12-12 07:14:24",
+              "detail": "主管认可由同一审核员核齐报告 7 的 R4、R7 两份后作整案签收。"
+            }
+          ],
+          "required_codes": [
+            "R4",
+            "R7"
+          ],
+          "bases": [
+            {
+              "evidence_id": 4,
+              "evidence_uid": "EV-REP7-R4",
+              "code": "R4",
+              "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+              "kind": "原件",
+              "report_key": "报告7",
+              "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+              "certifications": [
+                {
+                  "certification_id": 4,
+                  "cert_no": "CERT-Q11-R4-甲-cc327723",
+                  "case_ref": "Q11",
+                  "evidence_id": 4,
+                  "report_key": "报告7",
+                  "code": "R4",
+                  "verified_by": "甲",
+                  "checksum_match": true,
+                  "note": "甲核对报告7 R4 原件，内容指纹一致",
+                  "verified_at": 1797059666.018952,
+                  "verified_at_iso": "2026-12-12 07:14:26"
+                }
+              ],
+              "verified_by": [
+                "甲"
+              ],
+              "certified": true,
+              "current_reviewer_status": "待再核",
+              "original_accessible_for_reviewer": false,
+              "access": [
+                {
+                  "reviewer": "甲",
+                  "shift": "甲班",
+                  "granted_by": "主管",
+                  "reason": "甲打开 Q11 时唯一持有的报告 7 原件；主管批准其单独有效核证。",
+                  "granted_at": 1797059664.7510903,
+                  "granted_at_iso": "2026-12-12 07:14:24"
+                }
+              ]
+            },
+            {
+              "evidence_id": 5,
+              "evidence_uid": "EV-REP7-R7",
+              "code": "R7",
+              "title": "R7 · 重试链路复核依据（报告7 迟到补传原件）",
+              "kind": "原件",
+              "report_key": "报告7",
+              "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+              "certifications": [],
+              "verified_by": [],
+              "certified": false,
+              "current_reviewer_status": "待核",
+              "original_accessible_for_reviewer": false,
+              "access": []
+            }
+          ],
+          "progress": {
+            "required_total": 2,
+            "required_certified": 1,
+            "pending_codes": [
+              "R7"
+            ]
+          },
+          "readiness": {
+            "independent": {
+              "ready": false,
+              "missing_codes": [
+                "R7"
+              ],
+              "certified_by": {
+                "R4": [
+                  "甲"
+                ],
+                "R7": []
+              }
+            },
+            "whole_case": {
+              "reviewer": "乙",
+              "ready_for_reviewer": null,
+              "missing_for_reviewer": [
+                "R4",
+                "R7"
+              ],
+              "eligible_same_reviewer_signers": [],
+              "certified_by": {
+                "R4": [
+                  "甲"
+                ],
+                "R7": []
+              }
+            }
+          },
+          "retry_todo": {
+            "todo_no": "TODO-Q11",
+            "case_ref": "Q11",
+            "state": "waiting_release",
+            "state_text": "释放前冻结：不得领用执行租约",
+            "dispatch_reference": "RETRY-Q11",
+            "dispatch_job_id": null,
+            "dispatch_state": null,
+            "dispatch_worker": null,
+            "released_at_iso": null,
+            "disposition": {},
+            "claimable": false
+          },
+          "drafts": [
+            {
+              "draft_no": "DRAFT-Q11-甲-33bf4c28",
+              "reviewer": "甲",
+              "selections": [
+                {
+                  "evidence_id": 4,
+                  "evidence_uid": "EV-REP7-R4",
+                  "code": "R4",
+                  "report_key": "报告7",
+                  "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+                  "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+                }
+              ],
+              "note": "甲班暂存草稿：R7 未到，先存 R4 确认，尚未点最终提交",
+              "created_at_iso": "2026-12-12 07:14:24",
+              "counts_as_certification": false
+            }
+          ],
+          "recent_events": [
+            {
+              "event_type": "draft_saved",
+              "actor": "甲",
+              "detail": {
+                "case_ref": "Q11",
+                "draft_no": "DRAFT-Q11-甲-33bf4c28",
+                "codes": [
+                  "R4"
+                ],
+                "warning": "草稿不构成核证，不能替其他审核员签收"
+              },
+              "at_iso": "2026-12-12 07:14:24"
+            },
+            {
+              "event_type": "verify",
+              "actor": "甲",
+              "detail": {
+                "case_ref": "Q11",
+                "evidence_id": 4,
+                "code": "R4",
+                "report_key": "报告7",
+                "cert_no": "CERT-Q11-R4-甲-cc327723",
+                "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+              },
+              "at_iso": "2026-12-12 07:14:26"
+            },
+            {
+              "event_type": "submit_confirmation",
+              "actor": "甲",
+              "detail": {
+                "case_ref": "Q11",
+                "receipt_no": "RCV-JIA-Q11-LOST-1797059664",
+                "codes": [
+                  "R4"
+                ],
+                "pending_codes": [
+                  "R7"
+                ]
+              },
+              "at_iso": "2026-12-12 07:14:27"
+            }
+          ],
+          "created_at_iso": "2026-12-12 07:14:24",
+          "released_at_iso": null,
+          "released_by": null,
+          "release_receipt_no": null
+        }
+      },
+      "client_error": null
+    },
+    {
+      "seq": 16,
+      "name": "Q11 台账事件流",
+      "ts": 1797059667.2551856,
+      "ts_iso": "2026-12-12 07:14:27",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/events?case_ref=Q11",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "events": [
+          {
+            "id": 14,
+            "case_ref": "Q11",
+            "event_type": "submit_confirmation",
+            "actor": "甲",
+            "detail": {
+              "case_ref": "Q11",
+              "receipt_no": "RCV-JIA-Q11-LOST-1797059664",
+              "codes": [
+                "R4"
+              ],
+              "pending_codes": [
+                "R7"
+              ]
+            },
+            "at": 1797059667.2470922,
+            "at_iso": "2026-12-12 07:14:27"
+          },
+          {
+            "id": 13,
+            "case_ref": "Q11",
+            "event_type": "verify",
+            "actor": "甲",
+            "detail": {
+              "case_ref": "Q11",
+              "evidence_id": 4,
+              "code": "R4",
+              "report_key": "报告7",
+              "cert_no": "CERT-Q11-R4-甲-cc327723",
+              "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+            },
+            "at": 1797059666.020285,
+            "at_iso": "2026-12-12 07:14:26"
+          },
+          {
+            "id": 12,
+            "case_ref": "Q11",
+            "event_type": "draft_saved",
+            "actor": "甲",
+            "detail": {
+              "case_ref": "Q11",
+              "draft_no": "DRAFT-Q11-甲-33bf4c28",
+              "codes": [
+                "R4"
+              ],
+              "warning": "草稿不构成核证，不能替其他审核员签收"
+            },
+            "at": 1797059664.7954302,
+            "at_iso": "2026-12-12 07:14:24"
+          }
+        ]
+      },
+      "client_error": null
+    },
+    {
+      "seq": 17,
+      "name": "释放前查看重试待办",
+      "ts": 1797059667.2566588,
+      "ts_iso": "2026-12-12 07:14:27",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/retry-todos",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "todos": [
+          {
+            "todo_no": "TODO-Q11",
+            "case_ref": "Q11",
+            "state": "waiting_release",
+            "state_text": "释放前冻结：不得领用执行租约",
+            "dispatch_reference": "RETRY-Q11",
+            "dispatch_job_id": null,
+            "dispatch_state": null,
+            "dispatch_worker": null,
+            "released_at_iso": null,
+            "disposition": {},
+            "claimable": false
+          },
+          {
+            "todo_no": "TODO-Q11-WC",
+            "case_ref": "Q11-WC",
+            "state": "waiting_release",
+            "state_text": "释放前冻结：不得领用执行租约",
+            "dispatch_reference": "RETRY-Q11-WC",
+            "dispatch_job_id": null,
+            "dispatch_state": null,
+            "dispatch_worker": null,
+            "released_at_iso": null,
+            "disposition": {},
+            "claimable": false
+          }
+        ]
+      },
+      "client_error": null
+    },
+    {
+      "seq": 18,
+      "name": "释放前列举投递任务（应无 RETRY-Q11）",
+      "ts": 1797059667.2573962,
+      "ts_iso": "2026-12-12 07:14:27",
+      "request": {
+        "method": "GET",
+        "path": "/api/dispatch/jobs",
+        "body": null
+      },
+      "response_status": 200,
+      "response": [],
+      "client_error": null
+    },
+    {
+      "seq": 19,
+      "name": "释放前重试端尝试领用（应 409，不发租约）",
+      "ts": 1797059667.258292,
+      "ts_iso": "2026-12-12 07:14:27",
+      "request": {
+        "method": "POST",
+        "path": "/api/dispatch/claim",
+        "body": {
+          "worker": "retry-probe-before-release"
+        }
+      },
+      "response_status": 409,
+      "response": {
+        "detail": "暂时没有可领取的投递"
+      },
+      "client_error": null
+    },
+    {
+      "seq": 20,
+      "name": "登记迟到 R7 原件对乙授权",
+      "ts": 1797059668.8702488,
+      "ts_iso": "2026-12-12 07:14:28",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/scenario/access-grants",
+        "body": {
+          "evidence_id": 5,
+          "reviewer": "乙",
+          "shift": "乙班",
+          "granted_by": "主管（夜班交接）",
+          "reason": "迟到的报告7 R7 原件补传至乙班"
+        }
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "grant": {
+          "id": 5,
+          "evidence_id": 5,
+          "reviewer": "乙",
+          "shift": "乙班",
+          "granted_by": "主管（夜班交接）",
+          "reason": "迟到的报告7 R7 原件补传至乙班",
+          "active": 1,
+          "granted_at": 1797059668.8634462,
+          "revoked_at": null
+        },
+        "granted_at_iso": "2026-12-12 07:14:28"
+      },
+      "client_error": null
+    },
+    {
+      "seq": 21,
+      "name": "乙尝试打开 R4 原件（本班应 403）",
+      "ts": 1797059668.8825955,
+      "ts_iso": "2026-12-12 07:14:28",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/evidence/4/original?reviewer=%E4%B9%99",
+        "body": null
+      },
+      "response_status": 403,
+      "response": {
+        "detail": {
+          "error_code": "ORIGINAL_ACCESS_DENIED",
+          "message": "审核员 乙 当前班次无权打开 报告7 的 R4 原件；可查看该依据的核证记录，但不能代替原件核对。",
+          "evidence_id": 4,
+          "code": "R4",
+          "report_key": "报告7",
+          "reviewer": "乙"
+        }
+      },
+      "client_error": null
+    },
+    {
+      "seq": 22,
+      "name": "乙尝试核 R4（无原件，应 403）",
+      "ts": 1797059668.8852892,
+      "ts_iso": "2026-12-12 07:14:28",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/evidence/4/verify",
+        "body": {
+          "case_ref": "Q11",
+          "reviewer": "乙",
+          "presented_sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+        }
+      },
+      "response_status": 403,
+      "response": {
+        "detail": {
+          "error_code": "ORIGINAL_ACCESS_DENIED",
+          "message": "乙 当前打不开 报告7 的 R4 原件，无法完成核对核证（可查看已有核证记录）。",
+          "evidence_id": 4,
+          "code": "R4",
+          "reviewer": "乙"
+        }
+      },
+      "client_error": null
+    },
+    {
+      "seq": 23,
+      "name": "乙打开报告7 R7 原件",
+      "ts": 1797059668.8876886,
+      "ts_iso": "2026-12-12 07:14:28",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/evidence/5/original?reviewer=%E4%B9%99",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "evidence_id": 5,
+        "evidence_uid": "EV-REP7-R7",
+        "code": "R7",
+        "report_key": "报告7",
+        "title": "R7 · 重试链路复核依据（报告7 迟到补传原件）",
+        "reviewer": "乙",
+        "content": "【报告 7 · 原件】\n证据编号：R7\n所属报告：报告 7（report_no=7）\n关联办件：Q11\n材料类型：迟到补传的复查依据原件 / 重试链路复核记录\n正文：第 7 条重试失败链路记录显示，超限由退避窗口内重复领取造成；补传原件与报告 7 归档件同版，逐行核对一致后可作为 Q11 释放依据。\n补传说明：乙接班班次收到；即使其他报告存在同号 R7，也只使用报告 7 本原件。\n",
+        "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+        "granted_by": "主管（夜班交接）",
+        "grant_reason": "迟到的报告7 R7 原件补传至乙班",
+        "opened_at_iso": "2026-12-12 07:14:28"
+      },
+      "client_error": null
+    },
+    {
+      "seq": 24,
+      "name": "乙核对 R7 并登记核证",
+      "ts": 1797059668.89707,
+      "ts_iso": "2026-12-12 07:14:28",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/evidence/5/verify",
+        "body": {
+          "case_ref": "Q11",
+          "reviewer": "乙",
+          "presented_sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+          "note": "乙核对迟到补传的报告7 R7 原件"
+        }
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "replayed": false,
+        "certification": {
+          "certification_id": 5,
+          "cert_no": "CERT-Q11-R7-乙-d4a913f7",
+          "case_ref": "Q11",
+          "evidence_id": 5,
+          "report_key": "报告7",
+          "code": "R7",
+          "verified_by": "乙",
+          "checksum_match": true,
+          "note": "乙核对迟到补传的报告7 R7 原件",
+          "verified_at": 1797059668.8897128,
+          "verified_at_iso": "2026-12-12 07:14:28"
+        },
+        "case": {
+          "case_ref": "Q11",
+          "task_ref": "Q11",
+          "title": "Q11 隔离办件（独立核证主线）",
+          "quarantine_id": 4,
+          "隔离原因": "Q11 校验任务重试 3/3 超限自动隔离；原报告「报告 7」名下 R4、R7 两份复查依据尚未全部完成人工原件核证，证据链不完整。",
+          "释放条件": "1) 按原报告「报告 7」列出全部可核复查依据 R4、R7，逐份核对原件且 sha256 一致；2) 独立核证模式下各依据可由不同审核员分别核证（主管批准 R4 可单独构成有效核证），实际释放以本次视图选定的核证依据为准，回执分别列明甲、乙采用的依据；3) 处置结果同步重试待办后，重试端方可领用执行租约。",
+          "source_report": {
+            "report_key": "报告7",
+            "report_no": "7",
+            "title": "Q11 隔离案原校验报告（报告 7）"
+          },
+          "policy_mode": "independent",
+          "policy_text": "独立核证（各依据可由不同审核员分别核证并采纳）",
+          "status": "pending",
+          "status_text": "待审",
+          "supervisor_rules": [
+            {
+              "rule_id": "SUP-R4-SOLO",
+              "title": "R4 可单独作出有效核证",
+              "granted_by": "主管",
+              "granted_at": "2026-12-12 07:14:24",
+              "detail": "甲打开 Q11 时只有报告 7 的 R4 原件，主管允许这份材料单独作出有效核证；甲据此完成的 R4 核证为已办成的独立核证，不因复查答复中断而失效。"
+            },
+            {
+              "rule_id": "SUP-WHOLE-CASE",
+              "title": "同一审核员核齐两份可整案签收",
+              "granted_by": "主管",
+              "granted_at": "2026-12-12 07:14:24",
+              "detail": "主管认可由同一审核员核齐报告 7 的 R4、R7 两份后作整案签收。"
+            }
+          ],
+          "required_codes": [
+            "R4",
+            "R7"
+          ],
+          "bases": [
+            {
+              "evidence_id": 4,
+              "evidence_uid": "EV-REP7-R4",
+              "code": "R4",
+              "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+              "kind": "原件",
+              "report_key": "报告7",
+              "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+              "certifications": [
+                {
+                  "certification_id": 4,
+                  "cert_no": "CERT-Q11-R4-甲-cc327723",
+                  "case_ref": "Q11",
+                  "evidence_id": 4,
+                  "report_key": "报告7",
+                  "code": "R4",
+                  "verified_by": "甲",
+                  "checksum_match": true,
+                  "note": "甲核对报告7 R4 原件，内容指纹一致",
+                  "verified_at": 1797059666.018952,
+                  "verified_at_iso": "2026-12-12 07:14:26"
+                }
+              ],
+              "verified_by": [
+                "甲"
+              ],
+              "certified": true,
+              "current_reviewer_status": "待再核",
+              "original_accessible_for_reviewer": false,
+              "access": [
+                {
+                  "reviewer": "甲",
+                  "shift": "甲班",
+                  "granted_by": "主管",
+                  "reason": "甲打开 Q11 时唯一持有的报告 7 原件；主管批准其单独有效核证。",
+                  "granted_at": 1797059664.7510903,
+                  "granted_at_iso": "2026-12-12 07:14:24"
+                }
+              ]
+            },
+            {
+              "evidence_id": 5,
+              "evidence_uid": "EV-REP7-R7",
+              "code": "R7",
+              "title": "R7 · 重试链路复核依据（报告7 迟到补传原件）",
+              "kind": "原件",
+              "report_key": "报告7",
+              "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+              "certifications": [
+                {
+                  "certification_id": 5,
+                  "cert_no": "CERT-Q11-R7-乙-d4a913f7",
+                  "case_ref": "Q11",
+                  "evidence_id": 5,
+                  "report_key": "报告7",
+                  "code": "R7",
+                  "verified_by": "乙",
+                  "checksum_match": true,
+                  "note": "乙核对迟到补传的报告7 R7 原件",
+                  "verified_at": 1797059668.8897128,
+                  "verified_at_iso": "2026-12-12 07:14:28"
+                }
+              ],
+              "verified_by": [
+                "乙"
+              ],
+              "certified": true,
+              "current_reviewer_status": "已核",
+              "original_accessible_for_reviewer": true,
+              "access": [
+                {
+                  "reviewer": "乙",
+                  "shift": "乙班",
+                  "granted_by": "主管（夜班交接）",
+                  "reason": "迟到的报告7 R7 原件补传至乙班",
+                  "granted_at": 1797059668.8634462,
+                  "granted_at_iso": "2026-12-12 07:14:28"
+                }
+              ]
+            }
+          ],
+          "progress": {
+            "required_total": 2,
+            "required_certified": 2,
+            "pending_codes": []
+          },
+          "readiness": {
+            "independent": {
+              "ready": true,
+              "missing_codes": [],
+              "certified_by": {
+                "R4": [
+                  "甲"
+                ],
+                "R7": [
+                  "乙"
+                ]
+              }
+            },
+            "whole_case": {
+              "reviewer": "乙",
+              "ready_for_reviewer": null,
+              "missing_for_reviewer": [
+                "R4"
+              ],
+              "eligible_same_reviewer_signers": [],
+              "certified_by": {
+                "R4": [
+                  "甲"
+                ],
+                "R7": [
+                  "乙"
+                ]
+              }
+            }
+          },
+          "retry_todo": {
+            "todo_no": "TODO-Q11",
+            "case_ref": "Q11",
+            "state": "waiting_release",
+            "state_text": "释放前冻结：不得领用执行租约",
+            "dispatch_reference": "RETRY-Q11",
+            "dispatch_job_id": null,
+            "dispatch_state": null,
+            "dispatch_worker": null,
+            "released_at_iso": null,
+            "disposition": {},
+            "claimable": false
+          },
+          "drafts": [
+            {
+              "draft_no": "DRAFT-Q11-甲-33bf4c28",
+              "reviewer": "甲",
+              "selections": [
+                {
+                  "evidence_id": 4,
+                  "evidence_uid": "EV-REP7-R4",
+                  "code": "R4",
+                  "report_key": "报告7",
+                  "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+                  "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+                }
+              ],
+              "note": "甲班暂存草稿：R7 未到，先存 R4 确认，尚未点最终提交",
+              "created_at_iso": "2026-12-12 07:14:24",
+              "counts_as_certification": false
+            }
+          ],
+          "recent_events": [
+            {
+              "event_type": "draft_saved",
+              "actor": "甲",
+              "detail": {
+                "case_ref": "Q11",
+                "draft_no": "DRAFT-Q11-甲-33bf4c28",
+                "codes": [
+                  "R4"
+                ],
+                "warning": "草稿不构成核证，不能替其他审核员签收"
+              },
+              "at_iso": "2026-12-12 07:14:24"
+            },
+            {
+              "event_type": "verify",
+              "actor": "甲",
+              "detail": {
+                "case_ref": "Q11",
+                "evidence_id": 4,
+                "code": "R4",
+                "report_key": "报告7",
+                "cert_no": "CERT-Q11-R4-甲-cc327723",
+                "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+              },
+              "at_iso": "2026-12-12 07:14:26"
+            },
+            {
+              "event_type": "submit_confirmation",
+              "actor": "甲",
+              "detail": {
+                "case_ref": "Q11",
+                "receipt_no": "RCV-JIA-Q11-LOST-1797059664",
+                "codes": [
+                  "R4"
+                ],
+                "pending_codes": [
+                  "R7"
+                ]
+              },
+              "at_iso": "2026-12-12 07:14:27"
+            },
+            {
+              "event_type": "verify",
+              "actor": "乙",
+              "detail": {
+                "case_ref": "Q11",
+                "evidence_id": 5,
+                "code": "R7",
+                "report_key": "报告7",
+                "cert_no": "CERT-Q11-R7-乙-d4a913f7",
+                "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34"
+              },
+              "at_iso": "2026-12-12 07:14:28"
+            }
+          ],
+          "created_at_iso": "2026-12-12 07:14:24",
+          "released_at_iso": null,
+          "released_by": null,
+          "release_receipt_no": null
+        }
+      },
+      "client_error": null
+    },
+    {
+      "seq": 25,
+      "name": "乙再看 Q11 视图",
+      "ts": 1797059668.900404,
+      "ts_iso": "2026-12-12 07:14:28",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/cases/Q11?reviewer=%E4%B9%99",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "case": {
+          "case_ref": "Q11",
+          "task_ref": "Q11",
+          "title": "Q11 隔离办件（独立核证主线）",
+          "quarantine_id": 4,
+          "隔离原因": "Q11 校验任务重试 3/3 超限自动隔离；原报告「报告 7」名下 R4、R7 两份复查依据尚未全部完成人工原件核证，证据链不完整。",
+          "释放条件": "1) 按原报告「报告 7」列出全部可核复查依据 R4、R7，逐份核对原件且 sha256 一致；2) 独立核证模式下各依据可由不同审核员分别核证（主管批准 R4 可单独构成有效核证），实际释放以本次视图选定的核证依据为准，回执分别列明甲、乙采用的依据；3) 处置结果同步重试待办后，重试端方可领用执行租约。",
+          "source_report": {
+            "report_key": "报告7",
+            "report_no": "7",
+            "title": "Q11 隔离案原校验报告（报告 7）"
+          },
+          "policy_mode": "independent",
+          "policy_text": "独立核证（各依据可由不同审核员分别核证并采纳）",
+          "status": "pending",
+          "status_text": "待审",
+          "supervisor_rules": [
+            {
+              "rule_id": "SUP-R4-SOLO",
+              "title": "R4 可单独作出有效核证",
+              "granted_by": "主管",
+              "granted_at": "2026-12-12 07:14:24",
+              "detail": "甲打开 Q11 时只有报告 7 的 R4 原件，主管允许这份材料单独作出有效核证；甲据此完成的 R4 核证为已办成的独立核证，不因复查答复中断而失效。"
+            },
+            {
+              "rule_id": "SUP-WHOLE-CASE",
+              "title": "同一审核员核齐两份可整案签收",
+              "granted_by": "主管",
+              "granted_at": "2026-12-12 07:14:24",
+              "detail": "主管认可由同一审核员核齐报告 7 的 R4、R7 两份后作整案签收。"
+            }
+          ],
+          "required_codes": [
+            "R4",
+            "R7"
+          ],
+          "bases": [
+            {
+              "evidence_id": 4,
+              "evidence_uid": "EV-REP7-R4",
+              "code": "R4",
+              "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+              "kind": "原件",
+              "report_key": "报告7",
+              "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+              "certifications": [
+                {
+                  "certification_id": 4,
+                  "cert_no": "CERT-Q11-R4-甲-cc327723",
+                  "case_ref": "Q11",
+                  "evidence_id": 4,
+                  "report_key": "报告7",
+                  "code": "R4",
+                  "verified_by": "甲",
+                  "checksum_match": true,
+                  "note": "甲核对报告7 R4 原件，内容指纹一致",
+                  "verified_at": 1797059666.018952,
+                  "verified_at_iso": "2026-12-12 07:14:26"
+                }
+              ],
+              "verified_by": [
+                "甲"
+              ],
+              "certified": true,
+              "current_reviewer_status": "待再核",
+              "original_accessible_for_reviewer": false,
+              "access": [
+                {
+                  "reviewer": "甲",
+                  "shift": "甲班",
+                  "granted_by": "主管",
+                  "reason": "甲打开 Q11 时唯一持有的报告 7 原件；主管批准其单独有效核证。",
+                  "granted_at": 1797059664.7510903,
+                  "granted_at_iso": "2026-12-12 07:14:24"
+                }
+              ]
+            },
+            {
+              "evidence_id": 5,
+              "evidence_uid": "EV-REP7-R7",
+              "code": "R7",
+              "title": "R7 · 重试链路复核依据（报告7 迟到补传原件）",
+              "kind": "原件",
+              "report_key": "报告7",
+              "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+              "certifications": [
+                {
+                  "certification_id": 5,
+                  "cert_no": "CERT-Q11-R7-乙-d4a913f7",
+                  "case_ref": "Q11",
+                  "evidence_id": 5,
+                  "report_key": "报告7",
+                  "code": "R7",
+                  "verified_by": "乙",
+                  "checksum_match": true,
+                  "note": "乙核对迟到补传的报告7 R7 原件",
+                  "verified_at": 1797059668.8897128,
+                  "verified_at_iso": "2026-12-12 07:14:28"
+                }
+              ],
+              "verified_by": [
+                "乙"
+              ],
+              "certified": true,
+              "current_reviewer_status": "已核",
+              "original_accessible_for_reviewer": true,
+              "access": [
+                {
+                  "reviewer": "乙",
+                  "shift": "乙班",
+                  "granted_by": "主管（夜班交接）",
+                  "reason": "迟到的报告7 R7 原件补传至乙班",
+                  "granted_at": 1797059668.8634462,
+                  "granted_at_iso": "2026-12-12 07:14:28"
+                }
+              ]
+            }
+          ],
+          "progress": {
+            "required_total": 2,
+            "required_certified": 2,
+            "pending_codes": []
+          },
+          "readiness": {
+            "independent": {
+              "ready": true,
+              "missing_codes": [],
+              "certified_by": {
+                "R4": [
+                  "甲"
+                ],
+                "R7": [
+                  "乙"
+                ]
+              }
+            },
+            "whole_case": {
+              "reviewer": "乙",
+              "ready_for_reviewer": null,
+              "missing_for_reviewer": [
+                "R4"
+              ],
+              "eligible_same_reviewer_signers": [],
+              "certified_by": {
+                "R4": [
+                  "甲"
+                ],
+                "R7": [
+                  "乙"
+                ]
+              }
+            }
+          },
+          "retry_todo": {
+            "todo_no": "TODO-Q11",
+            "case_ref": "Q11",
+            "state": "waiting_release",
+            "state_text": "释放前冻结：不得领用执行租约",
+            "dispatch_reference": "RETRY-Q11",
+            "dispatch_job_id": null,
+            "dispatch_state": null,
+            "dispatch_worker": null,
+            "released_at_iso": null,
+            "disposition": {},
+            "claimable": false
+          },
+          "drafts": [
+            {
+              "draft_no": "DRAFT-Q11-甲-33bf4c28",
+              "reviewer": "甲",
+              "selections": [
+                {
+                  "evidence_id": 4,
+                  "evidence_uid": "EV-REP7-R4",
+                  "code": "R4",
+                  "report_key": "报告7",
+                  "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+                  "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+                }
+              ],
+              "note": "甲班暂存草稿：R7 未到，先存 R4 确认，尚未点最终提交",
+              "created_at_iso": "2026-12-12 07:14:24",
+              "counts_as_certification": false
+            }
+          ],
+          "recent_events": [
+            {
+              "event_type": "draft_saved",
+              "actor": "甲",
+              "detail": {
+                "case_ref": "Q11",
+                "draft_no": "DRAFT-Q11-甲-33bf4c28",
+                "codes": [
+                  "R4"
+                ],
+                "warning": "草稿不构成核证，不能替其他审核员签收"
+              },
+              "at_iso": "2026-12-12 07:14:24"
+            },
+            {
+              "event_type": "verify",
+              "actor": "甲",
+              "detail": {
+                "case_ref": "Q11",
+                "evidence_id": 4,
+                "code": "R4",
+                "report_key": "报告7",
+                "cert_no": "CERT-Q11-R4-甲-cc327723",
+                "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+              },
+              "at_iso": "2026-12-12 07:14:26"
+            },
+            {
+              "event_type": "submit_confirmation",
+              "actor": "甲",
+              "detail": {
+                "case_ref": "Q11",
+                "receipt_no": "RCV-JIA-Q11-LOST-1797059664",
+                "codes": [
+                  "R4"
+                ],
+                "pending_codes": [
+                  "R7"
+                ]
+              },
+              "at_iso": "2026-12-12 07:14:27"
+            },
+            {
+              "event_type": "verify",
+              "actor": "乙",
+              "detail": {
+                "case_ref": "Q11",
+                "evidence_id": 5,
+                "code": "R7",
+                "report_key": "报告7",
+                "cert_no": "CERT-Q11-R7-乙-d4a913f7",
+                "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34"
+              },
+              "at_iso": "2026-12-12 07:14:28"
+            }
+          ],
+          "created_at_iso": "2026-12-12 07:14:24",
+          "released_at_iso": null,
+          "released_by": null,
+          "release_receipt_no": null
+        }
+      },
+      "client_error": null
+    },
+    {
+      "seq": 26,
+      "name": "用报告12 同号 R7 核 Q11（应 409 归属不符）",
+      "ts": 1797059668.9016976,
+      "ts_iso": "2026-12-12 07:14:28",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/evidence/6/verify",
+        "body": {
+          "case_ref": "Q11",
+          "reviewer": "乙",
+          "presented_sha256": null
+        }
+      },
+      "response_status": 409,
+      "response": {
+        "detail": {
+          "error_code": "EVIDENCE_REPORT_MISMATCH",
+          "message": "依据 R7 属于「报告12」，不属于 Q11 原报告「报告7」；同号证据不得跨报告使用，只使用原报告原件。",
+          "case_report": "报告7",
+          "evidence_report": "报告12",
+          "code": "R7",
+          "evidence_id": 6
+        }
+      },
+      "client_error": null
+    },
+    {
+      "seq": 27,
+      "name": "整案分支 Q11-WC 乙视角（阻断前）",
+      "ts": 1797059669.9081228,
+      "ts_iso": "2026-12-12 07:14:29",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/cases/Q11-WC?reviewer=%E4%B9%99",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "case": {
+          "case_ref": "Q11-WC",
+          "task_ref": "Q11-WC",
+          "title": "Q11 隔离办件（整案签收分支演练）",
+          "quarantine_id": 5,
+          "隔离原因": "Q11 校验任务重试 3/3 超限自动隔离；原报告「报告 7」名下 R4、R7 两份复查依据尚未全部完成人工原件核证，证据链不完整。（本办件按整案签收策略办理）",
+          "释放条件": "整案签收模式：须由同一名审核员亲自取得并核对报告 7 的 R4、R7 两份原件后整案签收；接班审核员仅有他人核证记录而无法打开 R4 原件时，R4 标记「待再核」，不得放行。",
+          "source_report": {
+            "report_key": "报告7",
+            "report_no": "7",
+            "title": "Q11 隔离案原校验报告（报告 7）"
+          },
+          "policy_mode": "whole_case",
+          "policy_text": "整案签收（同一审核员核齐全部依据）",
+          "status": "pending",
+          "status_text": "待审",
+          "supervisor_rules": [
+            {
+              "rule_id": "SUP-R4-SOLO",
+              "title": "R4 可单独作出有效核证",
+              "granted_by": "主管",
+              "granted_at": "2026-12-12 07:14:24",
+              "detail": "甲打开 Q11 时只有报告 7 的 R4 原件，主管允许这份材料单独作出有效核证；甲据此完成的 R4 核证为已办成的独立核证，不因复查答复中断而失效。"
+            },
+            {
+              "rule_id": "SUP-WHOLE-CASE",
+              "title": "同一审核员核齐两份可整案签收",
+              "granted_by": "主管",
+              "granted_at": "2026-12-12 07:14:24",
+              "detail": "主管认可由同一审核员核齐报告 7 的 R4、R7 两份后作整案签收。"
+            }
+          ],
+          "required_codes": [
+            "R4",
+            "R7"
+          ],
+          "bases": [
+            {
+              "evidence_id": 4,
+              "evidence_uid": "EV-REP7-R4",
+              "code": "R4",
+              "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+              "kind": "原件",
+              "report_key": "报告7",
+              "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+              "certifications": [
+                {
+                  "certification_id": 4,
+                  "cert_no": "CERT-Q11-R4-甲-cc327723",
+                  "case_ref": "Q11",
+                  "evidence_id": 4,
+                  "report_key": "报告7",
+                  "code": "R4",
+                  "verified_by": "甲",
+                  "checksum_match": true,
+                  "note": "甲核对报告7 R4 原件，内容指纹一致",
+                  "verified_at": 1797059666.018952,
+                  "verified_at_iso": "2026-12-12 07:14:26"
+                }
+              ],
+              "verified_by": [
+                "甲"
+              ],
+              "certified": true,
+              "current_reviewer_status": "待再核",
+              "original_accessible_for_reviewer": false,
+              "access": [
+                {
+                  "reviewer": "甲",
+                  "shift": "甲班",
+                  "granted_by": "主管",
+                  "reason": "甲打开 Q11 时唯一持有的报告 7 原件；主管批准其单独有效核证。",
+                  "granted_at": 1797059664.7510903,
+                  "granted_at_iso": "2026-12-12 07:14:24"
+                }
+              ]
+            },
+            {
+              "evidence_id": 5,
+              "evidence_uid": "EV-REP7-R7",
+              "code": "R7",
+              "title": "R7 · 重试链路复核依据（报告7 迟到补传原件）",
+              "kind": "原件",
+              "report_key": "报告7",
+              "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+              "certifications": [
+                {
+                  "certification_id": 5,
+                  "cert_no": "CERT-Q11-R7-乙-d4a913f7",
+                  "case_ref": "Q11",
+                  "evidence_id": 5,
+                  "report_key": "报告7",
+                  "code": "R7",
+                  "verified_by": "乙",
+                  "checksum_match": true,
+                  "note": "乙核对迟到补传的报告7 R7 原件",
+                  "verified_at": 1797059668.8897128,
+                  "verified_at_iso": "2026-12-12 07:14:28"
+                }
+              ],
+              "verified_by": [
+                "乙"
+              ],
+              "certified": true,
+              "current_reviewer_status": "已核",
+              "original_accessible_for_reviewer": true,
+              "access": [
+                {
+                  "reviewer": "乙",
+                  "shift": "乙班",
+                  "granted_by": "主管（夜班交接）",
+                  "reason": "迟到的报告7 R7 原件补传至乙班",
+                  "granted_at": 1797059668.8634462,
+                  "granted_at_iso": "2026-12-12 07:14:28"
+                }
+              ]
+            }
+          ],
+          "progress": {
+            "required_total": 2,
+            "required_certified": 2,
+            "pending_codes": []
+          },
+          "readiness": {
+            "independent": {
+              "ready": true,
+              "missing_codes": [],
+              "certified_by": {
+                "R4": [
+                  "甲"
+                ],
+                "R7": [
+                  "乙"
+                ]
+              }
+            },
+            "whole_case": {
+              "reviewer": "乙",
+              "ready_for_reviewer": null,
+              "missing_for_reviewer": [
+                "R4"
+              ],
+              "eligible_same_reviewer_signers": [],
+              "certified_by": {
+                "R4": [
+                  "甲"
+                ],
+                "R7": [
+                  "乙"
+                ]
+              }
+            }
+          },
+          "retry_todo": {
+            "todo_no": "TODO-Q11-WC",
+            "case_ref": "Q11-WC",
+            "state": "waiting_release",
+            "state_text": "释放前冻结：不得领用执行租约",
+            "dispatch_reference": "RETRY-Q11-WC",
+            "dispatch_job_id": null,
+            "dispatch_state": null,
+            "dispatch_worker": null,
+            "released_at_iso": null,
+            "disposition": {},
+            "claimable": false
+          },
+          "drafts": [],
+          "recent_events": [],
+          "created_at_iso": "2026-12-12 07:14:24",
+          "released_at_iso": null,
+          "released_by": null,
+          "release_receipt_no": null
+        }
+      },
+      "client_error": null
+    },
+    {
+      "seq": 28,
+      "name": "Q11-WC 乙按整案签收放行（应 409 阻断）",
+      "ts": 1797059669.9151752,
+      "ts_iso": "2026-12-12 07:14:29",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/cases/Q11-WC/release",
+        "body": {
+          "reviewer": "乙",
+          "selections": [
+            {
+              "evidence_id": 4,
+              "certification_id": 4
+            },
+            {
+              "evidence_id": 5,
+              "certification_id": 5
+            }
+          ]
+        }
+      },
+      "response_status": 409,
+      "response": {
+        "detail": {
+          "error_code": "WHOLE_CASE_SIGNOFF_INCOMPLETE",
+          "message": "整案签收要求 乙 本人核齐全部依据；R4 当前由其他审核员核证，视图标记为「待再核」；待 乙 取得原件并核对两份后再放行。",
+          "policy_mode": "whole_case",
+          "missing": [
+            {
+              "code": "R4",
+              "status": "待再核",
+              "certified_by": [
+                "甲"
+              ],
+              "required_reviewer": "乙",
+              "reason": "整案签收要求同一审核员亲自核对该依据"
+            }
+          ]
+        }
+      },
+      "client_error": null
+    },
+    {
+      "seq": 29,
+      "name": "乙提交 Q11 释放（采用甲 R4 + 乙 R7 本次选定依据）",
+      "ts": 1797059671.334006,
+      "ts_iso": "2026-12-12 07:14:31",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/cases/Q11/release",
+        "body": {
+          "reviewer": "乙",
+          "receipt_no": "RCV-REL-Q11-YI-1797059671",
+          "idempotency_key": "RCV-REL-Q11-YI-1797059671",
+          "selections": [
+            {
+              "evidence_id": 4,
+              "certification_id": 4
+            },
+            {
+              "evidence_id": 5,
+              "certification_id": 5
+            }
+          ]
+        }
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "receipt_no": "RCV-REL-Q11-YI-1797059671",
+        "kind": "release",
+        "case_ref": "Q11",
+        "policy_mode": "independent",
+        "released_by": "乙",
+        "released_at": 1797059671.3219583,
+        "released_at_iso": "2026-12-12 07:14:31",
+        "disposition": "已释放：处置结果同步重试待办，重试端可领用执行租约",
+        "adopted_bases": [
+          {
+            "evidence_id": 4,
+            "evidence_uid": "EV-REP7-R4",
+            "code": "R4",
+            "report_key": "报告7",
+            "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+            "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+            "certification_id": 4,
+            "cert_no": "CERT-Q11-R4-甲-cc327723",
+            "verified_by": "甲",
+            "verified_at": 1797059666.018952,
+            "verified_at_iso": "2026-12-12 07:14:26",
+            "checksum_match": true
+          },
+          {
+            "evidence_id": 5,
+            "evidence_uid": "EV-REP7-R7",
+            "code": "R7",
+            "report_key": "报告7",
+            "title": "R7 · 重试链路复核依据（报告7 迟到补传原件）",
+            "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+            "certification_id": 5,
+            "cert_no": "CERT-Q11-R7-乙-d4a913f7",
+            "verified_by": "乙",
+            "verified_at": 1797059668.8897128,
+            "verified_at_iso": "2026-12-12 07:14:28",
+            "checksum_match": true
+          }
+        ],
+        "supervisor_authorizations": [
+          {
+            "rule_id": "SUP-R4-SOLO",
+            "title": "R4 可单独作出有效核证",
+            "granted_by": "主管",
+            "granted_at": "2026-12-12 07:14:24",
+            "detail": "甲打开 Q11 时只有报告 7 的 R4 原件，主管允许这份材料单独作出有效核证；甲据此完成的 R4 核证为已办成的独立核证，不因复查答复中断而失效。"
+          },
+          {
+            "rule_id": "SUP-WHOLE-CASE",
+            "title": "同一审核员核齐两份可整案签收",
+            "granted_by": "主管",
+            "granted_at": "2026-12-12 07:14:24",
+            "detail": "主管认可由同一审核员核齐报告 7 的 R4、R7 两份后作整案签收。"
+          }
+        ],
+        "quarantine_entry": {
+          "synced": true,
+          "id": 4,
+          "status": "已释放"
+        },
+        "retry_todo": {
+          "todo_no": "TODO-Q11",
+          "state": "ready",
+          "dispatch_reference": "RETRY-Q11",
+          "dispatch_job_id": 1,
+          "dispatch": {
+            "id": 1,
+            "reference": "RETRY-Q11",
+            "message": "隔离办件 Q11 经复查释放（释放回执 RCV-REL-Q11-YI-1797059671，办理人 乙）。本次采用复查依据：报告7 R4 由 甲 核证；报告7 R7 由 乙 核证。处置结果已同步重试待办，请重试端领用并执行。",
+            "state": "待领取",
+            "worker": null
+          }
+        },
+        "recovery": "凭本回执编号可在 GET /api/quarantine-review/receipts/{receipt_no} 恢复释放回执。"
+      },
+      "client_error": null
+    },
+    {
+      "seq": 30,
+      "name": "查询工作台 quarantine Q11 记录",
+      "ts": 1797059671.3373694,
+      "ts_iso": "2026-12-12 07:14:31",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine/4",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "id": 4,
+        "任务编号": "Q11",
+        "隔离原因": "Q11 校验任务重试 3/3 超限自动隔离；原报告「报告 7」名下 R4、R7 两份复查依据尚未全部完成人工原件核证，证据链不完整。",
+        "隔离时间": "1797059664",
+        "释放条件": "1) 按原报告「报告 7」列出全部可核复查依据 R4、R7，逐份核对原件且 sha256 一致；2) 独立核证模式下各依据可由不同审核员分别核证（主管批准 R4 可单独构成有效核证），实际释放以本次视图选定的核证依据为准，回执分别列明甲、乙采用的依据；3) 处置结果同步重试待办后，重试端方可领用执行租约。",
+        "登记编号": "QUAR-Q11",
+        "负责人": "system",
+        "生效版本": "1.0",
+        "附注": "重试超限自动隔离；隔离复查释放 RCV-REL-Q11-YI-1797059671",
+        "status": "已释放",
+        "pending": false,
+        "abnormal": false,
+        "释放时间": "2026-12-12 07:14:31",
+        "释放审核员": "乙",
+        "释放回执": "RCV-REL-Q11-YI-1797059671",
+        "采用复查依据": "[{\"报告\": \"报告7\", \"依据\": \"R4\", \"核证人\": \"甲\", \"核证时间\": \"2026-12-12 07:14:26\", \"核证回执\": \"CERT-Q11-R4-甲-cc327723\"}, {\"报告\": \"报告7\", \"依据\": \"R7\", \"核证人\": \"乙\", \"核证时间\": \"2026-12-12 07:14:28\", \"核证回执\": \"CERT-Q11-R7-乙-d4a913f7\"}]",
+        "处置结果": "复查通过已释放，同步重试待办"
+      },
+      "client_error": null
+    },
+    {
+      "seq": 31,
+      "name": "释放后查看重试待办",
+      "ts": 1797059671.341688,
+      "ts_iso": "2026-12-12 07:14:31",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/retry-todos",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "todos": [
+          {
+            "todo_no": "TODO-Q11",
+            "case_ref": "Q11",
+            "state": "ready",
+            "state_text": "已同步重试待办：可领用",
+            "dispatch_reference": "RETRY-Q11",
+            "dispatch_job_id": 1,
+            "dispatch_state": "待领取",
+            "dispatch_worker": null,
+            "released_at_iso": "2026-12-12 07:14:31",
+            "disposition": {
+              "action": "release",
+              "policy_mode": "independent",
+              "adopted_codes": [
+                "R4",
+                "R7"
+              ],
+              "adopted_by_reviewer": {
+                "R4": "甲",
+                "R7": "乙"
+              },
+              "synced_to": "retry_todo"
+            },
+            "claimable": true
+          },
+          {
+            "todo_no": "TODO-Q11-WC",
+            "case_ref": "Q11-WC",
+            "state": "waiting_release",
+            "state_text": "释放前冻结：不得领用执行租约",
+            "dispatch_reference": "RETRY-Q11-WC",
+            "dispatch_job_id": null,
+            "dispatch_state": null,
+            "dispatch_worker": null,
+            "released_at_iso": null,
+            "disposition": {},
+            "claimable": false
+          }
+        ]
+      },
+      "client_error": null
+    },
+    {
+      "seq": 32,
+      "name": "释放后重试端领用 RETRY-Q11（应 200 发租约）",
+      "ts": 1797059671.345085,
+      "ts_iso": "2026-12-12 07:14:31",
+      "request": {
+        "method": "POST",
+        "path": "/api/dispatch/claim",
+        "body": {
+          "worker": "retry-node-乙班"
+        }
+      },
+      "response_status": 200,
+      "response": {
+        "id": 1,
+        "token": "4cca9dd9dae149929ce0bc3c93a4d31c",
+        "expires": 1797059731.3428342
+      },
+      "client_error": null
+    },
+    {
+      "seq": 33,
+      "name": "重试端发送完成回执",
+      "ts": 1797059671.3481503,
+      "ts_iso": "2026-12-12 07:14:31",
+      "request": {
+        "method": "POST",
+        "path": "/api/dispatch/jobs/1/ack",
+        "body": {
+          "token": "4cca9dd9dae149929ce0bc3c93a4d31c"
+        }
+      },
+      "response_status": 200,
+      "response": {
+        "id": 1,
+        "state": "已完成"
+      },
+      "client_error": null
+    },
+    {
+      "seq": 34,
+      "name": "释放后列举投递任务",
+      "ts": 1797059671.349487,
+      "ts_iso": "2026-12-12 07:14:31",
+      "request": {
+        "method": "GET",
+        "path": "/api/dispatch/jobs",
+        "body": null
+      },
+      "response_status": 200,
+      "response": [
+        {
+          "id": 1,
+          "reference": "RETRY-Q11",
+          "message": "隔离办件 Q11 经复查释放（释放回执 RCV-REL-Q11-YI-1797059671，办理人 乙）。本次采用复查依据：报告7 R4 由 甲 核证；报告7 R7 由 乙 核证。处置结果已同步重试待办，请重试端领用并执行。",
+          "state": "已完成",
+          "worker": "retry-node-乙班"
+        }
+      ],
+      "client_error": null
+    },
+    {
+      "seq": 35,
+      "name": "错误租约令牌回执（应 409）",
+      "ts": 1797059671.3508692,
+      "ts_iso": "2026-12-12 07:14:31",
+      "request": {
+        "method": "POST",
+        "path": "/api/dispatch/jobs/1/ack",
+        "body": {
+          "token": "wrong-token-stale"
+        }
+      },
+      "response_status": 409,
+      "response": {
+        "detail": "租约已失效，重新领取后确认"
+      },
+      "client_error": null
+    },
+    {
+      "seq": 36,
+      "name": "主管授权乙取得 R4 原件",
+      "ts": 1797059672.3699193,
+      "ts_iso": "2026-12-12 07:14:32",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/scenario/access-grants",
+        "body": {
+          "evidence_id": 4,
+          "reviewer": "乙",
+          "shift": "乙班",
+          "granted_by": "主管",
+          "reason": "乙为整案签收取得报告7 R4 原件调阅授权"
+        }
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "grant": {
+          "id": 6,
+          "evidence_id": 4,
+          "reviewer": "乙",
+          "shift": "乙班",
+          "granted_by": "主管",
+          "reason": "乙为整案签收取得报告7 R4 原件调阅授权",
+          "active": 1,
+          "granted_at": 1797059672.365378,
+          "revoked_at": null
+        },
+        "granted_at_iso": "2026-12-12 07:14:32"
+      },
+      "client_error": null
+    },
+    {
+      "seq": 37,
+      "name": "乙再次打开 R4 原件（应 200）",
+      "ts": 1797059672.373304,
+      "ts_iso": "2026-12-12 07:14:32",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/evidence/4/original?reviewer=%E4%B9%99",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "evidence_id": 4,
+        "evidence_uid": "EV-REP7-R4",
+        "code": "R4",
+        "report_key": "报告7",
+        "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+        "reviewer": "乙",
+        "content": "【报告 7 · 原件】\n证据编号：R4\n所属报告：报告 7（report_no=7）\n关联办件：Q11\n材料类型：复查依据原件 / 差异复核记录\n正文：第 4 条校验差异经原始凭证逐行复核，差异可归因于源系统字段截断，复核结论与报告 7 记载一致，可作为 Q11 释放的核证依据。\n核证要求：核对原件且 sha256 与归档件一致。\n",
+        "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+        "granted_by": "主管",
+        "grant_reason": "乙为整案签收取得报告7 R4 原件调阅授权",
+        "opened_at_iso": "2026-12-12 07:14:32"
+      },
+      "client_error": null
+    },
+    {
+      "seq": 38,
+      "name": "乙本人核对 R4 并登记核证",
+      "ts": 1797059672.3840284,
+      "ts_iso": "2026-12-12 07:14:32",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/evidence/4/verify",
+        "body": {
+          "case_ref": "Q11-WC",
+          "reviewer": "乙",
+          "presented_sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+          "note": "乙取得原件后本人核对 R4"
+        }
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "replayed": false,
+        "certification": {
+          "certification_id": 6,
+          "cert_no": "CERT-Q11-WC-R4-乙-79b2a825",
+          "case_ref": "Q11-WC",
+          "evidence_id": 4,
+          "report_key": "报告7",
+          "code": "R4",
+          "verified_by": "乙",
+          "checksum_match": true,
+          "note": "乙取得原件后本人核对 R4",
+          "verified_at": 1797059672.3754504,
+          "verified_at_iso": "2026-12-12 07:14:32"
+        },
+        "case": {
+          "case_ref": "Q11-WC",
+          "task_ref": "Q11-WC",
+          "title": "Q11 隔离办件（整案签收分支演练）",
+          "quarantine_id": 5,
+          "隔离原因": "Q11 校验任务重试 3/3 超限自动隔离；原报告「报告 7」名下 R4、R7 两份复查依据尚未全部完成人工原件核证，证据链不完整。（本办件按整案签收策略办理）",
+          "释放条件": "整案签收模式：须由同一名审核员亲自取得并核对报告 7 的 R4、R7 两份原件后整案签收；接班审核员仅有他人核证记录而无法打开 R4 原件时，R4 标记「待再核」，不得放行。",
+          "source_report": {
+            "report_key": "报告7",
+            "report_no": "7",
+            "title": "Q11 隔离案原校验报告（报告 7）"
+          },
+          "policy_mode": "whole_case",
+          "policy_text": "整案签收（同一审核员核齐全部依据）",
+          "status": "pending",
+          "status_text": "待审",
+          "supervisor_rules": [
+            {
+              "rule_id": "SUP-R4-SOLO",
+              "title": "R4 可单独作出有效核证",
+              "granted_by": "主管",
+              "granted_at": "2026-12-12 07:14:24",
+              "detail": "甲打开 Q11 时只有报告 7 的 R4 原件，主管允许这份材料单独作出有效核证；甲据此完成的 R4 核证为已办成的独立核证，不因复查答复中断而失效。"
+            },
+            {
+              "rule_id": "SUP-WHOLE-CASE",
+              "title": "同一审核员核齐两份可整案签收",
+              "granted_by": "主管",
+              "granted_at": "2026-12-12 07:14:24",
+              "detail": "主管认可由同一审核员核齐报告 7 的 R4、R7 两份后作整案签收。"
+            }
+          ],
+          "required_codes": [
+            "R4",
+            "R7"
+          ],
+          "bases": [
+            {
+              "evidence_id": 4,
+              "evidence_uid": "EV-REP7-R4",
+              "code": "R4",
+              "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+              "kind": "原件",
+              "report_key": "报告7",
+              "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+              "certifications": [
+                {
+                  "certification_id": 4,
+                  "cert_no": "CERT-Q11-R4-甲-cc327723",
+                  "case_ref": "Q11",
+                  "evidence_id": 4,
+                  "report_key": "报告7",
+                  "code": "R4",
+                  "verified_by": "甲",
+                  "checksum_match": true,
+                  "note": "甲核对报告7 R4 原件，内容指纹一致",
+                  "verified_at": 1797059666.018952,
+                  "verified_at_iso": "2026-12-12 07:14:26"
+                },
+                {
+                  "certification_id": 6,
+                  "cert_no": "CERT-Q11-WC-R4-乙-79b2a825",
+                  "case_ref": "Q11-WC",
+                  "evidence_id": 4,
+                  "report_key": "报告7",
+                  "code": "R4",
+                  "verified_by": "乙",
+                  "checksum_match": true,
+                  "note": "乙取得原件后本人核对 R4",
+                  "verified_at": 1797059672.3754504,
+                  "verified_at_iso": "2026-12-12 07:14:32"
+                }
+              ],
+              "verified_by": [
+                "乙",
+                "甲"
+              ],
+              "certified": true,
+              "current_reviewer_status": "已核",
+              "original_accessible_for_reviewer": true,
+              "access": [
+                {
+                  "reviewer": "甲",
+                  "shift": "甲班",
+                  "granted_by": "主管",
+                  "reason": "甲打开 Q11 时唯一持有的报告 7 原件；主管批准其单独有效核证。",
+                  "granted_at": 1797059664.7510903,
+                  "granted_at_iso": "2026-12-12 07:14:24"
+                },
+                {
+                  "reviewer": "乙",
+                  "shift": "乙班",
+                  "granted_by": "主管",
+                  "reason": "乙为整案签收取得报告7 R4 原件调阅授权",
+                  "granted_at": 1797059672.365378,
+                  "granted_at_iso": "2026-12-12 07:14:32"
+                }
+              ]
+            },
+            {
+              "evidence_id": 5,
+              "evidence_uid": "EV-REP7-R7",
+              "code": "R7",
+              "title": "R7 · 重试链路复核依据（报告7 迟到补传原件）",
+              "kind": "原件",
+              "report_key": "报告7",
+              "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+              "certifications": [
+                {
+                  "certification_id": 5,
+                  "cert_no": "CERT-Q11-R7-乙-d4a913f7",
+                  "case_ref": "Q11",
+                  "evidence_id": 5,
+                  "report_key": "报告7",
+                  "code": "R7",
+                  "verified_by": "乙",
+                  "checksum_match": true,
+                  "note": "乙核对迟到补传的报告7 R7 原件",
+                  "verified_at": 1797059668.8897128,
+                  "verified_at_iso": "2026-12-12 07:14:28"
+                }
+              ],
+              "verified_by": [
+                "乙"
+              ],
+              "certified": true,
+              "current_reviewer_status": "已核",
+              "original_accessible_for_reviewer": true,
+              "access": [
+                {
+                  "reviewer": "乙",
+                  "shift": "乙班",
+                  "granted_by": "主管（夜班交接）",
+                  "reason": "迟到的报告7 R7 原件补传至乙班",
+                  "granted_at": 1797059668.8634462,
+                  "granted_at_iso": "2026-12-12 07:14:28"
+                }
+              ]
+            }
+          ],
+          "progress": {
+            "required_total": 2,
+            "required_certified": 2,
+            "pending_codes": []
+          },
+          "readiness": {
+            "independent": {
+              "ready": true,
+              "missing_codes": [],
+              "certified_by": {
+                "R4": [
+                  "乙",
+                  "甲"
+                ],
+                "R7": [
+                  "乙"
+                ]
+              }
+            },
+            "whole_case": {
+              "reviewer": "乙",
+              "ready_for_reviewer": "乙",
+              "missing_for_reviewer": [],
+              "eligible_same_reviewer_signers": [
+                "乙"
+              ],
+              "certified_by": {
+                "R4": [
+                  "乙",
+                  "甲"
+                ],
+                "R7": [
+                  "乙"
+                ]
+              }
+            }
+          },
+          "retry_todo": {
+            "todo_no": "TODO-Q11-WC",
+            "case_ref": "Q11-WC",
+            "state": "waiting_release",
+            "state_text": "释放前冻结：不得领用执行租约",
+            "dispatch_reference": "RETRY-Q11-WC",
+            "dispatch_job_id": null,
+            "dispatch_state": null,
+            "dispatch_worker": null,
+            "released_at_iso": null,
+            "disposition": {},
+            "claimable": false
+          },
+          "drafts": [],
+          "recent_events": [
+            {
+              "event_type": "verify",
+              "actor": "乙",
+              "detail": {
+                "case_ref": "Q11-WC",
+                "evidence_id": 4,
+                "code": "R4",
+                "report_key": "报告7",
+                "cert_no": "CERT-Q11-WC-R4-乙-79b2a825",
+                "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+              },
+              "at_iso": "2026-12-12 07:14:32"
+            }
+          ],
+          "created_at_iso": "2026-12-12 07:14:24",
+          "released_at_iso": null,
+          "released_by": null,
+          "release_receipt_no": null
+        }
+      },
+      "client_error": null
+    },
+    {
+      "seq": 39,
+      "name": "Q11-WC 乙核齐两份后整案签收释放",
+      "ts": 1797059672.3977416,
+      "ts_iso": "2026-12-12 07:14:32",
+      "request": {
+        "method": "POST",
+        "path": "/api/quarantine-review/cases/Q11-WC/release",
+        "body": {
+          "reviewer": "乙",
+          "selections": [
+            {
+              "evidence_id": 4,
+              "certification_id": 6
+            },
+            {
+              "evidence_id": 5,
+              "certification_id": 5
+            }
+          ]
+        }
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "receipt_no": "RCV-REL-Q11-WC-乙-df20dc8fe8",
+        "kind": "release",
+        "case_ref": "Q11-WC",
+        "policy_mode": "whole_case",
+        "released_by": "乙",
+        "released_at": 1797059672.3864958,
+        "released_at_iso": "2026-12-12 07:14:32",
+        "disposition": "已释放：处置结果同步重试待办，重试端可领用执行租约",
+        "adopted_bases": [
+          {
+            "evidence_id": 4,
+            "evidence_uid": "EV-REP7-R4",
+            "code": "R4",
+            "report_key": "报告7",
+            "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+            "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+            "certification_id": 6,
+            "cert_no": "CERT-Q11-WC-R4-乙-79b2a825",
+            "verified_by": "乙",
+            "verified_at": 1797059672.3754504,
+            "verified_at_iso": "2026-12-12 07:14:32",
+            "checksum_match": true
+          },
+          {
+            "evidence_id": 5,
+            "evidence_uid": "EV-REP7-R7",
+            "code": "R7",
+            "report_key": "报告7",
+            "title": "R7 · 重试链路复核依据（报告7 迟到补传原件）",
+            "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+            "certification_id": 5,
+            "cert_no": "CERT-Q11-R7-乙-d4a913f7",
+            "verified_by": "乙",
+            "verified_at": 1797059668.8897128,
+            "verified_at_iso": "2026-12-12 07:14:28",
+            "checksum_match": true
+          }
+        ],
+        "supervisor_authorizations": [
+          {
+            "rule_id": "SUP-R4-SOLO",
+            "title": "R4 可单独作出有效核证",
+            "granted_by": "主管",
+            "granted_at": "2026-12-12 07:14:24",
+            "detail": "甲打开 Q11 时只有报告 7 的 R4 原件，主管允许这份材料单独作出有效核证；甲据此完成的 R4 核证为已办成的独立核证，不因复查答复中断而失效。"
+          },
+          {
+            "rule_id": "SUP-WHOLE-CASE",
+            "title": "同一审核员核齐两份可整案签收",
+            "granted_by": "主管",
+            "granted_at": "2026-12-12 07:14:24",
+            "detail": "主管认可由同一审核员核齐报告 7 的 R4、R7 两份后作整案签收。"
+          }
+        ],
+        "quarantine_entry": {
+          "synced": true,
+          "id": 5,
+          "status": "已释放"
+        },
+        "retry_todo": {
+          "todo_no": "TODO-Q11-WC",
+          "state": "ready",
+          "dispatch_reference": "RETRY-Q11-WC",
+          "dispatch_job_id": 2,
+          "dispatch": {
+            "id": 2,
+            "reference": "RETRY-Q11-WC",
+            "message": "隔离办件 Q11-WC 经复查释放（释放回执 RCV-REL-Q11-WC-乙-df20dc8fe8，办理人 乙）。本次采用复查依据：报告7 R4 由 乙 核证；报告7 R7 由 乙 核证。处置结果已同步重试待办，请重试端领用并执行。",
+            "state": "待领取",
+            "worker": null
+          }
+        },
+        "recovery": "凭本回执编号可在 GET /api/quarantine-review/receipts/{receipt_no} 恢复释放回执。"
+      },
+      "client_error": null
+    },
+    {
+      "seq": 40,
+      "name": "Q11-WC 重试端领用",
+      "ts": 1797059672.400293,
+      "ts_iso": "2026-12-12 07:14:32",
+      "request": {
+        "method": "POST",
+        "path": "/api/dispatch/claim",
+        "body": {
+          "worker": "retry-node-wc"
+        }
+      },
+      "response_status": 200,
+      "response": {
+        "id": 2,
+        "token": "15da7093684344ecaaf86f495f41b787",
+        "expires": 1797059732.3986871
+      },
+      "client_error": null
+    },
+    {
+      "seq": 41,
+      "name": "Q11-WC 重试完成回执",
+      "ts": 1797059672.4039915,
+      "ts_iso": "2026-12-12 07:14:32",
+      "request": {
+        "method": "POST",
+        "path": "/api/dispatch/jobs/2/ack",
+        "body": {
+          "token": "15da7093684344ecaaf86f495f41b787"
+        }
+      },
+      "response_status": 200,
+      "response": {
+        "id": 2,
+        "state": "已完成"
+      },
+      "client_error": null
+    },
+    {
+      "seq": 42,
+      "name": "草稿列表终态",
+      "ts": 1797059672.4081297,
+      "ts_iso": "2026-12-12 07:14:32",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/drafts?case_ref=Q11",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "drafts": [
+          {
+            "draft_no": "DRAFT-Q11-甲-33bf4c28",
+            "reviewer": "甲",
+            "selections": [
+              {
+                "evidence_id": 4,
+                "evidence_uid": "EV-REP7-R4",
+                "code": "R4",
+                "report_key": "报告7",
+                "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+                "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+              }
+            ],
+            "note": "甲班暂存草稿：R7 未到，先存 R4 确认，尚未点最终提交",
+            "created_at_iso": "2026-12-12 07:14:24",
+            "counts_as_certification": false
+          }
+        ]
+      },
+      "client_error": null
+    },
+    {
+      "seq": 43,
+      "name": "终态再次凭甲原回执恢复",
+      "ts": 1797059672.4092367,
+      "ts_iso": "2026-12-12 07:14:32",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/receipts/RCV-JIA-Q11-LOST-1797059664",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "receipt_no": "RCV-JIA-Q11-LOST-1797059664",
+        "kind": "review_confirmation",
+        "case_ref": "Q11",
+        "reviewer": "甲",
+        "created_at": 1797059667.246217,
+        "created_at_iso": "2026-12-12 07:14:27",
+        "note": "甲核对 R4 后在视图点确认；网络中断，答复没有返回",
+        "selections": [
+          {
+            "evidence_id": 4,
+            "evidence_uid": "EV-REP7-R4",
+            "code": "R4",
+            "report_key": "报告7",
+            "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+            "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+            "certification_id": 4,
+            "cert_no": "CERT-Q11-R4-甲-cc327723",
+            "verified_by": "甲",
+            "verified_at": 1797059666.018952,
+            "verified_at_iso": "2026-12-12 07:14:26",
+            "checksum_match": true
+          }
+        ],
+        "confirmed_codes": [
+          "R4"
+        ],
+        "case_status": "pending_review",
+        "pending_codes": [
+          "R7"
+        ],
+        "message": "甲 的复查确认已登记（回执 RCV-JIA-Q11-LOST-1797059664）：报告7 R4（甲核证）；仍待核：R7。",
+        "recovery": "复查答复中断时，凭本回执编号调用 GET /api/quarantine-review/receipts/{receipt_no} 恢复。"
+      },
+      "client_error": null
+    },
+    {
+      "seq": 44,
+      "name": "终态全量视图",
+      "ts": 1797059672.4127357,
+      "ts_iso": "2026-12-12 07:14:32",
+      "request": {
+        "method": "GET",
+        "path": "/api/quarantine-review/view",
+        "body": null
+      },
+      "response_status": 200,
+      "response": {
+        "ok": true,
+        "view": "隔离复查待审视图",
+        "reviewer": null,
+        "generated_at": 1797059672.4122877,
+        "generated_at_iso": "2026-12-12 07:14:32",
+        "policy_modes": [
+          "independent",
+          "whole_case"
+        ],
+        "case_count": 2,
+        "cases": [
+          {
+            "case_ref": "Q11",
+            "task_ref": "Q11",
+            "title": "Q11 隔离办件（独立核证主线）",
+            "quarantine_id": 4,
+            "隔离原因": "Q11 校验任务重试 3/3 超限自动隔离；原报告「报告 7」名下 R4、R7 两份复查依据尚未全部完成人工原件核证，证据链不完整。",
+            "释放条件": "1) 按原报告「报告 7」列出全部可核复查依据 R4、R7，逐份核对原件且 sha256 一致；2) 独立核证模式下各依据可由不同审核员分别核证（主管批准 R4 可单独构成有效核证），实际释放以本次视图选定的核证依据为准，回执分别列明甲、乙采用的依据；3) 处置结果同步重试待办后，重试端方可领用执行租约。",
+            "source_report": {
+              "report_key": "报告7",
+              "report_no": "7",
+              "title": "Q11 隔离案原校验报告（报告 7）"
+            },
+            "policy_mode": "independent",
+            "policy_text": "独立核证（各依据可由不同审核员分别核证并采纳）",
+            "status": "released",
+            "status_text": "已释放",
+            "supervisor_rules": [
+              {
+                "rule_id": "SUP-R4-SOLO",
+                "title": "R4 可单独作出有效核证",
+                "granted_by": "主管",
+                "granted_at": "2026-12-12 07:14:24",
+                "detail": "甲打开 Q11 时只有报告 7 的 R4 原件，主管允许这份材料单独作出有效核证；甲据此完成的 R4 核证为已办成的独立核证，不因复查答复中断而失效。"
+              },
+              {
+                "rule_id": "SUP-WHOLE-CASE",
+                "title": "同一审核员核齐两份可整案签收",
+                "granted_by": "主管",
+                "granted_at": "2026-12-12 07:14:24",
+                "detail": "主管认可由同一审核员核齐报告 7 的 R4、R7 两份后作整案签收。"
+              }
+            ],
+            "required_codes": [
+              "R4",
+              "R7"
+            ],
+            "bases": [
+              {
+                "evidence_id": 4,
+                "evidence_uid": "EV-REP7-R4",
+                "code": "R4",
+                "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+                "kind": "原件",
+                "report_key": "报告7",
+                "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+                "certifications": [
+                  {
+                    "certification_id": 4,
+                    "cert_no": "CERT-Q11-R4-甲-cc327723",
+                    "case_ref": "Q11",
+                    "evidence_id": 4,
+                    "report_key": "报告7",
+                    "code": "R4",
+                    "verified_by": "甲",
+                    "checksum_match": true,
+                    "note": "甲核对报告7 R4 原件，内容指纹一致",
+                    "verified_at": 1797059666.018952,
+                    "verified_at_iso": "2026-12-12 07:14:26"
+                  },
+                  {
+                    "certification_id": 6,
+                    "cert_no": "CERT-Q11-WC-R4-乙-79b2a825",
+                    "case_ref": "Q11-WC",
+                    "evidence_id": 4,
+                    "report_key": "报告7",
+                    "code": "R4",
+                    "verified_by": "乙",
+                    "checksum_match": true,
+                    "note": "乙取得原件后本人核对 R4",
+                    "verified_at": 1797059672.3754504,
+                    "verified_at_iso": "2026-12-12 07:14:32"
+                  }
+                ],
+                "verified_by": [
+                  "乙",
+                  "甲"
+                ],
+                "certified": true,
+                "current_reviewer_status": "已核",
+                "original_accessible_for_reviewer": null,
+                "access": [
+                  {
+                    "reviewer": "甲",
+                    "shift": "甲班",
+                    "granted_by": "主管",
+                    "reason": "甲打开 Q11 时唯一持有的报告 7 原件；主管批准其单独有效核证。",
+                    "granted_at": 1797059664.7510903,
+                    "granted_at_iso": "2026-12-12 07:14:24"
+                  },
+                  {
+                    "reviewer": "乙",
+                    "shift": "乙班",
+                    "granted_by": "主管",
+                    "reason": "乙为整案签收取得报告7 R4 原件调阅授权",
+                    "granted_at": 1797059672.365378,
+                    "granted_at_iso": "2026-12-12 07:14:32"
+                  }
+                ]
+              },
+              {
+                "evidence_id": 5,
+                "evidence_uid": "EV-REP7-R7",
+                "code": "R7",
+                "title": "R7 · 重试链路复核依据（报告7 迟到补传原件）",
+                "kind": "原件",
+                "report_key": "报告7",
+                "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+                "certifications": [
+                  {
+                    "certification_id": 5,
+                    "cert_no": "CERT-Q11-R7-乙-d4a913f7",
+                    "case_ref": "Q11",
+                    "evidence_id": 5,
+                    "report_key": "报告7",
+                    "code": "R7",
+                    "verified_by": "乙",
+                    "checksum_match": true,
+                    "note": "乙核对迟到补传的报告7 R7 原件",
+                    "verified_at": 1797059668.8897128,
+                    "verified_at_iso": "2026-12-12 07:14:28"
+                  }
+                ],
+                "verified_by": [
+                  "乙"
+                ],
+                "certified": true,
+                "current_reviewer_status": "已核",
+                "original_accessible_for_reviewer": null,
+                "access": [
+                  {
+                    "reviewer": "乙",
+                    "shift": "乙班",
+                    "granted_by": "主管（夜班交接）",
+                    "reason": "迟到的报告7 R7 原件补传至乙班",
+                    "granted_at": 1797059668.8634462,
+                    "granted_at_iso": "2026-12-12 07:14:28"
+                  }
+                ]
+              }
+            ],
+            "progress": {
+              "required_total": 2,
+              "required_certified": 2,
+              "pending_codes": []
+            },
+            "readiness": {
+              "independent": {
+                "ready": false,
+                "missing_codes": [],
+                "certified_by": {
+                  "R4": [
+                    "乙",
+                    "甲"
+                  ],
+                  "R7": [
+                    "乙"
+                  ]
+                }
+              },
+              "whole_case": {
+                "reviewer": null,
+                "ready_for_reviewer": null,
+                "missing_for_reviewer": null,
+                "eligible_same_reviewer_signers": [
+                  "乙"
+                ],
+                "certified_by": {
+                  "R4": [
+                    "乙",
+                    "甲"
+                  ],
+                  "R7": [
+                    "乙"
+                  ]
+                }
+              }
+            },
+            "retry_todo": {
+              "todo_no": "TODO-Q11",
+              "case_ref": "Q11",
+              "state": "done",
+              "state_text": "重试完成回执",
+              "dispatch_reference": "RETRY-Q11",
+              "dispatch_job_id": 1,
+              "dispatch_state": "已完成",
+              "dispatch_worker": "retry-node-乙班",
+              "released_at_iso": "2026-12-12 07:14:31",
+              "disposition": {
+                "action": "release",
+                "policy_mode": "independent",
+                "adopted_codes": [
+                  "R4",
+                  "R7"
+                ],
+                "adopted_by_reviewer": {
+                  "R4": "甲",
+                  "R7": "乙"
+                },
+                "synced_to": "retry_todo"
+              },
+              "claimable": false
+            },
+            "drafts": [
+              {
+                "draft_no": "DRAFT-Q11-甲-33bf4c28",
+                "reviewer": "甲",
+                "selections": [
+                  {
+                    "evidence_id": 4,
+                    "evidence_uid": "EV-REP7-R4",
+                    "code": "R4",
+                    "report_key": "报告7",
+                    "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+                    "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+                  }
+                ],
+                "note": "甲班暂存草稿：R7 未到，先存 R4 确认，尚未点最终提交",
+                "created_at_iso": "2026-12-12 07:14:24",
+                "counts_as_certification": false
+              }
+            ],
+            "recent_events": [
+              {
+                "event_type": "draft_saved",
+                "actor": "甲",
+                "detail": {
+                  "case_ref": "Q11",
+                  "draft_no": "DRAFT-Q11-甲-33bf4c28",
+                  "codes": [
+                    "R4"
+                  ],
+                  "warning": "草稿不构成核证，不能替其他审核员签收"
+                },
+                "at_iso": "2026-12-12 07:14:24"
+              },
+              {
+                "event_type": "verify",
+                "actor": "甲",
+                "detail": {
+                  "case_ref": "Q11",
+                  "evidence_id": 4,
+                  "code": "R4",
+                  "report_key": "报告7",
+                  "cert_no": "CERT-Q11-R4-甲-cc327723",
+                  "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+                },
+                "at_iso": "2026-12-12 07:14:26"
+              },
+              {
+                "event_type": "submit_confirmation",
+                "actor": "甲",
+                "detail": {
+                  "case_ref": "Q11",
+                  "receipt_no": "RCV-JIA-Q11-LOST-1797059664",
+                  "codes": [
+                    "R4"
+                  ],
+                  "pending_codes": [
+                    "R7"
+                  ]
+                },
+                "at_iso": "2026-12-12 07:14:27"
+              },
+              {
+                "event_type": "verify",
+                "actor": "乙",
+                "detail": {
+                  "case_ref": "Q11",
+                  "evidence_id": 5,
+                  "code": "R7",
+                  "report_key": "报告7",
+                  "cert_no": "CERT-Q11-R7-乙-d4a913f7",
+                  "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34"
+                },
+                "at_iso": "2026-12-12 07:14:28"
+              },
+              {
+                "event_type": "release",
+                "actor": "乙",
+                "detail": {
+                  "case_ref": "Q11",
+                  "receipt_no": "RCV-REL-Q11-YI-1797059671",
+                  "policy_mode": "independent",
+                  "adopted": [
+                    {
+                      "code": "R4",
+                      "report_key": "报告7",
+                      "verified_by": "甲",
+                      "cert_no": "CERT-Q11-R4-甲-cc327723"
+                    },
+                    {
+                      "code": "R7",
+                      "report_key": "报告7",
+                      "verified_by": "乙",
+                      "cert_no": "CERT-Q11-R7-乙-d4a913f7"
+                    }
+                  ]
+                },
+                "at_iso": "2026-12-12 07:14:31"
+              }
+            ],
+            "created_at_iso": "2026-12-12 07:14:24",
+            "released_at_iso": "2026-12-12 07:14:31",
+            "released_by": "乙",
+            "release_receipt_no": "RCV-REL-Q11-YI-1797059671"
+          },
+          {
+            "case_ref": "Q11-WC",
+            "task_ref": "Q11-WC",
+            "title": "Q11 隔离办件（整案签收分支演练）",
+            "quarantine_id": 5,
+            "隔离原因": "Q11 校验任务重试 3/3 超限自动隔离；原报告「报告 7」名下 R4、R7 两份复查依据尚未全部完成人工原件核证，证据链不完整。（本办件按整案签收策略办理）",
+            "释放条件": "整案签收模式：须由同一名审核员亲自取得并核对报告 7 的 R4、R7 两份原件后整案签收；接班审核员仅有他人核证记录而无法打开 R4 原件时，R4 标记「待再核」，不得放行。",
+            "source_report": {
+              "report_key": "报告7",
+              "report_no": "7",
+              "title": "Q11 隔离案原校验报告（报告 7）"
+            },
+            "policy_mode": "whole_case",
+            "policy_text": "整案签收（同一审核员核齐全部依据）",
+            "status": "released",
+            "status_text": "已释放",
+            "supervisor_rules": [
+              {
+                "rule_id": "SUP-R4-SOLO",
+                "title": "R4 可单独作出有效核证",
+                "granted_by": "主管",
+                "granted_at": "2026-12-12 07:14:24",
+                "detail": "甲打开 Q11 时只有报告 7 的 R4 原件，主管允许这份材料单独作出有效核证；甲据此完成的 R4 核证为已办成的独立核证，不因复查答复中断而失效。"
+              },
+              {
+                "rule_id": "SUP-WHOLE-CASE",
+                "title": "同一审核员核齐两份可整案签收",
+                "granted_by": "主管",
+                "granted_at": "2026-12-12 07:14:24",
+                "detail": "主管认可由同一审核员核齐报告 7 的 R4、R7 两份后作整案签收。"
+              }
+            ],
+            "required_codes": [
+              "R4",
+              "R7"
+            ],
+            "bases": [
+              {
+                "evidence_id": 4,
+                "evidence_uid": "EV-REP7-R4",
+                "code": "R4",
+                "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+                "kind": "原件",
+                "report_key": "报告7",
+                "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+                "certifications": [
+                  {
+                    "certification_id": 4,
+                    "cert_no": "CERT-Q11-R4-甲-cc327723",
+                    "case_ref": "Q11",
+                    "evidence_id": 4,
+                    "report_key": "报告7",
+                    "code": "R4",
+                    "verified_by": "甲",
+                    "checksum_match": true,
+                    "note": "甲核对报告7 R4 原件，内容指纹一致",
+                    "verified_at": 1797059666.018952,
+                    "verified_at_iso": "2026-12-12 07:14:26"
+                  },
+                  {
+                    "certification_id": 6,
+                    "cert_no": "CERT-Q11-WC-R4-乙-79b2a825",
+                    "case_ref": "Q11-WC",
+                    "evidence_id": 4,
+                    "report_key": "报告7",
+                    "code": "R4",
+                    "verified_by": "乙",
+                    "checksum_match": true,
+                    "note": "乙取得原件后本人核对 R4",
+                    "verified_at": 1797059672.3754504,
+                    "verified_at_iso": "2026-12-12 07:14:32"
+                  }
+                ],
+                "verified_by": [
+                  "乙",
+                  "甲"
+                ],
+                "certified": true,
+                "current_reviewer_status": "已核",
+                "original_accessible_for_reviewer": null,
+                "access": [
+                  {
+                    "reviewer": "甲",
+                    "shift": "甲班",
+                    "granted_by": "主管",
+                    "reason": "甲打开 Q11 时唯一持有的报告 7 原件；主管批准其单独有效核证。",
+                    "granted_at": 1797059664.7510903,
+                    "granted_at_iso": "2026-12-12 07:14:24"
+                  },
+                  {
+                    "reviewer": "乙",
+                    "shift": "乙班",
+                    "granted_by": "主管",
+                    "reason": "乙为整案签收取得报告7 R4 原件调阅授权",
+                    "granted_at": 1797059672.365378,
+                    "granted_at_iso": "2026-12-12 07:14:32"
+                  }
+                ]
+              },
+              {
+                "evidence_id": 5,
+                "evidence_uid": "EV-REP7-R7",
+                "code": "R7",
+                "title": "R7 · 重试链路复核依据（报告7 迟到补传原件）",
+                "kind": "原件",
+                "report_key": "报告7",
+                "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+                "certifications": [
+                  {
+                    "certification_id": 5,
+                    "cert_no": "CERT-Q11-R7-乙-d4a913f7",
+                    "case_ref": "Q11",
+                    "evidence_id": 5,
+                    "report_key": "报告7",
+                    "code": "R7",
+                    "verified_by": "乙",
+                    "checksum_match": true,
+                    "note": "乙核对迟到补传的报告7 R7 原件",
+                    "verified_at": 1797059668.8897128,
+                    "verified_at_iso": "2026-12-12 07:14:28"
+                  }
+                ],
+                "verified_by": [
+                  "乙"
+                ],
+                "certified": true,
+                "current_reviewer_status": "已核",
+                "original_accessible_for_reviewer": null,
+                "access": [
+                  {
+                    "reviewer": "乙",
+                    "shift": "乙班",
+                    "granted_by": "主管（夜班交接）",
+                    "reason": "迟到的报告7 R7 原件补传至乙班",
+                    "granted_at": 1797059668.8634462,
+                    "granted_at_iso": "2026-12-12 07:14:28"
+                  }
+                ]
+              }
+            ],
+            "progress": {
+              "required_total": 2,
+              "required_certified": 2,
+              "pending_codes": []
+            },
+            "readiness": {
+              "independent": {
+                "ready": false,
+                "missing_codes": [],
+                "certified_by": {
+                  "R4": [
+                    "乙",
+                    "甲"
+                  ],
+                  "R7": [
+                    "乙"
+                  ]
+                }
+              },
+              "whole_case": {
+                "reviewer": null,
+                "ready_for_reviewer": null,
+                "missing_for_reviewer": null,
+                "eligible_same_reviewer_signers": [
+                  "乙"
+                ],
+                "certified_by": {
+                  "R4": [
+                    "乙",
+                    "甲"
+                  ],
+                  "R7": [
+                    "乙"
+                  ]
+                }
+              }
+            },
+            "retry_todo": {
+              "todo_no": "TODO-Q11-WC",
+              "case_ref": "Q11-WC",
+              "state": "done",
+              "state_text": "重试完成回执",
+              "dispatch_reference": "RETRY-Q11-WC",
+              "dispatch_job_id": 2,
+              "dispatch_state": "已完成",
+              "dispatch_worker": "retry-node-wc",
+              "released_at_iso": "2026-12-12 07:14:32",
+              "disposition": {
+                "action": "release",
+                "policy_mode": "whole_case",
+                "adopted_codes": [
+                  "R4",
+                  "R7"
+                ],
+                "adopted_by_reviewer": {
+                  "R4": "乙",
+                  "R7": "乙"
+                },
+                "synced_to": "retry_todo"
+              },
+              "claimable": false
+            },
+            "drafts": [],
+            "recent_events": [
+              {
+                "event_type": "verify",
+                "actor": "乙",
+                "detail": {
+                  "case_ref": "Q11-WC",
+                  "evidence_id": 4,
+                  "code": "R4",
+                  "report_key": "报告7",
+                  "cert_no": "CERT-Q11-WC-R4-乙-79b2a825",
+                  "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969"
+                },
+                "at_iso": "2026-12-12 07:14:32"
+              },
+              {
+                "event_type": "release",
+                "actor": "乙",
+                "detail": {
+                  "case_ref": "Q11-WC",
+                  "receipt_no": "RCV-REL-Q11-WC-乙-df20dc8fe8",
+                  "policy_mode": "whole_case",
+                  "adopted": [
+                    {
+                      "code": "R4",
+                      "report_key": "报告7",
+                      "verified_by": "乙",
+                      "cert_no": "CERT-Q11-WC-R4-乙-79b2a825"
+                    },
+                    {
+                      "code": "R7",
+                      "report_key": "报告7",
+                      "verified_by": "乙",
+                      "cert_no": "CERT-Q11-R7-乙-d4a913f7"
+                    }
+                  ]
+                },
+                "at_iso": "2026-12-12 07:14:32"
+              }
+            ],
+            "created_at_iso": "2026-12-12 07:14:24",
+            "released_at_iso": "2026-12-12 07:14:32",
+            "released_by": "乙",
+            "release_receipt_no": "RCV-REL-Q11-WC-乙-df20dc8fe8"
+          }
+        ]
+      },
+      "client_error": null
+    }
+  ]
+}

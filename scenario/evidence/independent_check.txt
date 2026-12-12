@@ -1,0 +1,41 @@
+===== 独立复查（对运行中的服务与持久库，演练 --reset 重跑后的终态） 2026-12-12 07:14:52 =====
+
+===== 1) 待审视图终态 =====
+Q11 已释放 independent | released_by= 乙 | at= 2026-12-12 07:14:31 | receipt= RCV-REL-Q11-YI-1797059671
+     R4 ledger= [('甲', 'CERT-Q11-R4-甲-cc327723'), ('乙', 'CERT-Q11-WC-R4-乙-79b2a825')]
+     R7 ledger= [('乙', 'CERT-Q11-R7-乙-d4a913f7')]
+     todo= done RETRY-Q11 job# 1 已完成 worker= retry-node-乙班
+     drafts= [('DRAFT-Q11-甲-33bf4c28', '甲', '甲班暂存草稿：R7 未到，先存 R4 确认，尚未点最终提交')]
+Q11-WC 已释放 whole_case | released_by= 乙 | at= 2026-12-12 07:14:32 | receipt= RCV-REL-Q11-WC-乙-df20dc8fe8
+     R4 ledger= [('甲', 'CERT-Q11-R4-甲-cc327723'), ('乙', 'CERT-Q11-WC-R4-乙-79b2a825')]
+     R7 ledger= [('乙', 'CERT-Q11-R7-乙-d4a913f7')]
+     todo= done RETRY-Q11-WC job# 2 已完成 worker= retry-node-wc
+     drafts= []
+
+===== 2) 凭甲中断原回执恢复 RCV-JIA-Q11-LOST-1797059664 =====
+receipt= RCV-JIA-Q11-LOST-1797059664 kind= review_confirmation reviewer= 甲 at= 2026-12-12 07:14:27
+selection= [('报告7', 'R4', '甲', 'CERT-Q11-R4-甲-cc327723', '2026-12-12 07:14:26')]
+pending_codes= ['R7']
+
+===== 3) Q11 释放回执（本次选定依据）RCV-REL-Q11-YI-1797059671 =====
+released_by= 乙 at= 2026-12-12 07:14:31 mode= independent
+  adopted 报告7 R4 cert_id= 4 CERT-Q11-R4-甲-cc327723 by= 甲 at= 2026-12-12 07:14:26
+  adopted 报告7 R7 cert_id= 5 CERT-Q11-R7-乙-d4a913f7 by= 乙 at= 2026-12-12 07:14:28
+sync= {'synced': True, 'id': 4, 'status': '已释放'} | todo= RETRY-Q11 job# 1
+
+===== 4) 投递队列（重试端实际领用/回执） =====
+ job# 2 RETRY-Q11-WC 已完成 worker= retry-node-wc
+ job# 1 RETRY-Q11 已完成 worker= retry-node-乙班
+
+===== 5) 工作台隔离记录 Q11 (#4) =====
+任务编号 = Q11
+status = 已释放
+释放时间 = 2026-12-12 07:14:31
+释放审核员 = 乙
+释放回执 = RCV-REL-Q11-YI-1797059671
+采用复查依据 = [{"报告": "报告7", "依据": "R4", "核证人": "甲", "核证时间": "2026-12-12 07:14:26", "核证回执": "CERT-Q11-R4-甲-cc327723"}, {"报告": "报告7", "依据": "R7", "核证人": "乙", "核证时间": "2026-12-12 07:14:28", "核证回执": "CERT-Q11-R7-乙-d4a913f7"}]
+处置结果 = 复查通过已释放，同步重试待办
+
+===== 6) 乙视角当前视图：R4 核证记录可见但访问判定（终态已授权后可打开） =====
+R4 current_status= 已核 original_accessible= True
+R7 current_status= 已核 original_accessible= True

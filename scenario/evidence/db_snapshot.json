@@ -1,0 +1,640 @@
+{
+  "quarantine_review": {
+    "exists": true,
+    "path": "/workspace/backend/runtime/quarantine_review.sqlite3",
+    "tables": {
+      "access_grants": {
+        "columns": [
+          "id",
+          "evidence_id",
+          "reviewer",
+          "shift",
+          "granted_by",
+          "reason",
+          "active",
+          "granted_at",
+          "revoked_at"
+        ],
+        "count": 3,
+        "rows": [
+          {
+            "id": 4,
+            "evidence_id": 4,
+            "reviewer": "甲",
+            "shift": "甲班",
+            "granted_by": "主管",
+            "reason": "甲打开 Q11 时唯一持有的报告 7 原件；主管批准其单独有效核证。",
+            "active": 1,
+            "granted_at": 1797059664.7510903,
+            "revoked_at": null
+          },
+          {
+            "id": 5,
+            "evidence_id": 5,
+            "reviewer": "乙",
+            "shift": "乙班",
+            "granted_by": "主管（夜班交接）",
+            "reason": "迟到的报告7 R7 原件补传至乙班",
+            "active": 1,
+            "granted_at": 1797059668.8634462,
+            "revoked_at": null
+          },
+          {
+            "id": 6,
+            "evidence_id": 4,
+            "reviewer": "乙",
+            "shift": "乙班",
+            "granted_by": "主管",
+            "reason": "乙为整案签收取得报告7 R4 原件调阅授权",
+            "active": 1,
+            "granted_at": 1797059672.365378,
+            "revoked_at": null
+          }
+        ]
+      },
+      "certifications": {
+        "columns": [
+          "id",
+          "cert_no",
+          "case_ref",
+          "evidence_id",
+          "report_key",
+          "code",
+          "reviewer",
+          "checksum_expected",
+          "checksum_actual",
+          "checksum_match",
+          "note",
+          "created_at"
+        ],
+        "count": 3,
+        "rows": [
+          {
+            "id": 4,
+            "cert_no": "CERT-Q11-R4-甲-cc327723",
+            "case_ref": "Q11",
+            "evidence_id": 4,
+            "report_key": "报告7",
+            "code": "R4",
+            "reviewer": "甲",
+            "checksum_expected": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+            "checksum_actual": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+            "checksum_match": 1,
+            "note": "甲核对报告7 R4 原件，内容指纹一致",
+            "created_at": 1797059666.018952
+          },
+          {
+            "id": 5,
+            "cert_no": "CERT-Q11-R7-乙-d4a913f7",
+            "case_ref": "Q11",
+            "evidence_id": 5,
+            "report_key": "报告7",
+            "code": "R7",
+            "reviewer": "乙",
+            "checksum_expected": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+            "checksum_actual": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+            "checksum_match": 1,
+            "note": "乙核对迟到补传的报告7 R7 原件",
+            "created_at": 1797059668.8897128
+          },
+          {
+            "id": 6,
+            "cert_no": "CERT-Q11-WC-R4-乙-79b2a825",
+            "case_ref": "Q11-WC",
+            "evidence_id": 4,
+            "report_key": "报告7",
+            "code": "R4",
+            "reviewer": "乙",
+            "checksum_expected": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+            "checksum_actual": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+            "checksum_match": 1,
+            "note": "乙取得原件后本人核对 R4",
+            "created_at": 1797059672.3754504
+          }
+        ]
+      },
+      "evidence": {
+        "columns": [
+          "id",
+          "evidence_uid",
+          "report_key",
+          "code",
+          "title",
+          "kind",
+          "storage_ref",
+          "content",
+          "sha256",
+          "created_at"
+        ],
+        "count": 3,
+        "rows": [
+          {
+            "id": 4,
+            "evidence_uid": "EV-REP7-R4",
+            "report_key": "报告7",
+            "code": "R4",
+            "title": "R4 · 第 4 条差异复核依据（报告7 原件）",
+            "kind": "原件",
+            "storage_ref": "runtime/evidence/EV-REP7-R4.txt",
+            "content": "【报告 7 · 原件】\n证据编号：R4\n所属报告：报告 7（report_no=7）\n关联办件：Q11\n材料类型：复查依据原件 / 差异复核记录\n正文：第 4 条校验差异经原始凭证逐行复核，差异可归因于源系统字段截断，复核结论与报告 7 记载一致，可作为 Q11 释放的核证依据。\n核证要求：核对原件且 sha256 与归档件一致。\n",
+            "sha256": "8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969",
+            "created_at": 1797059664.7510903
+          },
+          {
+            "id": 5,
+            "evidence_uid": "EV-REP7-R7",
+            "report_key": "报告7",
+            "code": "R7",
+            "title": "R7 · 重试链路复核依据（报告7 迟到补传原件）",
+            "kind": "原件",
+            "storage_ref": "runtime/evidence/EV-REP7-R7.txt",
+            "content": "【报告 7 · 原件】\n证据编号：R7\n所属报告：报告 7（report_no=7）\n关联办件：Q11\n材料类型：迟到补传的复查依据原件 / 重试链路复核记录\n正文：第 7 条重试失败链路记录显示，超限由退避窗口内重复领取造成；补传原件与报告 7 归档件同版，逐行核对一致后可作为 Q11 释放依据。\n补传说明：乙接班班次收到；即使其他报告存在同号 R7，也只使用报告 7 本原件。\n",
+            "sha256": "928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34",
+            "created_at": 1797059664.7510903
+          },
+          {
+            "id": 6,
+            "evidence_uid": "EV-REP12-R7",
+            "report_key": "报告12",
+            "code": "R7",
+            "title": "R7 · 报告12 同号证据（干扰项，非 Q11 依据）",
+            "kind": "原件",
+            "storage_ref": "runtime/evidence/EV-REP12-R7.txt",
+            "content": "【报告 12 · 原件】\n证据编号：R7（与报告 7 的 R7 同号，但隶属报告 12）\n所属报告：报告 12（report_no=12）\n关联办件：其他案件\n正文：本件编号虽为 R7，却属于报告 12，与报告 7 的 R7 不是同一份材料；不得用于 Q11 的复查与释放。\n",
+            "sha256": "a7d3294e248f02dd31bdef43f7e69eee5d6ac179e73133d133d4ba739496d860",
+            "created_at": 1797059664.7510903
+          }
+        ]
+      },
+      "receipts": {
+        "columns": [
+          "receipt_no",
+          "kind",
+          "case_ref",
+          "reviewer",
+          "idempotency_key",
+          "request_json",
+          "result_json",
+          "status",
+          "created_at"
+        ],
+        "count": 3,
+        "rows": [
+          {
+            "receipt_no": "RCV-JIA-Q11-LOST-1797059664",
+            "kind": "review_confirmation",
+            "case_ref": "Q11",
+            "reviewer": "甲",
+            "idempotency_key": "RCV-JIA-Q11-LOST-1797059664",
+            "request_json": "{\"case_ref\": \"Q11\", \"reviewer\": \"甲\", \"selections\": [{\"evidence_id\": 4, \"certification_id\": null}], \"note\": \"甲核对 R4 后在视图点确认；网络中断，答复没有返回\"}",
+            "result_json": "{\"receipt_no\": \"RCV-JIA-Q11-LOST-1797059664\", \"kind\": \"review_confirmation\", \"case_ref\": \"Q11\", \"reviewer\": \"甲\", \"created_at\": 1797059667.246217, \"created_at_iso\": \"2026-12-12 07:14:27\", \"note\": \"甲核对 R4 后在视图点确认；网络中断，答复没有返回\", \"selections\": [{\"evidence_id\": 4, \"evidence_uid\": \"EV-REP7-R4\", \"code\": \"R4\", \"report_key\": \"报告7\", \"title\": \"R4 · 第 4 条差异复核依据（报告7 原件）\", \"sha256\": \"8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969\", \"certification_id\": 4, \"cert_no\": \"CERT-Q11-R4-甲-cc327723\", \"verified_by\": \"甲\", \"verified_at\": 1797059666.018952, \"verified_at_iso\": \"2026-12-12 07:14:26\", \"checksum_match\": true}], \"confirmed_codes\": [\"R4\"], \"case_status\": \"pending_review\", \"pending_codes\": [\"R7\"], \"message\": \"甲 的复查确认已登记（回执 RCV-JIA-Q11-LOST-1797059664）：报告7 R4（甲核证）；仍待核：R7。\", \"recovery\": \"复查答复中断时，凭本回执编号调用 GET /api/quarantine-review/receipts/{receipt_no} 恢复。\"}",
+            "status": "committed",
+            "created_at": 1797059667.2464073
+          },
+          {
+            "receipt_no": "RCV-REL-Q11-YI-1797059671",
+            "kind": "release",
+            "case_ref": "Q11",
+            "reviewer": "乙",
+            "idempotency_key": "RCV-REL-Q11-YI-1797059671",
+            "request_json": "{\"case_ref\": \"Q11\", \"reviewer\": \"乙\", \"selections\": [{\"evidence_id\": 4, \"certification_id\": 4}, {\"evidence_id\": 5, \"certification_id\": 5}]}",
+            "result_json": "{\"ok\": true, \"receipt_no\": \"RCV-REL-Q11-YI-1797059671\", \"kind\": \"release\", \"case_ref\": \"Q11\", \"policy_mode\": \"independent\", \"released_by\": \"乙\", \"released_at\": 1797059671.3219583, \"released_at_iso\": \"2026-12-12 07:14:31\", \"disposition\": \"已释放：处置结果同步重试待办，重试端可领用执行租约\", \"adopted_bases\": [{\"evidence_id\": 4, \"evidence_uid\": \"EV-REP7-R4\", \"code\": \"R4\", \"report_key\": \"报告7\", \"title\": \"R4 · 第 4 条差异复核依据（报告7 原件）\", \"sha256\": \"8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969\", \"certification_id\": 4, \"cert_no\": \"CERT-Q11-R4-甲-cc327723\", \"verified_by\": \"甲\", \"verified_at\": 1797059666.018952, \"verified_at_iso\": \"2026-12-12 07:14:26\", \"checksum_match\": true}, {\"evidence_id\": 5, \"evidence_uid\": \"EV-REP7-R7\", \"code\": \"R7\", \"report_key\": \"报告7\", \"title\": \"R7 · 重试链路复核依据（报告7 迟到补传原件）\", \"sha256\": \"928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34\", \"certification_id\": 5, \"cert_no\": \"CERT-Q11-R7-乙-d4a913f7\", \"verified_by\": \"乙\", \"verified_at\": 1797059668.8897128, \"verified_at_iso\": \"2026-12-12 07:14:28\", \"checksum_match\": true}], \"supervisor_authorizations\": [{\"rule_id\": \"SUP-R4-SOLO\", \"title\": \"R4 可单独作出有效核证\", \"granted_by\": \"主管\", \"granted_at\": \"2026-12-12 07:14:24\", \"detail\": \"甲打开 …<truncated>",
+            "status": "committed",
+            "created_at": 1797059671.3315258
+          },
+          {
+            "receipt_no": "RCV-REL-Q11-WC-乙-df20dc8fe8",
+            "kind": "release",
+            "case_ref": "Q11-WC",
+            "reviewer": "乙",
+            "idempotency_key": "RCV-REL-Q11-WC-乙-df20dc8fe8",
+            "request_json": "{\"case_ref\": \"Q11-WC\", \"reviewer\": \"乙\", \"selections\": [{\"evidence_id\": 4, \"certification_id\": 6}, {\"evidence_id\": 5, \"certification_id\": 5}]}",
+            "result_json": "{\"ok\": true, \"receipt_no\": \"RCV-REL-Q11-WC-乙-df20dc8fe8\", \"kind\": \"release\", \"case_ref\": \"Q11-WC\", \"policy_mode\": \"whole_case\", \"released_by\": \"乙\", \"released_at\": 1797059672.3864958, \"released_at_iso\": \"2026-12-12 07:14:32\", \"disposition\": \"已释放：处置结果同步重试待办，重试端可领用执行租约\", \"adopted_bases\": [{\"evidence_id\": 4, \"evidence_uid\": \"EV-REP7-R4\", \"code\": \"R4\", \"report_key\": \"报告7\", \"title\": \"R4 · 第 4 条差异复核依据（报告7 原件）\", \"sha256\": \"8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969\", \"certification_id\": 6, \"cert_no\": \"CERT-Q11-WC-R4-乙-79b2a825\", \"verified_by\": \"乙\", \"verified_at\": 1797059672.3754504, \"verified_at_iso\": \"2026-12-12 07:14:32\", \"checksum_match\": true}, {\"evidence_id\": 5, \"evidence_uid\": \"EV-REP7-R7\", \"code\": \"R7\", \"report_key\": \"报告7\", \"title\": \"R7 · 重试链路复核依据（报告7 迟到补传原件）\", \"sha256\": \"928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34\", \"certification_id\": 5, \"cert_no\": \"CERT-Q11-R7-乙-d4a913f7\", \"verified_by\": \"乙\", \"verified_at\": 1797059668.8897128, \"verified_at_iso\": \"2026-12-12 07:14:28\", \"checksum_match\": true}], \"supervisor_authorizations\": [{\"rule_id\": \"SUP-R4-SOLO\", \"title\": \"R4 可单独作出有效核证\", \"granted_by\": \"主管\", \"granted_at\": \"2026-12-12 07:14:24\", \"detail…<truncated>",
+            "status": "committed",
+            "created_at": 1797059672.3957694
+          }
+        ]
+      },
+      "retry_todos": {
+        "columns": [
+          "id",
+          "todo_no",
+          "case_ref",
+          "task_ref",
+          "state",
+          "dispatch_reference",
+          "dispatch_job_id",
+          "disposition",
+          "created_at",
+          "updated_at",
+          "released_at"
+        ],
+        "count": 2,
+        "rows": [
+          {
+            "id": 3,
+            "todo_no": "TODO-Q11",
+            "case_ref": "Q11",
+            "task_ref": "Q11",
+            "state": "ready",
+            "dispatch_reference": "RETRY-Q11",
+            "dispatch_job_id": 1,
+            "disposition": "{\"action\": \"release\", \"policy_mode\": \"independent\", \"adopted_codes\": [\"R4\", \"R7\"], \"adopted_by_reviewer\": {\"R4\": \"甲\", \"R7\": \"乙\"}, \"synced_to\": \"retry_todo\"}",
+            "created_at": 1797059664.7510903,
+            "updated_at": 1797059671.3292832,
+            "released_at": 1797059671.3219583
+          },
+          {
+            "id": 4,
+            "todo_no": "TODO-Q11-WC",
+            "case_ref": "Q11-WC",
+            "task_ref": "Q11-WC",
+            "state": "ready",
+            "dispatch_reference": "RETRY-Q11-WC",
+            "dispatch_job_id": 2,
+            "disposition": "{\"action\": \"release\", \"policy_mode\": \"whole_case\", \"adopted_codes\": [\"R4\", \"R7\"], \"adopted_by_reviewer\": {\"R4\": \"乙\", \"R7\": \"乙\"}, \"synced_to\": \"retry_todo\"}",
+            "created_at": 1797059664.7510903,
+            "updated_at": 1797059672.3938453,
+            "released_at": 1797059672.3864958
+          }
+        ]
+      },
+      "review_cases": {
+        "columns": [
+          "case_ref",
+          "quarantine_id",
+          "task_ref",
+          "title",
+          "reason",
+          "release_condition",
+          "report_key",
+          "report_no",
+          "policy_mode",
+          "status",
+          "supervisor_rules",
+          "required_codes",
+          "created_at",
+          "updated_at",
+          "released_at",
+          "released_by",
+          "release_receipt_no",
+          "adopted_bases",
+          "disposition"
+        ],
+        "count": 2,
+        "rows": [
+          {
+            "case_ref": "Q11",
+            "quarantine_id": 4,
+            "task_ref": "Q11",
+            "title": "Q11 隔离办件（独立核证主线）",
+            "reason": "Q11 校验任务重试 3/3 超限自动隔离；原报告「报告 7」名下 R4、R7 两份复查依据尚未全部完成人工原件核证，证据链不完整。",
+            "release_condition": "1) 按原报告「报告 7」列出全部可核复查依据 R4、R7，逐份核对原件且 sha256 一致；2) 独立核证模式下各依据可由不同审核员分别核证（主管批准 R4 可单独构成有效核证），实际释放以本次视图选定的核证依据为准，回执分别列明甲、乙采用的依据；3) 处置结果同步重试待办后，重试端方可领用执行租约。",
+            "report_key": "报告7",
+            "report_no": "7",
+            "policy_mode": "independent",
+            "status": "released",
+            "supervisor_rules": "[{\"rule_id\": \"SUP-R4-SOLO\", \"title\": \"R4 可单独作出有效核证\", \"granted_by\": \"主管\", \"granted_at\": \"2026-12-12 07:14:24\", \"detail\": \"甲打开 Q11 时只有报告 7 的 R4 原件，主管允许这份材料单独作出有效核证；甲据此完成的 R4 核证为已办成的独立核证，不因复查答复中断而失效。\"}, {\"rule_id\": \"SUP-WHOLE-CASE\", \"title\": \"同一审核员核齐两份可整案签收\", \"granted_by\": \"主管\", \"granted_at\": \"2026-12-12 07:14:24\", \"detail\": \"主管认可由同一审核员核齐报告 7 的 R4、R7 两份后作整案签收。\"}]",
+            "required_codes": "[\"R4\", \"R7\"]",
+            "created_at": 1797059664.7510903,
+            "updated_at": 1797059671.3219583,
+            "released_at": 1797059671.3219583,
+            "released_by": "乙",
+            "release_receipt_no": "RCV-REL-Q11-YI-1797059671",
+            "adopted_bases": "[{\"evidence_id\": 4, \"evidence_uid\": \"EV-REP7-R4\", \"code\": \"R4\", \"report_key\": \"报告7\", \"title\": \"R4 · 第 4 条差异复核依据（报告7 原件）\", \"sha256\": \"8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969\", \"certification_id\": 4, \"cert_no\": \"CERT-Q11-R4-甲-cc327723\", \"verified_by\": \"甲\", \"verified_at\": 1797059666.018952, \"verified_at_iso\": \"2026-12-12 07:14:26\", \"checksum_match\": true}, {\"evidence_id\": 5, \"evidence_uid\": \"EV-REP7-R7\", \"code\": \"R7\", \"report_key\": \"报告7\", \"title\": \"R7 · 重试链路复核依据（报告7 迟到补传原件）\", \"sha256\": \"928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34\", \"certification_id\": 5, \"cert_no\": \"CERT-Q11-R7-乙-d4a913f7\", \"verified_by\": \"乙\", \"verified_at\": 1797059668.8897128, \"verified_at_iso\": \"2026-12-12 07:14:28\", \"checksum_match\": true}]",
+            "disposition": "{\"action\": \"release\", \"policy_mode\": \"independent\", \"adopted_codes\": [\"R4\", \"R7\"], \"adopted_by_reviewer\": {\"R4\": \"甲\", \"R7\": \"乙\"}, \"synced_to\": \"retry_todo\"}"
+          },
+          {
+            "case_ref": "Q11-WC",
+            "quarantine_id": 5,
+            "task_ref": "Q11-WC",
+            "title": "Q11 隔离办件（整案签收分支演练）",
+            "reason": "Q11 校验任务重试 3/3 超限自动隔离；原报告「报告 7」名下 R4、R7 两份复查依据尚未全部完成人工原件核证，证据链不完整。（本办件按整案签收策略办理）",
+            "release_condition": "整案签收模式：须由同一名审核员亲自取得并核对报告 7 的 R4、R7 两份原件后整案签收；接班审核员仅有他人核证记录而无法打开 R4 原件时，R4 标记「待再核」，不得放行。",
+            "report_key": "报告7",
+            "report_no": "7",
+            "policy_mode": "whole_case",
+            "status": "released",
+            "supervisor_rules": "[{\"rule_id\": \"SUP-R4-SOLO\", \"title\": \"R4 可单独作出有效核证\", \"granted_by\": \"主管\", \"granted_at\": \"2026-12-12 07:14:24\", \"detail\": \"甲打开 Q11 时只有报告 7 的 R4 原件，主管允许这份材料单独作出有效核证；甲据此完成的 R4 核证为已办成的独立核证，不因复查答复中断而失效。\"}, {\"rule_id\": \"SUP-WHOLE-CASE\", \"title\": \"同一审核员核齐两份可整案签收\", \"granted_by\": \"主管\", \"granted_at\": \"2026-12-12 07:14:24\", \"detail\": \"主管认可由同一审核员核齐报告 7 的 R4、R7 两份后作整案签收。\"}]",
+            "required_codes": "[\"R4\", \"R7\"]",
+            "created_at": 1797059664.7510903,
+            "updated_at": 1797059672.3864958,
+            "released_at": 1797059672.3864958,
+            "released_by": "乙",
+            "release_receipt_no": "RCV-REL-Q11-WC-乙-df20dc8fe8",
+            "adopted_bases": "[{\"evidence_id\": 4, \"evidence_uid\": \"EV-REP7-R4\", \"code\": \"R4\", \"report_key\": \"报告7\", \"title\": \"R4 · 第 4 条差异复核依据（报告7 原件）\", \"sha256\": \"8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969\", \"certification_id\": 6, \"cert_no\": \"CERT-Q11-WC-R4-乙-79b2a825\", \"verified_by\": \"乙\", \"verified_at\": 1797059672.3754504, \"verified_at_iso\": \"2026-12-12 07:14:32\", \"checksum_match\": true}, {\"evidence_id\": 5, \"evidence_uid\": \"EV-REP7-R7\", \"code\": \"R7\", \"report_key\": \"报告7\", \"title\": \"R7 · 重试链路复核依据（报告7 迟到补传原件）\", \"sha256\": \"928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34\", \"certification_id\": 5, \"cert_no\": \"CERT-Q11-R7-乙-d4a913f7\", \"verified_by\": \"乙\", \"verified_at\": 1797059668.8897128, \"verified_at_iso\": \"2026-12-12 07:14:28\", \"checksum_match\": true}]",
+            "disposition": "{\"action\": \"release\", \"policy_mode\": \"whole_case\", \"adopted_codes\": [\"R4\", \"R7\"], \"adopted_by_reviewer\": {\"R4\": \"乙\", \"R7\": \"乙\"}, \"synced_to\": \"retry_todo\"}"
+          }
+        ]
+      },
+      "review_drafts": {
+        "columns": [
+          "id",
+          "draft_no",
+          "case_ref",
+          "reviewer",
+          "selections",
+          "note",
+          "created_at"
+        ],
+        "count": 1,
+        "rows": [
+          {
+            "id": 2,
+            "draft_no": "DRAFT-Q11-甲-33bf4c28",
+            "case_ref": "Q11",
+            "reviewer": "甲",
+            "selections": "[{\"evidence_id\": 4, \"evidence_uid\": \"EV-REP7-R4\", \"code\": \"R4\", \"report_key\": \"报告7\", \"title\": \"R4 · 第 4 条差异复核依据（报告7 原件）\", \"sha256\": \"8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969\"}]",
+            "note": "甲班暂存草稿：R7 未到，先存 R4 确认，尚未点最终提交",
+            "created_at": 1797059664.7928395
+          }
+        ]
+      },
+      "review_events": {
+        "columns": [
+          "id",
+          "case_ref",
+          "event_type",
+          "actor",
+          "detail",
+          "created_at"
+        ],
+        "count": 10,
+        "rows": [
+          {
+            "id": 11,
+            "case_ref": null,
+            "event_type": "scenario_seed",
+            "actor": "system",
+            "detail": "{\"cases\": [\"Q11\", \"Q11-WC\"], \"evidence\": {\"EV-REP7-R4\": 4, \"EV-REP7-R7\": 5, \"EV-REP12-R7\": 6}}",
+            "created_at": 1797059664.7570157
+          },
+          {
+            "id": 12,
+            "case_ref": "Q11",
+            "event_type": "draft_saved",
+            "actor": "甲",
+            "detail": "{\"case_ref\": \"Q11\", \"draft_no\": \"DRAFT-Q11-甲-33bf4c28\", \"codes\": [\"R4\"], \"warning\": \"草稿不构成核证，不能替其他审核员签收\"}",
+            "created_at": 1797059664.7954302
+          },
+          {
+            "id": 13,
+            "case_ref": "Q11",
+            "event_type": "verify",
+            "actor": "甲",
+            "detail": "{\"case_ref\": \"Q11\", \"evidence_id\": 4, \"code\": \"R4\", \"report_key\": \"报告7\", \"cert_no\": \"CERT-Q11-R4-甲-cc327723\", \"sha256\": \"8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969\"}",
+            "created_at": 1797059666.020285
+          },
+          {
+            "id": 14,
+            "case_ref": "Q11",
+            "event_type": "submit_confirmation",
+            "actor": "甲",
+            "detail": "{\"case_ref\": \"Q11\", \"receipt_no\": \"RCV-JIA-Q11-LOST-1797059664\", \"codes\": [\"R4\"], \"pending_codes\": [\"R7\"]}",
+            "created_at": 1797059667.2470922
+          },
+          {
+            "id": 15,
+            "case_ref": null,
+            "event_type": "access_grant",
+            "actor": "主管（夜班交接）",
+            "detail": "{\"evidence_id\": 5, \"code\": \"R7\", \"report_key\": \"报告7\", \"reviewer\": \"乙\", \"reason\": \"迟到的报告7 R7 原件补传至乙班\"}",
+            "created_at": 1797059668.8653514
+          },
+          {
+            "id": 16,
+            "case_ref": "Q11",
+            "event_type": "verify",
+            "actor": "乙",
+            "detail": "{\"case_ref\": \"Q11\", \"evidence_id\": 5, \"code\": \"R7\", \"report_key\": \"报告7\", \"cert_no\": \"CERT-Q11-R7-乙-d4a913f7\", \"sha256\": \"928256d21a824d1bf51de15b9c974600cbea57a377fa841eb554c4fe4b26cf34\"}",
+            "created_at": 1797059668.891068
+          },
+          {
+            "id": 17,
+            "case_ref": "Q11",
+            "event_type": "release",
+            "actor": "乙",
+            "detail": "{\"case_ref\": \"Q11\", \"receipt_no\": \"RCV-REL-Q11-YI-1797059671\", \"policy_mode\": \"independent\", \"adopted\": [{\"code\": \"R4\", \"report_key\": \"报告7\", \"verified_by\": \"甲\", \"cert_no\": \"CERT-Q11-R4-甲-cc327723\"}, {\"code\": \"R7\", \"report_key\": \"报告7\", \"verified_by\": \"乙\", \"cert_no\": \"CERT-Q11-R7-乙-d4a913f7\"}]}",
+            "created_at": 1797059671.3234076
+          },
+          {
+            "id": 18,
+            "case_ref": null,
+            "event_type": "access_grant",
+            "actor": "主管",
+            "detail": "{\"evidence_id\": 4, \"code\": \"R4\", \"report_key\": \"报告7\", \"reviewer\": \"乙\", \"reason\": \"乙为整案签收取得报告7 R4 原件调阅授权\"}",
+            "created_at": 1797059672.3670497
+          },
+          {
+            "id": 19,
+            "case_ref": "Q11-WC",
+            "event_type": "verify",
+            "actor": "乙",
+            "detail": "{\"case_ref\": \"Q11-WC\", \"evidence_id\": 4, \"code\": \"R4\", \"report_key\": \"报告7\", \"cert_no\": \"CERT-Q11-WC-R4-乙-79b2a825\", \"sha256\": \"8a72b4d25fdb95e6a42502947140468520c2ac60d37fcc3f5292570ca6316969\"}",
+            "created_at": 1797059672.376774
+          },
+          {
+            "id": 20,
+            "case_ref": "Q11-WC",
+            "event_type": "release",
+            "actor": "乙",
+            "detail": "{\"case_ref\": \"Q11-WC\", \"receipt_no\": \"RCV-REL-Q11-WC-乙-df20dc8fe8\", \"policy_mode\": \"whole_case\", \"adopted\": [{\"code\": \"R4\", \"report_key\": \"报告7\", \"verified_by\": \"乙\", \"cert_no\": \"CERT-Q11-WC-R4-乙-79b2a825\"}, {\"code\": \"R7\", \"report_key\": \"报告7\", \"verified_by\": \"乙\", \"cert_no\": \"CERT-Q11-R7-乙-d4a913f7\"}]}",
+            "created_at": 1797059672.3881366
+          }
+        ]
+      },
+      "source_reports": {
+        "columns": [
+          "report_key",
+          "report_no",
+          "title",
+          "origin_note",
+          "created_at"
+        ],
+        "count": 2,
+        "rows": [
+          {
+            "report_key": "报告7",
+            "report_no": "7",
+            "title": "Q11 隔离案原校验报告（报告 7）",
+            "origin_note": "Q11 重试超限后归档的原报告；Q11 的复查依据只采信本报告名下原件。",
+            "created_at": 1797059664.7510903
+          },
+          {
+            "report_key": "报告12",
+            "report_no": "12",
+            "title": "另一校验报告（报告 12，含同号证据 R7）",
+            "origin_note": "其他案件的报告；其 R7 与报告 7 的 R7 仅编号相同，不是同一份材料。",
+            "created_at": 1797059664.7510903
+          }
+        ]
+      },
+      "sqlite_sequence": {
+        "columns": [
+          "name",
+          "seq"
+        ],
+        "count": 6,
+        "rows": [
+          {
+            "name": "evidence",
+            "seq": 6
+          },
+          {
+            "name": "retry_todos",
+            "seq": 4
+          },
+          {
+            "name": "access_grants",
+            "seq": 6
+          },
+          {
+            "name": "review_events",
+            "seq": 20
+          },
+          {
+            "name": "review_drafts",
+            "seq": 2
+          },
+          {
+            "name": "certifications",
+            "seq": 6
+          }
+        ]
+      }
+    }
+  },
+  "workbench": {
+    "exists": true,
+    "path": "/workspace/backend/runtime/workbench.sqlite3",
+    "tables": {
+      "modules": {
+        "columns": [
+          "name",
+          "records"
+        ],
+        "count": 20,
+        "rows": [
+          {
+            "name": "dataset",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"数据集名称\": \"数据集登记样例1\", \"来源系统\": \"数据集登记样例1\", \"行数估计\": \"数据集登记样例1\", \"格式类型\": \"数据集登记样例1\", \"登记编号\": \"DATA-0001\", \"负责人\": \"数据集登记样例1\", \"生效版本\": \"数据集登记样例1\", \"附注\": \"数据集登记样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"数据集名称\": \"数据集登记样例2\", \"来源系统\": \"数据集登记样例2\", \"行数估计\": \"数据集登记样例2\", \"格式类型\": \"数据集登记样例2\", \"登记编号\": \"DATA-0002\", \"负责人\": \"数据集登记样例2\", \"生效版本\": \"数据集登记样例2\", \"附注\": \"数据集登记样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"数据集名称\": \"数据集登记样例3\", \"来源系统\": \"数据集登记样例3\", \"行数估计\": \"数据集登记样例3\", \"格式类型\": \"数据集登记样例3\", \"登记编号\": \"DATA-0003\", \"负责人\": \"数据集登记样例3\", \"生效版本\": \"数据集登记样例3\", \"附注\": \"数据集登记样例3\"}]"
+          },
+          {
+            "name": "rule",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"规则名称\": \"校验规则样例1\", \"校验类型\": \"校验规则样例1\", \"阈值参数\": \"校验规则样例1\", \"适用字段\": \"校验规则样例1\", \"登记编号\": \"RULE-0001\", \"负责人\": \"校验规则样例1\", \"生效版本\": \"校验规则样例1\", \"附注\": \"校验规则样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"规则名称\": \"校验规则样例2\", \"校验类型\": \"校验规则样例2\", \"阈值参数\": \"校验规则样例2\", \"适用字段\": \"校验规则样例2\", \"登记编号\": \"RULE-0002\", \"负责人\": \"校验规则样例2\", \"生效版本\": \"校验规则样例2\", \"附注\": \"校验规则样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"规则名称\": \"校验规则样例3\", \"校验类型\": \"校验规则样例3\", \"阈值参数\": \"校验规则样例3\", \"适用字段\": \"校验规则样例3\", \"登记编号\": \"RULE-0003\", \"负责人\": \"校验规则样例3\", \"生效版本\": \"校验规则样例3\", \"附注\": \"校验规则样例3\"}]"
+          },
+          {
+            "name": "ruleset",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"规则集名称\": \"规则集编排样例1\", \"包含规则\": \"规则集编排样例1\", \"执行顺序\": \"规则集编排样例1\", \"阻断策略\": \"规则集编排样例1\", \"登记编号\": \"RULE-0001\", \"负责人\": \"规则集编排样例1\", \"生效版本\": \"规则集编排样例1\", \"附注\": \"规则集编排样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"规则集名称\": \"规则集编排样例2\", \"包含规则\": \"规则集编排样例2\", \"执行顺序\": \"规则集编排样例2\", \"阻断策略\": \"规则集编排样例2\", \"登记编号\": \"RULE-0002\", \"负责人\": \"规则集编排样例2\", \"生效版本\": \"规则集编排样例2\", \"附注\": \"规则集编排样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"规则集名称\": \"规则集编排样例3\", \"包含规则\": \"规则集编排样例3\", \"执行顺序\": \"规则集编排样例3\", \"阻断策略\": \"规则集编排样例3\", \"登记编号\": \"RULE-0003\", \"负责人\": \"规则集编排样例3\", \"生效版本\": \"规则集编排样例3\", \"附注\": \"规则集编排样例3\"}]"
+          },
+          {
+            "name": "task",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"数据集编号\": \"TASK-0001\", \"规则集编号\": \"TASK-0001\", \"提交时间\": \"2026-09-01\", \"优先级\": \"校验任务样例1\", \"登记编号\": \"TASK-0001\", \"负责人\": \"校验任务样例1\", \"生效版本\": \"校验任务样例1\", \"附注\": \"校验任务样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"数据集编号\": \"TASK-0002\", \"规则集编号\": \"TASK-0002\", \"提交时间\": \"2026-09-02\", \"优先级\": \"校验任务样例2\", \"登记编号\": \"TASK-0002\", \"负责人\": \"校验任务样例2\", \"生效版本\": \"校验任务样例2\", \"附注\": \"校验任务样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"数据集编号\": \"TASK-0003\", \"规则集编号\": \"TASK-0003\", \"提交时间\": \"2026-09-03\", \"优先级\": \"校验任务样例3\", \"登记编号\": \"TASK-0003\", \"负责人\": \"校验任务样例3\", \"生效版本\": \"校验任务样例3\", \"附注\": \"校验任务样例3\"}]"
+          },
+          {
+            "name": "claim",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"任务编号\": \"CLAI-0001\", \"执行节点\": \"执行租约样例1\", \"领取时刻\": \"执行租约样例1\", \"到期时刻\": \"执行租约样例1\", \"登记编号\": \"CLAI-0001\", \"负责人\": \"执行租约样例1\", \"生效版本\": \"执行租约样例1\", \"附注\": \"执行租约样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"任务编号\": \"CLAI-0002\", \"执行节点\": \"执行租约样例2\", \"领取时刻\": \"执行租约样例2\", \"到期时刻\": \"执行租约样例2\", \"登记编号\": \"CLAI-0002\", \"负责人\": \"执行租约样例2\", \"生效版本\": \"执行租约样例2\", \"附注\": \"执行租约样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"任务编号\": \"CLAI-0003\", \"执行节点\": \"执行租约样例3\", \"领取时刻\": \"执行租约样例3\", \"到期时刻\": \"执行租约样例3\", \"登记编号\": \"CLAI-0003\", \"负责人\": \"执行租约样例3\", \"生效版本\": \"执行租约样例3\", \"附注\": \"执行租约样例3\"}]"
+          },
+          {
+            "name": "report",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"任务编号\": \"REPO-0001\", \"校验行数\": \"校验报告样例1\", \"通过行数\": \"校验报告样例1\", \"异常行数\": \"校验报告样例1\", \"登记编号\": \"REPO-0001\", \"负责人\": \"校验报告样例1\", \"生效版本\": \"校验报告样例1\", \"附注\": \"校验报告样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"任务编号\": \"REPO-0002\", \"校验行数\": \"校验报告样例2\", \"通过行数\": \"校验报告样例2\", \"异常行数\": \"校验报告样例2\", \"登记编号\": \"REPO-0002\", \"负责人\": \"校验报告样例2\", \"生效版本\": \"校验报告样例2\", \"附注\": \"校验报告样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"任务编号\": \"REPO-0003\", \"校验行数\": \"校验报告样例3\", \"通过行数\": \"校验报告样例3\", \"异常行数\": \"校验报告样例3\", \"登记编号\": \"REPO-0003\", \"负责人\": \"校验报告样例3\", \"生效版本\": \"校验报告样例3\", \"附注\": \"校验报告样例3\"}]"
+          },
+          {
+            "name": "anomaly",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"报告编号\": \"ANOM-0001\", \"行号\": \"异常明细样例1\", \"字段名\": \"异常明细样例1\", \"异常原因\": \"异常明细样例1\", \"登记编号\": \"ANOM-0001\", \"负责人\": \"异常明细样例1\", \"生效版本\": \"异常明细样例1\", \"附注\": \"异常明细样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"报告编号\": \"ANOM-0002\", \"行号\": \"异常明细样例2\", \"字段名\": \"异常明细样例2\", \"异常原因\": \"异常明细样例2\", \"登记编号\": \"ANOM-0002\", \"负责人\": \"异常明细样例2\", \"生效版本\": \"异常明细样例2\", \"附注\": \"异常明细样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"报告编号\": \"ANOM-0003\", \"行号\": \"异常明细样例3\", \"字段名\": \"异常明细样例3\", \"异常原因\": \"异常明细样例3\", \"登记编号\": \"ANOM-0003\", \"负责人\": \"异常明细样例3\", \"生效版本\": \"异常明细样例3\", \"附注\": \"异常明细样例3\"}]"
+          },
+          {
+            "name": "retry",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"失败类型\": \"重试策略样例1\", \"最大重试\": \"重试策略样例1\", \"退避秒数\": \"重试策略样例1\", \"兜底动作\": \"重试策略样例1\", \"登记编号\": \"RETR-0001\", \"负责人\": \"重试策略样例1\", \"生效版本\": \"重试策略样例1\", \"附注\": \"重试策略样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"失败类型\": \"重试策略样例2\", \"最大重试\": \"重试策略样例2\", \"退避秒数\": \"重试策略样例2\", \"兜底动作\": \"重试策略样例2\", \"登记编号\": \"RETR-0002\", \"负责人\": \"重试策略样例2\", \"生效版本\": \"重试策略样例2\", \"附注\": \"重试策略样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"失败类型\": \"重试策略样例3\", \"最大重试\": \"重试策略样例3\", \"退避秒数\": \"重试策略样例3\", \"兜底动作\": \"重试策略样例3\", \"登记编号\": \"RETR-0003\", \"负责人\": \"重试策略样例3\", \"生效版本\": \"重试策略样例3\", \"附注\": \"重试策略样例3\"}]"
+          },
+          {
+            "name": "quarantine",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"任务编号\": \"QUAR-0001\", \"隔离原因\": \"隔离队列样例1\", \"隔离时间\": \"2026-09-01\", \"释放条件\": \"隔离队列样例1\", \"登记编号\": \"QUAR-0001\", \"负责人\": \"隔离队列样例1\", \"生效版本\": \"隔离队列样例1\", \"附注\": \"隔离队列样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"任务编号\": \"QUAR-0002\", \"隔离原因\": \"隔离队列样例2\", \"隔离时间\": \"2026-09-02\", \"释放条件\": \"隔离队列样例2\", \"登记编号\": \"QUAR-0002\", \"负责人\": \"隔离队列样例2\", \"生效版本\": \"隔离队列样例2\", \"附注\": \"隔离队列样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"任务编号\": \"QUAR-0003\", \"隔离原因\": \"隔离队列样例3\", \"隔离时间\": \"2026-09-03\", \"释放条件\": \"隔离队列样例3\", \"登记编号\": \"QUAR-0003\", \"负责人\": \"隔离队列样例3\", \"生效版本\": \"隔离队列样例3\", \"附注\": \"隔离队列样例3\"}, {\"id\": 4, \"任务编号\": \"Q11\", \"隔离原因\": \"Q11 校验任务重试 3/3 超限自动隔离；原报告「报告 7」名下 R4、R7 两份复查依据尚未全部完成人工原件核证，证据链不完整。\", \"隔离时间\": \"1797059664\", \"释放条件\": \"1) 按原报告「报告 7」列出全部可核复查依据 R4、R7，逐份核对原件且 sha256 一致；2) 独立核证模式下各依据可由不同审核员分别核证（主管批准 R4 可单独构成有效核证），实际释放以本次视图选定的核证依据为准，回执分别列明甲、乙采用的依据；3) 处置结果同步重试待办后，重试端方可领用执行租约。\", \"登记编号\": \"QUAR-Q11\", \"负责人\": \"system\", \"生效版本\": \"1.0\", \"附注\": \"重试超限自动隔离；隔离复查释放 RCV-REL-Q11-YI-1797059671\", \"status\": \"已释放\", \"pending\": false, \"abnormal\": false, \"释放时间\": \"2026-12-12 07:14:31\", \"释放审核员\": \"乙\", \"释放回执\": \"RCV-REL-Q11-YI-1797059671\", \"采用复查依据\": \"…<truncated>"
+          },
+          {
+            "name": "replay",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"原始任务\": \"重放申请样例1\", \"重放原因\": \"重放申请样例1\", \"目标规则集\": \"重放申请样例1\", \"核准人员\": \"重放申请样例1\", \"登记编号\": \"REPL-0001\", \"负责人\": \"重放申请样例1\", \"生效版本\": \"重放申请样例1\", \"附注\": \"重放申请样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"原始任务\": \"重放申请样例2\", \"重放原因\": \"重放申请样例2\", \"目标规则集\": \"重放申请样例2\", \"核准人员\": \"重放申请样例2\", \"登记编号\": \"REPL-0002\", \"负责人\": \"重放申请样例2\", \"生效版本\": \"重放申请样例2\", \"附注\": \"重放申请样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"原始任务\": \"重放申请样例3\", \"重放原因\": \"重放申请样例3\", \"目标规则集\": \"重放申请样例3\", \"核准人员\": \"重放申请样例3\", \"登记编号\": \"REPL-0003\", \"负责人\": \"重放申请样例3\", \"生效版本\": \"重放申请样例3\", \"附注\": \"重放申请样例3\"}]"
+          },
+          {
+            "name": "progress",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"任务编号\": \"PROG-0001\", \"已处理行\": \"执行进度样例1\", \"当前阶段\": \"执行进度样例1\", \"完成率\": \"执行进度样例1\", \"登记编号\": \"PROG-0001\", \"负责人\": \"执行进度样例1\", \"生效版本\": \"执行进度样例1\", \"附注\": \"执行进度样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"任务编号\": \"PROG-0002\", \"已处理行\": \"执行进度样例2\", \"当前阶段\": \"执行进度样例2\", \"完成率\": \"执行进度样例2\", \"登记编号\": \"PROG-0002\", \"负责人\": \"执行进度样例2\", \"生效版本\": \"执行进度样例2\", \"附注\": \"执行进度样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"任务编号\": \"PROG-0003\", \"已处理行\": \"执行进度样例3\", \"当前阶段\": \"执行进度样例3\", \"完成率\": \"执行进度样例3\", \"登记编号\": \"PROG-0003\", \"负责人\": \"执行进度样例3\", \"生效版本\": \"执行进度样例3\", \"附注\": \"执行进度样例3\"}]"
+          },
+          {
+            "name": "window",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"窗口名称\": \"调度窗口样例1\", \"开始时间\": \"2026-09-01\", \"结束时间\": \"2026-09-01\", \"并发上限\": \"调度窗口样例1\", \"登记编号\": \"WIND-0001\", \"负责人\": \"调度窗口样例1\", \"生效版本\": \"调度窗口样例1\", \"附注\": \"调度窗口样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"窗口名称\": \"调度窗口样例2\", \"开始时间\": \"2026-09-02\", \"结束时间\": \"2026-09-02\", \"并发上限\": \"调度窗口样例2\", \"登记编号\": \"WIND-0002\", \"负责人\": \"调度窗口样例2\", \"生效版本\": \"调度窗口样例2\", \"附注\": \"调度窗口样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"窗口名称\": \"调度窗口样例3\", \"开始时间\": \"2026-09-03\", \"结束时间\": \"2026-09-03\", \"并发上限\": \"调度窗口样例3\", \"登记编号\": \"WIND-0003\", \"负责人\": \"调度窗口样例3\", \"生效版本\": \"调度窗口样例3\", \"附注\": \"调度窗口样例3\"}]"
+          },
+          {
+            "name": "batch",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"批次编号\": \"BATC-0001\", \"数据集列表\": \"批量提交样例1\", \"规则集编号\": \"BATC-0001\", \"提交时间\": \"2026-09-01\", \"登记编号\": \"BATC-0001\", \"负责人\": \"批量提交样例1\", \"生效版本\": \"批量提交样例1\", \"附注\": \"批量提交样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"批次编号\": \"BATC-0002\", \"数据集列表\": \"批量提交样例2\", \"规则集编号\": \"BATC-0002\", \"提交时间\": \"2026-09-02\", \"登记编号\": \"BATC-0002\", \"负责人\": \"批量提交样例2\", \"生效版本\": \"批量提交样例2\", \"附注\": \"批量提交样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"批次编号\": \"BATC-0003\", \"数据集列表\": \"批量提交样例3\", \"规则集编号\": \"BATC-0003\", \"提交时间\": \"2026-09-03\", \"登记编号\": \"BATC-0003\", \"负责人\": \"批量提交样例3\", \"生效版本\": \"批量提交样例3\", \"附注\": \"批量提交样例3\"}]"
+          },
+          {
+            "name": "retention",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"保留天数\": \"留存策略样例1\", \"清理范围\": \"留存策略样例1\", \"归档目标\": \"留存策略样例1\", \"执行方式\": \"留存策略样例1\", \"登记编号\": \"RETE-0001\", \"负责人\": \"留存策略样例1\", \"生效版本\": \"留存策略样例1\", \"附注\": \"留存策略样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"保留天数\": \"留存策略样例2\", \"清理范围\": \"留存策略样例2\", \"归档目标\": \"留存策略样例2\", \"执行方式\": \"留存策略样例2\", \"登记编号\": \"RETE-0002\", \"负责人\": \"留存策略样例2\", \"生效版本\": \"留存策略样例2\", \"附注\": \"留存策略样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"保留天数\": \"留存策略样例3\", \"清理范围\": \"留存策略样例3\", \"归档目标\": \"留存策略样例3\", \"执行方式\": \"留存策略样例3\", \"登记编号\": \"RETE-0003\", \"负责人\": \"留存策略样例3\", \"生效版本\": \"留存策略样例3\", \"附注\": \"留存策略样例3\"}]"
+          },
+          {
+            "name": "quality",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"统计周期\": \"质量统计样例1\", \"总校验量\": \"质量统计样例1\", \"通过率\": \"质量统计样例1\", \"异常率\": \"质量统计样例1\", \"登记编号\": \"QUAL-0001\", \"负责人\": \"质量统计样例1\", \"生效版本\": \"质量统计样例1\", \"附注\": \"质量统计样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"统计周期\": \"质量统计样例2\", \"总校验量\": \"质量统计样例2\", \"通过率\": \"质量统计样例2\", \"异常率\": \"质量统计样例2\", \"登记编号\": \"QUAL-0002\", \"负责人\": \"质量统计样例2\", \"生效版本\": \"质量统计样例2\", \"附注\": \"质量统计样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"统计周期\": \"质量统计样例3\", \"总校验量\": \"质量统计样例3\", \"通过率\": \"质量统计样例3\", \"异常率\": \"质量统计样例3\", \"登记编号\": \"QUAL-0003\", \"负责人\": \"质量统计样例3\", \"生效版本\": \"质量统计样例3\", \"附注\": \"质量统计样例3\"}]"
+          },
+          {
+            "name": "audit",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"操作时间\": \"2026-09-01\", \"操作类型\": \"操作审计样例1\", \"操作人员\": \"操作审计样例1\", \"影响任务\": \"操作审计样例1\", \"登记编号\": \"AUDI-0001\", \"负责人\": \"操作审计样例1\", \"生效版本\": \"操作审计样例1\", \"附注\": \"操作审计样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"操作时间\": \"2026-09-02\", \"操作类型\": \"操作审计样例2\", \"操作人员\": \"操作审计样例2\", \"影响任务\": \"操作审计样例2\", \"登记编号\": \"AUDI-0002\", \"负责人\": \"操作审计样例2\", \"生效版本\": \"操作审计样例2\", \"附注\": \"操作审计样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"操作时间\": \"2026-09-03\", \"操作类型\": \"操作审计样例3\", \"操作人员\": \"操作审计样例3\", \"影响任务\": \"操作审计样例3\", \"登记编号\": \"AUDI-0003\", \"负责人\": \"操作审计样例3\", \"生效版本\": \"操作审计样例3\", \"附注\": \"操作审计样例3\"}, {\"id\": 4, \"操作时间\": \"2026-12-12 07:14:26\", \"操作类型\": \"复查依据核证\", \"操作人员\": \"甲\", \"影响任务\": \"Q11\", \"登记编号\": \"AUDI-REV-d627546e\", \"负责人\": \"甲\", \"生效版本\": \"1.0\", \"附注\": \"报告7 R4 核对一致；核证回执 CERT-Q11-R4-甲-cc327723\", \"status\": \"已确认\", \"pending\": false, \"abnormal\": false}, {\"id\": 5, \"操作时间\": \"2026-12-12 07:14:27\", \"操作类型\": \"隔离复查确认\", \"操作人员\": \"甲\", \"影响任务\": \"Q11\", \"登记编号\": \"AUDI-REV-d40206a4\", \"负责人\": \"甲\", \"生效版本\": \"1.0\", \"附注\": \"视图确认回执 RCV-JIA-Q11-LOST-1797059664；采用依据：报告7/R4\", \"status\": \"已确认\", \"pending\": false, \"abnormal\": false}, {\"id\": 6, \"操作时间\": \"2026-12-12 07:14:28\", \"操作类…<truncated>"
+          },
+          {
+            "name": "notice",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"触发条件\": \"通知规则样例1\", \"接收角色\": \"通知规则样例1\", \"通知渠道\": \"通知规则样例1\", \"模板编号\": \"NOTI-0001\", \"登记编号\": \"NOTI-0001\", \"负责人\": \"通知规则样例1\", \"生效版本\": \"通知规则样例1\", \"附注\": \"通知规则样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"触发条件\": \"通知规则样例2\", \"接收角色\": \"通知规则样例2\", \"通知渠道\": \"通知规则样例2\", \"模板编号\": \"NOTI-0002\", \"登记编号\": \"NOTI-0002\", \"负责人\": \"通知规则样例2\", \"生效版本\": \"通知规则样例2\", \"附注\": \"通知规则样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"触发条件\": \"通知规则样例3\", \"接收角色\": \"通知规则样例3\", \"通知渠道\": \"通知规则样例3\", \"模板编号\": \"NOTI-0003\", \"登记编号\": \"NOTI-0003\", \"负责人\": \"通知规则样例3\", \"生效版本\": \"通知规则样例3\", \"附注\": \"通知规则样例3\"}]"
+          },
+          {
+            "name": "handover",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"交出人员\": \"班次交接样例1\", \"接班人员\": \"班次交接样例1\", \"未完成任务\": \"班次交接样例1\", \"接班时刻\": \"班次交接样例1\", \"登记编号\": \"HAND-0001\", \"负责人\": \"班次交接样例1\", \"生效版本\": \"班次交接样例1\", \"附注\": \"班次交接样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"交出人员\": \"班次交接样例2\", \"接班人员\": \"班次交接样例2\", \"未完成任务\": \"班次交接样例2\", \"接班时刻\": \"班次交接样例2\", \"登记编号\": \"HAND-0002\", \"负责人\": \"班次交接样例2\", \"生效版本\": \"班次交接样例2\", \"附注\": \"班次交接样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"交出人员\": \"班次交接样例3\", \"接班人员\": \"班次交接样例3\", \"未完成任务\": \"班次交接样例3\", \"接班时刻\": \"班次交接样例3\", \"登记编号\": \"HAND-0003\", \"负责人\": \"班次交接样例3\", \"生效版本\": \"班次交接样例3\", \"附注\": \"班次交接样例3\"}]"
+          },
+          {
+            "name": "fieldmap",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"源字段名\": \"字段映射样例1\", \"目标字段名\": \"字段映射样例1\", \"转换规则\": \"字段映射样例1\", \"默认值\": \"字段映射样例1\", \"登记编号\": \"FIEL-0001\", \"负责人\": \"字段映射样例1\", \"生效版本\": \"字段映射样例1\", \"附注\": \"字段映射样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"源字段名\": \"字段映射样例2\", \"目标字段名\": \"字段映射样例2\", \"转换规则\": \"字段映射样例2\", \"默认值\": \"字段映射样例2\", \"登记编号\": \"FIEL-0002\", \"负责人\": \"字段映射样例2\", \"生效版本\": \"字段映射样例2\", \"附注\": \"字段映射样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"源字段名\": \"字段映射样例3\", \"目标字段名\": \"字段映射样例3\", \"转换规则\": \"字段映射样例3\", \"默认值\": \"字段映射样例3\", \"登记编号\": \"FIEL-0003\", \"负责人\": \"字段映射样例3\", \"生效版本\": \"字段映射样例3\", \"附注\": \"字段映射样例3\"}]"
+          },
+          {
+            "name": "threshold",
+            "records": "[{\"id\": 1, \"status\": \"草稿\", \"pending\": true, \"abnormal\": false, \"模板名称\": \"阈值模板样例1\", \"适用规则\": \"阈值模板样例1\", \"正常范围\": \"阈值模板样例1\", \"告警级别\": \"阈值模板样例1\", \"登记编号\": \"THRE-0001\", \"负责人\": \"阈值模板样例1\", \"生效版本\": \"阈值模板样例1\", \"附注\": \"阈值模板样例1\"}, {\"id\": 2, \"status\": \"待确认\", \"pending\": true, \"abnormal\": true, \"模板名称\": \"阈值模板样例2\", \"适用规则\": \"阈值模板样例2\", \"正常范围\": \"阈值模板样例2\", \"告警级别\": \"阈值模板样例2\", \"登记编号\": \"THRE-0002\", \"负责人\": \"阈值模板样例2\", \"生效版本\": \"阈值模板样例2\", \"附注\": \"阈值模板样例2\"}, {\"id\": 3, \"status\": \"已确认\", \"pending\": false, \"abnormal\": false, \"模板名称\": \"阈值模板样例3\", \"适用规则\": \"阈值模板样例3\", \"正常范围\": \"阈值模板样例3\", \"告警级别\": \"阈值模板样例3\", \"登记编号\": \"THRE-0003\", \"负责人\": \"阈值模板样例3\", \"生效版本\": \"阈值模板样例3\", \"附注\": \"阈值模板样例3\"}]"
+          }
+        ]
+      }
+    }
+  },
+  "dispatch": {
+    "exists": true,
+    "path": "/workspace/backend/runtime/dispatch.sqlite3",
+    "tables": {
+      "deliveries": {
+        "columns": [
+          "id",
+          "reference",
+          "message",
+          "worker",
+          "token",
+          "expires",
+          "done"
+        ],
+        "count": 2,
+        "rows": [
+          {
+            "id": 1,
+            "reference": "RETRY-Q11",
+            "message": "隔离办件 Q11 经复查释放（释放回执 RCV-REL-Q11-YI-1797059671，办理人 乙）。本次采用复查依据：报告7 R4 由 甲 核证；报告7 R7 由 乙 核证。处置结果已同步重试待办，请重试端领用并执行。",
+            "worker": "retry-node-乙班",
+            "token": "4cca9dd9dae149929ce0bc3c93a4d31c",
+            "expires": 1797059731.3428342,
+            "done": 1
+          },
+          {
+            "id": 2,
+            "reference": "RETRY-Q11-WC",
+            "message": "隔离办件 Q11-WC 经复查释放（释放回执 RCV-REL-Q11-WC-乙-df20dc8fe8，办理人 乙）。本次采用复查依据：报告7 R4 由 乙 核证；报告7 R7 由 乙 核证。处置结果已同步重试待办，请重试端领用并执行。",
+            "worker": "retry-node-wc",
+            "token": "15da7093684344ecaaf86f495f41b787",
+            "expires": 1797059732.3986871,
+            "done": 1
+          }
+        ]
+      }
+    }
+  }
+}

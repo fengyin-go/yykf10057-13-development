@@ -1,0 +1,15 @@
+=== 重启后错误契约与终态复核 2026-12-12 07:20:41 ===
+--- unknown case detail（修复前 500，应 404 结构化） ---
+{"detail":{"error_code":"CASE_NOT_FOUND","message":"隔离办件 NOPE 不存在"}}
+HTTP 404
+--- unknown receipt ---
+{"detail":{"error_code":"RECEIPT_NOT_FOUND","message":"回执 NOPE-999 不存在"}}
+HTTP 404
+--- Q11 终态仍在（run #3 持久化） ---
+Q11 released 乙 2026-12-12 07:14:31 RCV-REL-Q11-YI-1797059671
+--- 甲原回执仍可恢复 ---
+RCV-JIA-...664 -> HTTP 200
+--- /review 页面 ---
+/review -> HTTP 200, 30151 bytes
+--- health ---
+{"ok":true,"app":"数据校验规则引擎","modules":20}

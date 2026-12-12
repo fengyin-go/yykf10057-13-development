@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隔离复查待审视图 · 数据校验规则引擎</title>
+<style>
+  :root {
+    --bg:#f4f6fa; --card:#ffffff; --ink:#1f2733; --muted:#667085; --line:#e3e8ef;
+    --blue:#1d4ed8; --blue-soft:#e8eefc; --green:#0f7b3f; --green-soft:#e6f4ec;
+    --amber:#9a6700; --amber-soft:#fdf3e0; --red:#b42318; --red-soft:#fdecea;
+    --purple:#6938c9; --purple-soft:#f0eafe; --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif; font-size:14px; }
+  header.top { background:linear-gradient(120deg,#10245e,#1d4ed8); color:#fff; padding:18px 28px; }
+  header.top h1 { margin:0 0 4px; font-size:20px; }
+  header.top p { margin:0; opacity:.85; font-size:13px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:20px 24px 60px; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:18px 0; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff; }
+  .seg button { border:0; background:#fff; padding:8px 16px; cursor:pointer; font-size:13px; color:var(--muted); }
+  .seg button.active { background:var(--blue); color:#fff; }
+  button.btn { border:1px solid var(--blue); background:var(--blue); color:#fff; border-radius:8px;
+    padding:8px 14px; font-size:13px; cursor:pointer; }
+  button.btn.ghost { background:#fff; color:var(--blue); }
+  button.btn.gray { background:#fff; color:var(--ink); border-color:var(--line); }
+  button.btn.danger { background:var(--red); border-color:var(--red); }
+  button.btn.small { padding:4px 10px; font-size:12px; border-radius:6px; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:18px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04); }
+  .card h2 { margin:0 0 12px; font-size:16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .card h3 { margin:16px 0 8px; font-size:14px; }
+  .muted { color:var(--muted); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:860px){ .grid2{grid-template-columns:1fr;} }
+  .field { background:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .field .k { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .field .v { line-height:1.6; white-space:pre-wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; }
+  .b-pending { background:var(--amber-soft); color:var(--amber); }
+  .b-released { background:var(--green-soft); color:var(--green); }
+  .b-ind { background:var(--blue-soft); color:var(--blue); }
+  .b-wc { background:var(--purple-soft); color:var(--purple); }
+  .b-ok { background:var(--green-soft); color:var(--green); }
+  .b-wait { background:var(--amber-soft); color:var(--amber); }
+  .b-recheck { background:var(--red-soft); color:var(--red); }
+  .b-noaccess { background:#f2f4f7; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; margin-top:6px; }
+  th,td { text-align:left; border-bottom:1px solid var(--line); padding:9px 8px; vertical-align:top; font-size:13px; }
+  th { color:var(--muted); font-weight:600; font-size:12px; background:#fafbfd; }
+  code,.mono { font-family:var(--mono); font-size:12px; }
+  .cert-chip { display:inline-block; background:var(--green-soft); color:var(--green); border-radius:6px;
+    padding:2px 8px; margin:2px 4px 2px 0; font-size:12px; }
+  .cert-chip.other { background:var(--blue-soft); color:var(--blue); }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .alert { border-radius:8px; padding:10px 14px; margin:10px 0; font-size:13px; line-height:1.6; white-space:pre-wrap; }
+  .alert.err { background:var(--red-soft); color:var(--red); border:1px solid #f5c6c0; }
+  .alert.ok { background:var(--green-soft); color:var(--green); border:1px solid #bfe6cf; }
+  .alert.info { background:var(--blue-soft); color:var(--blue); border:1px solid #cdddfb; }
+  .alert.warn { background:var(--amber-soft); color:var(--amber); border:1px solid #f3dfae; }
+  pre.json { background:#0f172a; color:#d7e3ff; padding:12px; border-radius:8px; overflow:auto; max-height:340px;
+    font-family:var(--mono); font-size:12px; line-height:1.5; }
+  .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,.55); display:none; align-items:center; justify-content:center; z-index:50; }
+  .modal-bg.show { display:flex; }
+  .modal { background:#fff; border-radius:14px; width:min(760px,94vw); max-height:88vh; overflow:auto; padding:20px 22px; }
+  .modal h3 { margin-top:0; }
+  .modal pre.original { background:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:12px;
+    white-space:pre-wrap; font-family:var(--mono); font-size:12px; line-height:1.7; max-height:46vh; overflow:auto; }
+  input[type=text],select { border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; font-family:inherit; }
+  .rowline { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+  .timeline { list-style:none; padding:0; margin:0; }
+  .timeline li { border-left:2px solid var(--line); padding:2px 0 10px 14px; position:relative; font-size:12px; color:var(--muted); }
+  .timeline li::before { content:""; position:absolute; left:-5px; top:4px; width:8px; height:8px; border-radius:50%; background:var(--blue); }
+  .timeline b { color:var(--ink); }
+  .footer-note { color:var(--muted); font-size:12px; margin-top:8px; line-height:1.7; }
+  .hidden { display:none !important; }
+  .pill-link { color:var(--blue); cursor:pointer; text-decoration:underline; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>隔离复查待审视图</h1>
+  <p>隔离办件 · 原报告复查依据核证 · 审核员提交复查与实际释放 · 处置同步重试待办 ｜ 数据校验规则引擎</p>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <span class="muted">班次视角（决定原件访问与「待再核」判定）：</span>
+    <div class="seg" id="reviewerSeg">
+      <button data-r="" class="active">中性视图</button>
+      <button data-r="甲">甲（甲班）</button>
+      <button data-r="乙">乙（乙班接班）</button>
+    </div>
+    <button class="btn ghost" id="refreshBtn">刷新视图</button>
+    <button class="btn gray" id="seedBtn">载入/幂等播种 Q11 场景</button>
+    <span class="muted" id="clock"></span>
+  </div>
+
+  <div id="globalMsg"></div>
+  <div id="cases"></div>
+
+  <div class="card">
+    <h2>回执恢复 <span class="muted" style="font-size:12px;font-weight:400">复查答复中断后，凭原回执编号恢复</span></h2>
+    <div class="rowline">
+      <input type="text" id="receiptNoInput" placeholder="例如 RCV-JIA-Q11-xxxx（甲中断的复查确认回执）" style="width:420px;max-width:70vw">
+      <button class="btn" id="recoverBtn">凭回执恢复</button>
+    </div>
+    <div id="receiptResult"></div>
+  </div>
+
+  <div class="card">
+    <h2>重试待办与执行租约</h2>
+    <p class="muted" style="margin-top:0">释放前重试待办处于冻结状态，重试端领用返回 409；释放后才入投递队列，可领取 60 秒租约并回执完成。</p>
+    <div id="todos"></div>
+  </div>
+
+  <div class="card">
+    <h2>台账事件流</h2>
+    <div id="events"></div>
+  </div>
+
+  <p class="footer-note">
+    规则要点：Q11 绑定原报告「报告 7」，可核依据为 R4、R7；补传的 R7 即使与报告 12 的同号证据同编号，也只使用报告 7 原件。
+    甲未提交的草稿不计核证、不能替乙签收；R7 不算甲已核对。独立核证模式下回执分别展示甲（R4）、乙（R7）采用的依据；
+    整案签收模式下须同一审核员核齐两份，乙在无法打开 R4 原件时视图呈现「R4 待再核」。
+  </p>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3 id="modalTitle">原件</h3>
+    <div id="modalBody"></div>
+    <div class="actions">
+      <button class="btn" id="modalVerifyBtn">核对一致，登记核证</button>
+      <button class="btn gray" id="modalCloseBtn">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const API = "/api/quarantine-review";
+const DISPATCH = "/api/dispatch";
+let reviewer = "";
+let viewData = null;
+let modalContext = null; // {caseRef, evidenceId, code, sha}
+const claimTokens = {};
+
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function qs(params){ return new URLSearchParams(Object.entries(params).filter(([,v])=>v!==null&&v!=="")); }
+async function api(path, opts={}) {
+  const res = await fetch(path, { headers:{"Content-Type":"application/json"}, ...opts });
+  let body = null;
+  try { body = await res.json(); } catch(e) { body = null; }
+  if (!res.ok) {
+    const detail = body && body.detail;
+    const err = new Error((detail && (detail.message || JSON.stringify(detail))) || ("HTTP "+res.status));
+    err.status = res.status; err.detail = detail; err.body = body;
+    throw err;
+  }
+  return body;
+}
+function showMsg(el, kind, text){ el.innerHTML = `<div class="alert ${kind}">${esc(text)}</div>`; }
+function clearMsg(el){ el.innerHTML=""; }
+function badge(text, cls){ return `<span class="badge ${cls}">${esc(text)}</span>`; }
+function fmtTime(ts){ return ts ? new Date(ts*1000).toLocaleString("zh-CN", {hour12:false}) : ""; }
+function randReceipt(prefix){ return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`; }
+async function sha256Hex(text){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+document.getElementById("reviewerSeg").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-r]"); if (!btn) return;
+  reviewer = btn.dataset.r;
+  document.querySelectorAll("#reviewerSeg button").forEach(b=>b.classList.toggle("active", b===btn));
+  loadView();
+});
+document.getElementById("refreshBtn").onclick = loadView;
+document.getElementById("seedBtn").onclick = async () => {
+  try { await api(API+"/scenario/seed", {method:"POST", body:"{}"}); showMsg(document.getElementById("globalMsg"),"ok","场景材料已幂等播种：Q11、Q11-WC、报告7 的 R4/R7 原件及报告12 同号干扰 R7。"); await loadView(); }
+  catch(e){ showMsg(document.getElementById("globalMsg"),"err","播种失败："+e.message); }
+};
+document.getElementById("recoverBtn").onclick = recoverReceipt;
+document.getElementById("receiptNoInput").addEventListener("keydown", e=>{ if(e.key==="Enter") recoverReceipt(); });
+document.getElementById("modalCloseBtn").onclick = closeModal;
+document.getElementById("modalBg").addEventListener("click", e=>{ if(e.target.id==="modalBg") closeModal(); });
+document.getElementById("modalVerifyBtn").onclick = modalVerify;
+
+async function recoverReceipt(){
+  const no = document.getElementById("receiptNoInput").value.trim();
+  const box = document.getElementById("receiptResult");
+  if (!no){ showMsg(box,"warn","请输入回执编号"); return; }
+  try {
+    const r = await api(`${API}/receipts/${encodeURIComponent(no)}`);
+    box.innerHTML = `<div class="alert ok">已凭原回执恢复「${esc(r.kind)}」答复（${esc(r.created_at_iso||"")}）</div>
+      <pre class="json">${esc(JSON.stringify(r,null,2))}</pre>`;
+  } catch(e){ box.innerHTML = `<div class="alert err">恢复失败：${esc(e.message)}</div>`; }
+}
+
+async function loadView(){
+  const box = document.getElementById("cases");
+  try {
+    viewData = await api(`${API}/view?${qs({reviewer})}`);
+    document.getElementById("clock").textContent = "视图生成于 " + viewData.generated_at_iso;
+    renderCases(); renderTodos(); renderEvents();
+  } catch(e){ box.innerHTML = `<div class="alert err">视图加载失败：${esc(e.message)}</div>`; }
+}
+
+function renderCases(){
+  const box = document.getElementById("cases");
+  if (!viewData || !viewData.cases.length){
+    box.innerHTML = `<div class="card"><div class="alert warn">当前没有可办理的待审视图数据。点击上方「载入/幂等播种 Q11 场景」创建隔离办件与报告7 依据。</div></div>`;
+    return;
+  }
+  box.innerHTML = viewData.cases.map(renderCase).join("");
+  bindCaseEvents();
+}
+
+function renderCase(c){
+  const stCls = c.status==="released" ? "b-released" : "b-pending";
+  const polCls = c.policy_mode==="independent" ? "b-ind" : "b-wc";
+  const ind = c.readiness.independent, wc = c.readiness.whole_case;
+  let readinessLine;
+  if (c.status==="released"){
+    readinessLine = `<div class="alert ok">本办件已于 ${esc(c.released_at_iso)} 由 <b>${esc(c.released_by)}</b> 释放，回执 ${esc(c.release_receipt_no)}</div>`;
+  } else {
+    const indTxt = ind.ready ? "独立核证：依据已齐，可放行" : `独立核证：尚缺 ${ind.missing_codes.join("、")||"—"}`;
+    let wcTxt;
+    if (!reviewer){ wcTxt = `整案签收：合格同一审核员签收人 ${wc.eligible_same_reviewer_signers.length?wc.eligible_same_reviewer_signers.join("、"):"暂无"}`; }
+    else if (wc.ready_for_reviewer) wcTxt = `整案签收（${esc(reviewer)}）：两份均已由本人核齐，可签收`;
+    else wcTxt = `整案签收（${esc(reviewer)}）：${wc.missing_for_reviewer.join("、")||"—"} 需 ${esc(reviewer)} 本人再核`;
+    readinessLine = `<div class="grid2">
+      <div class="alert ${ind.ready?"ok":"warn"}" style="margin:0">${badge(ind.ready?"就绪":"待齐", ind.ready?"b-ok":"b-wait")} ${esc(indTxt)}</div>
+      <div class="alert ${wc.ready_for_reviewer?"ok":"warn"}" style="margin:0">${badge(wc.ready_for_reviewer?"可签收":"待再核", wc.ready_for_reviewer?"b-ok":"b-recheck")} ${esc(wcTxt)}</div>
+    </div>`;
+  }
+  const basesRows = c.bases.map(b => renderBasisRow(c, b)).join("");
+  const drafts = c.drafts.length ? c.drafts.map(d=>`<li><b>${esc(d.reviewer)}</b> 草稿 ${esc(d.draft_no)} · ${esc(d.created_at_iso)} · 依据 ${d.selections.map(s=>esc(s.code)).join("、")}${d.note?` · ${esc(d.note)}`:""} <span class="badge b-noaccess">不计核证</span></li>`).join("") : `<li class="muted">无草稿</li>`;
+  const rules = c.supervisor_rules.map(r=>`<div class="field" style="margin-bottom:6px"><div class="k">主管规则 · ${esc(r.rule_id)} · ${esc(r.title)}（${esc(r.granted_by)}，${esc(r.granted_at)}）</div><div class="v">${esc(r.detail)}</div></div>`).join("");
+  return `
+  <section class="card" data-case="${esc(c.case_ref)}">
+    <h2>${esc(c.case_ref)} · ${esc(c.title)}
+      ${badge(c.status_text, stCls)} ${badge(c.policy_text, polCls)}
+      <span class="muted" style="font-size:12px;font-weight:400">原报告：${esc(c.source_report.report_key)}（编号 ${esc(c.source_report.report_no)}）｜登记隔离记录 #${c.quarantine_id??"—"}</span>
+    </h2>
+    <div class="grid2">
+      <div class="field"><div class="k">隔离原因</div><div class="v">${esc(c["隔离原因"])}</div></div>
+      <div class="field"><div class="k">释放条件</div><div class="v">${esc(c["释放条件"])}</div></div>
+    </div>
+    <h3>主管认可的核证规则</h3>${rules}
+    <h3>按原报告列出的可核复查依据（${c.required_codes.join("、")}）与核证状态</h3>
+    <table>
+      <thead><tr><th style="width:150px">依据</th><th>原件 / 标题</th><th style="width:230px">核证记录（谁核过）</th><th style="width:150px">当前班次视角</th><th style="width:230px">操作</th></tr></thead>
+      <tbody>${basesRows}</tbody>
+    </table>
+    ${readinessLine}
+    <h3>本办件草稿（未提交，不能替审核员签收）</h3>
+    <ul class="timeline">${drafts}</ul>
+    <div class="actions">
+      <input type="text" class="draftNote" placeholder="草稿备注（可选）" style="width:280px">
+      <button class="btn gray small" data-act="draft">存当前所选为草稿</button>
+      <button class="btn ghost small" data-act="submit">提交复查确认（视图点确认，出具回执）</button>
+    </div>
+    <h3>实际释放：使用本次选定的复查依据</h3>
+    <p class="muted" style="margin:4px 0">在下表为每份必核依据选择本次采用的核证记录；释放回执将逐份展示核证人（甲/乙）。</p>
+    <div class="actions">
+      <button class="btn danger" data-act="release" ${c.status==="released"?"disabled":""}>审核员 ${reviewer?esc(reviewer):"（先在上方选择班次）"} 提交释放</button>
+      <span class="muted" id="releaseMsg-${esc(c.case_ref)}"></span>
+    </div>
+  </section>`;
+}
+
+function renderBasisRow(c, b){
+  const certs = b.certifications.map((cert,i)=>`
+    <span class="cert-chip ${cert.verified_by===reviewer?"":"other"}" title="${esc(cert.cert_no)}">
+      ${esc(cert.verified_by)} 核 · ${esc(cert.verified_at_iso)}<br><code>${esc(cert.cert_no)}</code>
+    </span>`).join("") || `<span class="muted">尚无核证记录</span>`;
+  let viewBadge;
+  if (!reviewer){
+    viewBadge = b.certified ? badge("已核："+b.verified_by.join("、"),"b-ok") : badge("待核","b-wait");
+  } else {
+    if (b.current_reviewer_status==="已核") viewBadge = badge("本人已核","b-ok");
+    else if (b.current_reviewer_status==="待再核") viewBadge = badge(`${reviewer} 待再核`,"b-recheck");
+    else viewBadge = badge("待核","b-wait");
+    viewBadge += b.original_accessible_for_reviewer ? ` <span class="badge b-ok">原件可打开</span>`
+      : ` <span class="badge b-noaccess">原件无权打开</span>`;
+  }
+  const certOptions = b.certifications.map(cert=>{
+    const sel = reviewer && cert.verified_by===reviewer ? "selected" : (!reviewer && cert.id===b.certifications[0]?.certification_id ? "selected":"");
+    const sel2 = !reviewer && b.certifications[0] && cert.certification_id===b.certifications[0].certification_id ? "selected" : sel;
+    return `<option value="${cert.certification_id}" ${sel2}>${esc(cert.verified_by)} · ${esc(cert.verified_at_iso)} · ${esc(cert.cert_no)}</option>`;
+  }).join("");
+  return `<tr data-evidence="${b.evidence_id}" data-code="${esc(b.code)}">
+    <td><b>${esc(b.code)}</b><br><span class="muted">${esc(b.report_key)}</span><br><code title="sha256">${esc(b.sha256.slice(0,12))}…</code></td>
+    <td>${esc(b.title)}<br><span class="muted">${esc(b.evidence_uid)}</span></td>
+    <td>${certs}</td>
+    <td>${viewBadge}</td>
+    <td>
+      <div class="actions" style="margin:0">
+        <button class="btn ghost small" data-act="open-original">打开原件</button>
+        <button class="btn small" data-act="verify" ${reviewer?"":"disabled"}>核对并核证</button>
+      </div>
+      <div class="rowline" style="margin-top:6px">
+        <label class="muted" style="font-size:12px">采用核证：</label>
+        <select class="certSelect" style="min-width:210px" ${b.certifications.length?"":"disabled"}>
+          ${certOptions || `<option value="">（无核证）</option>`}
+        </select>
+        <label style="font-size:12px"><input type="checkbox" class="pickBasis" checked> 纳入本次</label>
+      </div>
+    </td>
+  </tr>`;
+}
+
+function bindCaseEvents(){
+  document.querySelectorAll("section.card[data-case]").forEach(sec=>{
+    const ref = sec.dataset.case;
+    sec.querySelectorAll("button[data-act]").forEach(btn=>{
+      btn.onclick = () => onCaseAction(ref, btn.dataset.act, btn);
+    });
+  });
+}
+
+function currentCase(ref){ return viewData.cases.find(c=>c.case_ref===ref); }
+function rowOf(sec, evId){ return sec.querySelector(`tr[data-evidence="${evId}"]`); }
+
+async function onCaseAction(ref, act, btn){
+  const c = currentCase(ref);
+  const sec = document.querySelector(`section.card[data-case="${ref}"]`);
+  if (act==="open-original" || act==="verify"){
+    const tr = btn.closest("tr"); const evId = Number(tr.dataset.evidence); const code = tr.dataset.code;
+    if (!reviewer){ alert("请先在顶部选择班次视角（甲/乙），原件访问按班次授权控制。"); return; }
+    try {
+      const orig = await api(`${API}/evidence/${evId}/original?${qs({reviewer})}`);
+      if (act==="open-original"){ openOriginalModal(ref, orig, false); return; }
+      // 核对：浏览器侧复算指纹并与归档指纹比对
+      const digest = await sha256Hex(orig.content);
+      if (digest !== orig.sha256){ throw new Error("本地复算指纹与归档指纹不一致，停止核证"); }
+      openOriginalModal(ref, orig, true);
+      modalContext.verifyAfterConfirm = true;
+    } catch(e){
+      alert(`打开/核对 ${code} 原件失败（${e.status||""}）：\n${e.message}`);
+    }
+    return;
+  }
+  if (act==="draft"){
+    if (!reviewer){ alert("请先选择审核员班次"); return; }
+    const picks = collectPicks(sec, c, true);
+    if (!picks.length){ alert("请至少勾选一份依据"); return; }
+    const note = sec.querySelector(".draftNote").value;
+    try {
+      const r = await api(`${API}/drafts`, {method:"POST", body:JSON.stringify({case_ref:ref, reviewer, selections:picks, note})});
+      alert("草稿已保存："+r.draft_no+"\n草稿不产生核证，不能替任何审核员签收。");
+      loadView();
+    } catch(e){ alert("存草稿失败："+e.message); }
+    return;
+  }
+  if (act==="submit"){
+    if (!reviewer){ alert("请先选择审核员班次"); return; }
+    // 确认提交只包含当前审核员已亲自核证的依据
+    const picks = [];
+    sec.querySelectorAll("tbody tr").forEach(tr=>{
+      const evId = Number(tr.dataset.evidence);
+      const b = c.bases.find(x=>x.evidence_id===evId);
+      const cb = tr.querySelector(".pickBasis");
+      if (cb.checked && b.current_reviewer_status==="已核") picks.push({evidence_id:evId});
+    });
+    if (!picks.length){ alert("没有可确认的依据：请先「打开原件」并「核对并核证」（只能确认本人已核对的依据）。"); return; }
+    const receiptNo = randReceipt(`RCV-UI-${ref}-${reviewer}`);
+    try {
+      const r = await api(`${API}/submit`, {method:"POST", body:JSON.stringify({
+        case_ref:ref, reviewer, selections:picks, receipt_no:receiptNo, idempotency_key:receiptNo,
+        note:"视图点确认"})});
+      document.getElementById("receiptNoInput").value = r.receipt_no;
+      document.getElementById("receiptResult").innerHTML =
+        `<div class="alert ok">复查确认已提交，原回执编号 <b>${esc(r.receipt_no)}</b>。若答复中断，可用该编号在下方恢复。</div>
+         <pre class="json">${esc(JSON.stringify(r,null,2))}</pre>`;
+      loadView();
+    } catch(e){ alert("提交失败："+e.message+"\n"+(e.detail?JSON.stringify(e.detail,null,2):"")); }
+    return;
+  }
+  if (act==="release"){
+    if (!reviewer){ alert("请先选择办理释放的审核员班次"); return; }
+    const picks = collectPicks(sec, c, false);
+    if (!picks.length){ alert("请为每份必核依据选择本次采用的核证记录并勾选纳入。"); return; }
+    const msg = document.getElementById(`releaseMsg-${ref}`);
+    msg.textContent = "提交中…";
+    const receiptNo = randReceipt(`RCV-REL-UI-${ref}-${reviewer}`);
+    try {
+      const r = await api(`${API}/cases/${encodeURIComponent(ref)}/release`, {method:"POST",
+        body:JSON.stringify({reviewer, selections:picks, receipt_no:receiptNo, idempotency_key:receiptNo})});
+      msg.textContent = "";
+      document.getElementById("receiptNoInput").value = r.receipt_no;
+      document.getElementById("receiptResult").innerHTML =
+        `<div class="alert ok">${esc(r.released_by)} 已于 ${esc(r.released_at_iso)} 实际释放 ${esc(ref)}，回执 ${esc(r.receipt_no)}。采用依据（分核证人）：</div>
+         <pre class="json">${esc(JSON.stringify(r,null,2))}</pre>`;
+      await loadView();
+    } catch(e){
+      msg.innerHTML = `<span style="color:var(--red)">释放被拒（${e.status||""}）：${esc(e.message)}</span>`;
+      const detail = e.detail;
+      document.getElementById("receiptResult").innerHTML =
+        `<div class="alert err">释放未通过：${esc(e.message)}</div><pre class="json">${esc(JSON.stringify(detail||e.body,null,2))}</pre>`;
+    }
+  }
+}
+
+function collectPicks(sec, c, onlyVerifiedByMe){
+  const picks = [];
+  sec.querySelectorAll("tbody tr").forEach(tr=>{
+    const cb = tr.querySelector(".pickBasis");
+    if (!cb.checked) return;
+    const evId = Number(tr.dataset.evidence);
+    const sel = tr.querySelector(".certSelect");
+    const certId = sel && sel.value ? Number(sel.value) : null;
+    if (onlyVerifiedByMe){
+      const b = c.bases.find(x=>x.evidence_id===evId);
+      if (b.current_reviewer_status!=="已核") return;
+      picks.push({evidence_id:evId});
+    } else {
+      picks.push({evidence_id:evId, ...(certId?{certification_id:certId}:{})});
+    }
+  });
+  return picks;
+}
+
+function openOriginalModal(ref, orig, forVerify){
+  modalContext = {caseRef:ref, evidenceId:orig.evidence_id, code:orig.code, sha:orig.sha256, content:orig.content};
+  document.getElementById("modalTitle").textContent = `${orig.report_key} · ${orig.code} 原件（${orig.title}） — ${orig.reviewer} 班次`;
+  document.getElementById("modalBody").innerHTML = `
+    <div class="alert info">授权：${esc(orig.granted_by)} ｜ ${esc(orig.grant_reason)} ｜ 打开于 ${esc(orig.opened_at_iso)}</div>
+    <div class="field"><div class="k">sha256（归档指纹）</div><div class="mono">${esc(orig.sha256)}</div></div>
+    <pre class="original">${esc(orig.content)}</pre>
+    <p class="muted">请逐行核对原件内容与指纹；确认无误后点击「核对一致，登记核证」。</p>`;
+  document.getElementById("modalVerifyBtn").style.display = forVerify ? "" : "none";
+  document.getElementById("modalBg").classList.add("show");
+}
+function closeModal(){ document.getElementById("modalBg").classList.remove("show"); modalContext=null; }
+async function modalVerify(){
+  if (!modalContext) return;
+  const {caseRef, evidenceId} = modalContext;
+  try {
+    const r = await api(`${API}/evidence/${evidenceId}/verify`, {method:"POST", body:JSON.stringify({
+      case_ref:caseRef, reviewer, presented_sha256:modalContext.sha, note:"视图中打开原件核对一致"})});
+    closeModal();
+    alert(r.replayed ? "该审核员对此依据已有核证记录（幂等返回）。" : `核证已登记：${r.certification.cert_no}（${reviewer}）`);
+    loadView();
+  } catch(e){ alert("核证登记失败："+e.message); }
+}
+
+async function renderTodos(){
+  const box = document.getElementById("todos");
+  try {
+    const data = await api(`${API}/retry-todos`);
+    if (!data.todos.length){ box.innerHTML = `<span class="muted">暂无重试待办。</span>`; return; }
+    box.innerHTML = `<table><thead><tr><th>待办</th><th>办件</th><th>状态</th><th>投递引用 / 任务ID</th><th>操作</th></tr></thead><tbody>` +
+      data.todos.map(t=>`<tr>
+        <td><code>${esc(t.todo_no)}</code></td>
+        <td>${esc(t.case_ref)}</td>
+        <td>${badge(t.state_text, t.state==="done"?"b-ok":t.state==="ready"?"b-ind":t.state==="claimed"?"b-wc":"b-wait")}
+            ${t.dispatch_state?`<div class="muted">投递状态：${esc(t.dispatch_state)}${t.dispatch_worker?(" / "+esc(t.dispatch_worker)):""}</div>`:""}</td>
+        <td><code>${esc(t.dispatch_reference||"—")}</code> ${t.dispatch_job_id?`#${t.dispatch_job_id}`:""}</td>
+        <td><div class="actions" style="margin:0">
+          <button class="btn small" data-claim="${esc(t.dispatch_reference)}" ${t.claimable?"":"disabled"}>重试端领用</button>
+          <button class="btn ghost small" data-ack="${esc(t.dispatch_reference)}" disabled>发送完成回执</button>
+        </div><div id="claimMsg-${esc(t.dispatch_reference)}" class="muted" style="margin-top:4px"></div></td>
+      </tr>`).join("") + `</tbody></table>`;
+    box.querySelectorAll("button[data-claim]").forEach(b=>b.onclick=()=>claimJob(b.dataset.claim,b));
+    box.querySelectorAll("button[data-ack]").forEach(b=>b.onclick=()=>ackJob(b.dataset.ack,b));
+  } catch(e){ box.innerHTML = `<div class="alert err">重试待办加载失败：${esc(e.message)}</div>`; }
+}
+async function claimJob(ref, btn){
+  const msg = document.getElementById("claimMsg-"+CSS.escape(ref));
+  try {
+    const r = await api(`${DISPATCH}/claim`, {method:"POST", body:JSON.stringify({worker:`ui-${reviewer||"retry-node"}`})});
+    claimTokens[ref] = r.token;
+    msg.textContent = `已领用 job#${r.id}，租约至 ${fmtTime(r.expires)}（60 秒有效）`;
+    const row = btn.closest("tr");
+    const ackBtn = row && row.querySelector(`button[data-ack]`);
+    if (ackBtn){ ackBtn.disabled=false; ackBtn.dataset.jobId = r.id; }
+  } catch(e){ msg.innerHTML = `<span style="color:var(--red)">领用失败（${e.status||""}）：${esc(e.message)} —— 释放前/无任务时这是预期拦截。</span>`; }
+}
+async function ackJob(ref, btn){
+  const jobId = btn.dataset.jobId; const token = claimTokens[ref];
+  if (!token){ alert("缺少领用令牌，请先领用"); return; }
+  try {
+    const r = await api(`${DISPATCH}/jobs/${jobId}/ack`, {method:"POST", body:JSON.stringify({token})});
+    alert("完成回执已确认："+r.state);
+    renderTodos();
+  } catch(e){ alert("回执失败："+e.message); }
+}
+
+async function renderEvents(){
+  const box = document.getElementById("events");
+  try {
+    const data = await api(`${API}/events?limit=30`);
+    box.innerHTML = `<ul class="timeline">` + data.events.map(e=>
+      `<li><b>${esc(e.at_iso)}</b> · ${esc(e.event_type)} · ${esc(e.actor||"")} <span class="muted">${esc(e.case_ref||"")} ${esc(JSON.stringify(e.detail))}</span></li>`
+    ).join("") + `</ul>`;
+  } catch(e){ box.innerHTML = `<div class="alert err">事件加载失败：${esc(e.message)}</div>`; }
+}
+
+loadView();
+setInterval(()=>{ if(viewData) document.getElementById("clock").textContent = "视图生成于 " + viewData.generated_at_iso; }, 30000);
+</script>
+</body>
+</html>
